@@ -30,15 +30,6 @@
     }
   }
 
-  var venuePrefix = '/venue-live/';
-  if (path.indexOf(venuePrefix) === 0 && path.length > venuePrefix.length) {
-    var slug = path.slice(venuePrefix.length).replace(/\/+$/, '');
-    if (slug && slug !== 'live' && slug.indexOf('/') === -1) {
-      window.location.replace(venuePrefix + 'live/?v=' + encodeURIComponent(slug) + hash);
-      return;
-    }
-  }
-
   if (moved) {
     window.location.replace(path + search + hash);
   }

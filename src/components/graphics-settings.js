@@ -9,7 +9,6 @@ const GAME_PATHS = [
   '/chocobo-racing/race',
   '/lottery',
   '/mini-games-emporium/drt/bracket',
-  '/venue-live',
   '/ishgardian-vaults/vault',
 ];
 
@@ -20,7 +19,6 @@ export function motionLocked() {
   } catch {
     return false;
   }
-  if (path === '/venue-live' || path === '/venue-live/') return false;
   return GAME_PATHS.some((game) => path === game || path.startsWith(`${game}/`));
 }
 
