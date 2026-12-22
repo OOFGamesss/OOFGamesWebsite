@@ -1,4 +1,5 @@
 import { adminClient, adminLoginUrl } from '../api/admin-client.js';
+import { createIcon } from '../components/icons.js';
 
 const app = document.getElementById('admin-app');
 
@@ -99,6 +100,17 @@ function cell(text, className = 'px-3 py-2 text-slate-300') {
   return el('td', className, text);
 }
 
+function tickCell(label) {
+  const tick = el('span');
+  tick.setAttribute('role', 'img');
+  tick.setAttribute('aria-label', label);
+  tick.appendChild(createIcon('check'));
+
+  const node = cell('');
+  node.appendChild(tick);
+  return node;
+}
+
 function pagerRow(onPrev, onNext) {
   const pager = el('div', 'flex items-center justify-between');
   const prev = subtleButton('← Prev');
@@ -150,7 +162,9 @@ function banControls(banType, subjectId, banned, banId, onDone, status) {
     const reason = textInput('Reason');
     reason.className += ' w-40';
     const confirm = dangerButton('Confirm');
-    const cancel = subtleButton('✕');
+    const cancel = subtleButton('');
+    cancel.setAttribute('aria-label', 'Cancel');
+    cancel.appendChild(createIcon('close'));
     confirm.addEventListener('click', async () => {
       if (!reason.value.trim()) return;
       confirm.disabled = true;
@@ -938,7 +952,7 @@ async function renderPlayers(container) {
       tr.appendChild(cell(player.world));
       tr.appendChild(cell(gil(player.balance), 'px-3 py-2 text-neon-gold'));
       tr.appendChild(cell(gil(player.available)));
-      tr.appendChild(cell(player.has_token ? '✓' : '-'));
+      tr.appendChild(player.has_token ? tickCell('Has token') : cell('-'));
       const statusCell = el('td', 'px-3 py-2');
       statusCell.appendChild(player.banned ? badge('banned', 'red') : badge('active', 'green'));
       tr.appendChild(statusCell);

@@ -2,6 +2,7 @@ import './race.css';
 import { getState, houseBet, houseMe, login, me, placeBet, raceSocketUrl, uuid } from '../../api/chocobo-racing-client.js';
 import { openLoginModal } from '../../components/login-modal.js';
 import { mountChat } from '../../components/chat/chat-panel.js';
+import { iconMarkup } from '../../components/icons.js';
 import { chatBases } from '../../api/chocobo-racing-client.js';
 import audio from './race-audio.js';
 
@@ -497,7 +498,7 @@ function renderPodiumOverlay(s) {
 
   overlay.innerHTML = `
     <div class="podium-overlay__card">
-      <h3 class="podium-overlay__title">🏁 Race Finished</h3>
+      <h3 class="podium-overlay__title">${iconMarkup('flag')} Race Finished</h3>
       <div class="podium-overlay__row">${slot(order[1], 1)}${slot(order[0], 0)}${slot(order[2], 2)}</div>
       <hr class="podium-overlay__sep" />
       <h4 class="podium-overlay__winners-h">Winners</h4>
@@ -649,11 +650,11 @@ function renderSlip() {
         <span class="stepper slip-line__stepper">
           <input class="cr-input slip-line__stake" type="text" inputmode="numeric" value="${escapeHtml(groupGil(stake))}" placeholder="Gil" data-stake="${n}" />
           <span class="stepper__arrows">
-            <button type="button" class="stepper__btn" data-dir="1" aria-label="Add 1,000">▲</button>
-            <button type="button" class="stepper__btn" data-dir="-1" aria-label="Subtract 1,000">▼</button>
+            <button type="button" class="stepper__btn" data-dir="1" aria-label="Add 1,000">${iconMarkup('chevron-up')}</button>
+            <button type="button" class="stepper__btn" data-dir="-1" aria-label="Subtract 1,000">${iconMarkup('chevron-down')}</button>
           </span>
         </span>
-        <button class="slip-line__rm" data-rm="${n}" aria-label="Remove">✕</button>
+        <button class="slip-line__rm" data-rm="${n}" aria-label="Remove">${iconMarkup('close')}</button>
         <span class="slip-line__ret">${ret ? `returns ${fmtGil(ret)}` : ''}</span>
       </div>`;
   }).join('');
@@ -1102,7 +1103,7 @@ function renderRaffleCloseTime(s) {
   const secs = raffleCloseSecs(hour, minute);
   const count = secs > 0 ? fmtDur(secs) : 'Closing...';
   box.classList.toggle('is-urgent', secs > 0 && secs <= 60);
-  box.innerHTML = `<span class="raffle-close__icon" aria-hidden="true">&#9201;</span>`
+  box.innerHTML = `<span class="raffle-close__icon" aria-hidden="true">${iconMarkup('stopwatch')}</span>`
     + `<span class="raffle-close__label">Registration closes ${pad2(hour)}:${pad2(minute)} ST</span>`
     + `<span class="raffle-close__count">${count}</span>`;
 }
@@ -1246,7 +1247,7 @@ function renderRafflePodium(s) {
   const color = raffleColor(w.number);
   overlay.innerHTML = `
     <div class="podium-overlay__card">
-      <h3 class="podium-overlay__title">🏁 Raffle Winner</h3>
+      <h3 class="podium-overlay__title">${iconMarkup('flag')} Raffle Winner</h3>
       <div class="raffle-podium">
         <span class="raffle-podium__silk" style="background:${color}">${w.number}</span>
         <span class="raffle-podium__name">${escapeHtml(w.name)}${w.world ? ` <small>(${escapeHtml(w.world)})</small>` : ''}</span>

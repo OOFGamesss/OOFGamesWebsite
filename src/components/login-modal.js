@@ -1,5 +1,6 @@
 import { walletClient } from '../api/wallet-client.js';
 import { hasRecentSession } from '../api/wallet-session.js';
+import { createIcon } from './icons.js';
 
 const DEFAULT_INTRO = 'Enter the account token an OOF Games host gave you in-game.';
 
@@ -77,9 +78,10 @@ function build() {
 
   card = el('section', 'panel relative flex w-full max-w-sm flex-col gap-4 p-7 text-center');
 
-  const dismiss = el('button', 'absolute right-3 top-3 cursor-pointer border-none bg-transparent text-lg text-slate-400 transition hover:text-white', '✕');
+  const dismiss = el('button', 'absolute right-3 top-3 cursor-pointer border-none bg-transparent text-lg text-slate-400 transition hover:text-white');
   dismiss.type = 'button';
   dismiss.setAttribute('aria-label', 'Close');
+  dismiss.appendChild(createIcon('close'));
   dismiss.addEventListener('click', close);
   card.appendChild(dismiss);
 

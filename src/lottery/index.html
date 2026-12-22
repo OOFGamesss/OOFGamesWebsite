@@ -7,20 +7,20 @@
     <meta name="description" content="The Eorzea Lottery - a weekly FFXIV gil lottery drawn live in game. Pick 4 numbers and a bonus ball, watch the draw, and win a rolling jackpot!" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OOF Games" />
-    <meta property="og:title" content="Eorzea Lottery | OOF Games" />
+    <meta property="og:title" content="Eorzea Lottery • OOF Games" />
     <meta property="og:description" content="A weekly FFXIV gil lottery drawn live in game. Pick 4 numbers and a bonus ball and win a rolling jackpot!" />
     <meta property="og:url" content="https://oofgames.fyi/lottery/" />
     <meta property="og:image" content="https://oofgames.fyi/images/eorzealottery.png" />
     <meta property="og:image:alt" content="Eorzea Lottery logo" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Eorzea Lottery | OOF Games" />
+    <meta name="twitter:title" content="Eorzea Lottery • OOF Games" />
     <meta name="twitter:description" content="A weekly FFXIV gil lottery drawn live in game. Pick 4 numbers and a bonus ball and win a rolling jackpot!" />
     <meta name="twitter:image" content="https://oofgames.fyi/images/eorzealottery.png" />
     <meta name="twitter:image:alt" content="Eorzea Lottery logo" />
     <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- SRI does not apply to canonical links; the browser never fetches this as a subresource. -->
     <link rel="canonical" href="https://oofgames.fyi/lottery/" />
     <link rel="icon" type="image/png" href="/images/eorzealottery.png" />
-    <title>Eorzea Lottery | OOF Games</title>
+    <title>Eorzea Lottery • OOF Games</title>
     <link rel="stylesheet" href="/assets/style.css" />
     <link rel="stylesheet" href="./lottery.css" />
   </head>
@@ -39,7 +39,9 @@
         </div>
         <div class="jackpot-hero">
           <span class="jackpot-hero__label">
-            💰 Jackpot Pool 💰
+            <i data-icon="money-bag"></i>
+            Jackpot Pool
+            <i data-icon="money-bag"></i>
             <button
               type="button"
               class="infotip"
@@ -74,8 +76,8 @@
               </div>
               <div id="winner-overlay" class="winner-overlay hidden">
                 <div class="winner-overlay__card">
-                  <button id="winner-close" class="modal__close winner-overlay__close" aria-label="Close">✕</button>
-                  <h2 id="winner-title" class="winner-overlay__title">🎉 Draw Results 🎉</h2>
+                  <button id="winner-close" class="modal__close winner-overlay__close" aria-label="Close"><i data-icon="close"></i></button>
+                  <h2 id="winner-title" class="winner-overlay__title"><i data-icon="party-popper"></i> Draw Results <i data-icon="party-popper"></i></h2>
                   <div id="winner-balls" class="ball-row"></div>
                   <div id="winner-content" class="winner-content"></div>
                 </div>
@@ -114,14 +116,15 @@
                   Rebuy previous tickets
                 </button>
                 <button id="open-hosts" type="button" class="howto-btn btn-sm" aria-haspopup="dialog">
-                  🔎 Find a host in game
+                  <i data-icon="search"></i>
+                  Find a host in game
                   <span id="hosts-count" class="hosts-count hidden"></span>
                 </button>
               </div>
             </div>
             <div class="buy-body">
               <div id="buy-closed" class="buy-closed hidden">
-                <p>🔒 Ticket sales are closed while the draw takes place.</p>
+                <p><i data-icon="lock"></i> Ticket sales are closed while the draw takes place.</p>
                 <p class="buy-closed__sub">Sales reopen for next week as soon as the results are in.</p>
               </div>
               <div id="buy-signin" class="buy-signin hidden">
@@ -134,7 +137,7 @@
                 <h3 class="stats-heading stats-heading--bonus"><span>Bonus Ball <em class="stats-heading__hint">pick 1</em></span></h3>
                 <div id="bonus-picker" class="picker-grid picker-grid--bonus"></div>
                 <div class="picker-actions">
-                  <button id="lucky-dip" type="button" class="btn-ghost">🎲 Lucky Dip</button>
+                  <button id="lucky-dip" type="button" class="btn-ghost"><i data-icon="dice"></i> Lucky Dip</button>
                   <button id="add-line" type="button" class="btn-primary btn-sm" disabled>Add ticket</button>
                 </div>
                 <div class="lucky-batch">
@@ -237,7 +240,7 @@
       <div class="panel modal__card history-card">
         <div class="modal__head">
           <h2 id="history-title">Past Results</h2>
-          <button id="history-close" class="modal__close" aria-label="Close">✕</button>
+          <button id="history-close" class="modal__close" aria-label="Close"><i data-icon="close"></i></button>
         </div>
         <div class="history-body">
           <ul id="history-list" class="history-list"></ul>
@@ -250,7 +253,7 @@
       <div class="panel modal__card hosts-card">
         <div class="modal__head">
           <h2 id="hosts-title">Find a Host</h2>
-          <button id="hosts-close" class="modal__close" aria-label="Close">✕</button>
+          <button id="hosts-close" class="modal__close" aria-label="Close"><i data-icon="close"></i></button>
         </div>
         <p class="hosts-intro">
           These are the OOF Games hosts selling lottery tickets right now.
@@ -266,7 +269,7 @@
       <div class="panel modal__card rebuy-card">
         <div class="modal__head">
           <h2 id="rebuy-title">Rebuy Tickets</h2>
-          <button id="rebuy-close" class="modal__close" aria-label="Close">✕</button>
+          <button id="rebuy-close" class="modal__close" aria-label="Close"><i data-icon="close"></i></button>
         </div>
         <p id="rebuy-intro" class="rebuy-intro"></p>
         <ul id="rebuy-list" class="ticket-grid basket-list"></ul>

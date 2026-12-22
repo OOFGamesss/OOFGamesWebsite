@@ -2,13 +2,13 @@ export const EMOJI_CATEGORIES = [
   {
     key: 'recent',
     label: 'Recently used',
-    icon: '\u{1F551}',
+    icon: 'clock',
     emoji: []
   },
   {
     key: 'smileys',
     label: 'Smileys',
-    icon: '\u{1F600}',
+    icon: 'smile',
     emoji: [
       ['\u{1F600}', 'grinning', 'smile happy face'],
       ['\u{1F603}', 'smiley', 'happy joy grin'],
@@ -108,7 +108,7 @@ export const EMOJI_CATEGORIES = [
   {
     key: 'people',
     label: 'People',
-    icon: '\u{1F44D}',
+    icon: 'thumbs-up',
     emoji: [
       ['\u{1F44D}', 'thumbsup', 'yes good approve like'],
       ['\u{1F44E}', 'thumbsdown', 'no bad disapprove dislike'],
@@ -165,7 +165,7 @@ export const EMOJI_CATEGORIES = [
   {
     key: 'nature',
     label: 'Nature',
-    icon: '\u{1F436}',
+    icon: 'leaf',
     emoji: [
       ['\u{1F436}', 'dog', 'puppy pet woof'],
       ['\u{1F431}', 'cat', 'kitten pet meow'],
@@ -241,7 +241,7 @@ export const EMOJI_CATEGORIES = [
   {
     key: 'food',
     label: 'Food',
-    icon: '\u{1F354}',
+    icon: 'burger',
     emoji: [
       ['\u{1F34E}', 'apple', 'fruit red'],
       ['\u{1F34C}', 'banana', 'fruit yellow'],
@@ -297,7 +297,7 @@ export const EMOJI_CATEGORIES = [
   {
     key: 'activities',
     label: 'Activities',
-    icon: '\u{1F3AE}',
+    icon: 'gamepad',
     emoji: [
       ['⚽', 'soccer', 'football sport ball'],
       ['\u{1F3C0}', 'basketball', 'sport ball hoop'],
@@ -347,7 +347,7 @@ export const EMOJI_CATEGORIES = [
   {
     key: 'travel',
     label: 'Travel',
-    icon: '\u{1F680}',
+    icon: 'rocket',
     emoji: [
       ['\u{1F697}', 'car', 'drive vehicle'],
       ['\u{1F695}', 'taxi', 'cab vehicle'],
@@ -385,7 +385,7 @@ export const EMOJI_CATEGORIES = [
   {
     key: 'objects',
     label: 'Objects',
-    icon: '\u{1F4A1}',
+    icon: 'light-bulb',
     emoji: [
       ['⌚', 'watch', 'time wrist'],
       ['\u{1F4F1}', 'iphone', 'phone mobile smartphone'],
@@ -452,7 +452,7 @@ export const EMOJI_CATEGORIES = [
   {
     key: 'symbols',
     label: 'Symbols',
-    icon: '❤️',
+    icon: 'heart',
     emoji: [
       ['❤️', 'heart', 'love red like'],
       ['\u{1F9E1}', 'orange_heart', 'love'],

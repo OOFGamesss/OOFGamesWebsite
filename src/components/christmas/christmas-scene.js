@@ -6,6 +6,9 @@ const PRESENTS = [
   { art: 'present-3', modifier: 'front' }
 ];
 
+const SHOW_HOLLY = false;
+const SHOW_SNOWMAN = false;
+const SHOW_PRESENTS = false;
 const SHOW_BAUBLES = false;
 const SHOW_ROBINS = false;
 
@@ -62,13 +65,20 @@ function buildWreath() {
   return wreath;
 }
 
-function mountHero(header, effects) {
-  const hero = element('div', 'xm-hero xm-root');
-  hero.setAttribute('aria-hidden', 'true');
+function mountPresents(hero, effects) {
   const pile = element('div', 'xm-pile');
   const presents = PRESENTS.map((present) => buildPresent(present, effects));
   pile.append(...presents);
-  hero.append(buildWreath(), buildSnowman(effects), pile);
+  hero.appendChild(pile);
+  return presents;
+}
+
+function mountHero(header, effects) {
+  const hero = element('div', 'xm-hero xm-root');
+  hero.setAttribute('aria-hidden', 'true');
+  hero.appendChild(buildWreath());
+  if (SHOW_SNOWMAN) hero.appendChild(buildSnowman(effects));
+  const presents = SHOW_PRESENTS ? mountPresents(hero, effects) : [];
   header.appendChild(hero);
   return presents;
 }
@@ -87,13 +97,17 @@ function buildBauble(side, { motionAllowed }) {
   return bauble;
 }
 
+function buildHolly(side) {
+  const holly = element('div', `xm-holly xm-holly--${side}`);
+  holly.appendChild(artImage('holly', 'xm-holly__img', holly));
+  return holly;
+}
+
 function mountCorners(effects) {
   const corners = element('div', 'xm-corners xm-root');
   corners.setAttribute('aria-hidden', 'true');
   for (const side of ['left', 'right']) {
-    const holly = element('div', `xm-holly xm-holly--${side}`);
-    holly.appendChild(artImage('holly', 'xm-holly__img', holly));
-    corners.appendChild(holly);
+    if (SHOW_HOLLY) corners.appendChild(buildHolly(side));
     if (SHOW_BAUBLES) corners.appendChild(buildBauble(side, effects));
   }
   document.body.appendChild(corners);

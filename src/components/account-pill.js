@@ -2,6 +2,7 @@ import { walletClient } from '../api/wallet-client.js';
 import { hasRecentSession } from '../api/wallet-session.js';
 import { connectWalletSocket } from '../api/wallet-live.js';
 import { openLoginModal } from './login-modal.js';
+import { createIcon } from './icons.js';
 
 const RACE_PATH_PREFIX = '/chocobo-racing/race';
 const VAULT_PATH_PREFIX = '/ishgardian-vaults/vault';
@@ -162,14 +163,16 @@ function mountPill() {
     gilNode = null;
     identityNode = null;
     while (link.firstChild) link.removeChild(link.firstChild);
-    link.appendChild(el('span', 'py-1 text-sm font-semibold text-slate-100', 'Sign in'));
+    const label = el('span', 'flex items-center gap-1.5 whitespace-nowrap py-1 text-sm font-semibold text-slate-100');
+    label.append(createIcon('user', 'text-base'), 'Sign in');
+    link.appendChild(label);
   };
 
   const paintSignedIn = (wallet) => {
     if (!gilNode) {
       while (link.firstChild) link.removeChild(link.firstChild);
       const details = el('span', 'flex min-w-0 flex-col items-end leading-tight');
-      identityNode = el('span', 'hidden max-w-56 truncate text-[11px] text-slate-300 sm:block');
+      identityNode = el('span', 'block max-w-56 truncate text-[11px] text-slate-300 max-sm:hidden');
       gilNode = el('span', 'account-pill__gil whitespace-nowrap py-1 text-sm font-bold sm:py-0');
       details.appendChild(identityNode);
       details.appendChild(gilNode);

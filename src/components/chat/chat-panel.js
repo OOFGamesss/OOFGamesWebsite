@@ -1,6 +1,7 @@
 import './chat.css';
 import { createChatClient } from './chat-client.js';
 import { createEmojiPicker, createShortcodeMenu, insertIntoField } from './emoji-picker.js';
+import { createIcon } from '../icons.js';
 
 const OPEN_KEY = 'oof-chat-open';
 const RECONNECT_STEPS = [1000, 2000, 4000, 8000, 15000];
@@ -90,7 +91,7 @@ export function mountChat({
   handle.type = 'button';
   handle.setAttribute('aria-label', 'Toggle chat');
   const handleText = el('span', 'oof-chat__handle-text', title);
-  const handleIcon = el('span', '', '\u{1F4AC}');
+  const handleIcon = createIcon('chat');
   const unread = el('span', 'oof-chat__unread', '0');
   handle.append(handleIcon, handleText, unread);
 
@@ -100,9 +101,10 @@ export function mountChat({
   const titleNode = el('div', 'oof-chat__title', title);
   const viewers = el('div', 'oof-chat__viewers', '');
   headerLeft.append(titleNode, viewers);
-  const closeButton = el('button', 'oof-chat__close', '×');
+  const closeButton = el('button', 'oof-chat__close');
   closeButton.type = 'button';
   closeButton.setAttribute('aria-label', 'Close chat');
+  closeButton.append(createIcon('close'));
   header.append(headerLeft, closeButton);
 
   const messages = el('div', 'oof-chat__messages');
@@ -141,14 +143,16 @@ export function mountChat({
   renameInput.autocomplete = 'off';
   renameInput.maxLength = 24;
   renameInput.setAttribute('aria-label', 'Your name');
-  const renameSave = el('button', 'oof-chat__rename-action', '✓');
+  const renameSave = el('button', 'oof-chat__rename-action');
   renameSave.type = 'button';
   renameSave.title = 'Save name';
   renameSave.setAttribute('aria-label', 'Save name');
-  const renameCancel = el('button', 'oof-chat__rename-action', '✕');
+  renameSave.append(createIcon('check'));
+  const renameCancel = el('button', 'oof-chat__rename-action');
   renameCancel.type = 'button';
   renameCancel.title = 'Cancel';
   renameCancel.setAttribute('aria-label', 'Cancel name change');
+  renameCancel.append(createIcon('close'));
   renameBox.append(renameInput, renameSave, renameCancel);
   const recolour = el('button', 'oof-chat__recolour', 'Colour');
   recolour.type = 'button';

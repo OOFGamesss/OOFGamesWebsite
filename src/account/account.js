@@ -1,5 +1,6 @@
 import { walletClient } from '../api/wallet-client.js';
 import { hasRecentSession } from '../api/wallet-session.js';
+import { createIcon } from '../components/icons.js';
 
 const app = document.getElementById('account-app');
 
@@ -41,10 +42,11 @@ function gilStepper(placeholder) {
     const current = Number.parseInt(digitsOf(input.value), 10) || 0;
     input.value = groupDigits(String(Math.max(0, current + direction * STAKE_STEP)));
   };
-  for (const [direction, glyph, label] of [[1, '▲', 'Add 1,000'], [-1, '▼', 'Subtract 1,000']]) {
-    const button = el('button', 'grid w-[17px] flex-1 cursor-pointer place-items-center rounded border-none bg-button text-[0.48rem] leading-none text-slate-100 transition-colors hover:bg-button-hover', glyph);
+  for (const [direction, iconName, label] of [[1, 'chevron-up', 'Add 1,000'], [-1, 'chevron-down', 'Subtract 1,000']]) {
+    const button = el('button', 'grid w-[17px] flex-1 cursor-pointer place-items-center rounded border-none bg-button text-xs leading-none text-slate-100 transition-colors hover:bg-button-hover');
     button.type = 'button';
     button.setAttribute('aria-label', label);
+    button.appendChild(createIcon(iconName, 'stroke-3'));
     button.addEventListener('click', () => step(direction));
     arrows.appendChild(button);
   }

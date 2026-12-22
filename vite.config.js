@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
+import { iconMarkup } from './src/components/icons.js';
 
 const projectRoot = resolve(import.meta.dirname);
 const root = resolve(projectRoot, 'src');
@@ -46,6 +47,19 @@ function siteNav() {
       handler(html) {
         const partial = readFileSync(partialPath, 'utf8').trimEnd();
         return html.replace(/<body[^>]*>/, (bodyTag) => `${bodyTag}\n    ${partial}`);
+      }
+    }
+  };
+}
+
+function siteIcons() {
+  const placeholder = /<i data-icon="([^"]*)"(?: class="([^"]*)")?><\/i>/g;
+  return {
+    name: 'site-icons',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        return html.replace(placeholder, (_match, name, extraClasses) => iconMarkup(name, extraClasses));
       }
     }
   };
@@ -116,7 +130,7 @@ function sitemap() {
 export default defineConfig({
   root,
   publicDir,
-  plugins: [tailwindcss(), gameImageManifests(), siteNav(), chocoboRaceDevFallback(), drtBracketDevFallback(), vaultDevFallback(), devCspAllowsViteClient(), sitemap()],
+  plugins: [tailwindcss(), gameImageManifests(), siteNav(), siteIcons(), chocoboRaceDevFallback(), drtBracketDevFallback(), vaultDevFallback(), devCspAllowsViteClient(), sitemap()],
   build: {
     outDir,
     emptyOutDir: true,

@@ -8,18 +8,18 @@
     <meta name="robots" content="noindex" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OOF Games" />
-    <meta property="og:title" content="Live Race | Chocobo Racing" />
+    <meta property="og:title" content="Chocobo Racing • OOF Games" />
     <meta property="og:description" content="Follow a live Chocobo Race in real time. Bet on your favourite chocobos and win big!" />
     <meta property="og:url" content="https://oofgames.fyi/chocobo-racing/race/" />
     <meta property="og:image" content="https://oofgames.fyi/images/chocoboracing.png" />
-    <meta property="og:image:alt" content="Chocobo Racing" />
+    <meta property="og:image:alt" content="Chocobo Racing logo" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Live Race | Chocobo Racing" />
+    <meta name="twitter:title" content="Chocobo Racing • OOF Games" />
     <meta name="twitter:description" content="Follow a live Chocobo Race in real time. Bet on your favourite chocobos and win big!" />
     <meta name="twitter:image" content="https://oofgames.fyi/images/chocoboracing.png" />
-    <meta name="twitter:image:alt" content="Chocobo Racing" />
+    <meta name="twitter:image:alt" content="Chocobo Racing logo" />
     <link rel="icon" type="image/png" href="/images/chocoboracing.png" />
-    <title>Live Race | Chocobo Racing</title>
+    <title>Chocobo Racing • OOF Games</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" />
@@ -93,7 +93,7 @@
       </header>
 
       <section id="house-offline" class="panel code-entry hidden">
-        <h2>🛠️ House track is offline</h2>
+        <h2><i data-icon="wrench"></i> House track is offline</h2>
         <p>The house races are temporarily down. Your gil is safe - any bets from an interrupted race are refunded automatically. This page reconnects on its own as soon as racing resumes.</p>
       </section>
 
@@ -177,8 +177,8 @@
                   <span class="stepper">
                     <input id="stake-all" type="text" inputmode="numeric" class="cr-input" placeholder="Gil" />
                     <span class="stepper__arrows">
-                      <button type="button" class="stepper__btn" data-dir="1" aria-label="Add 1,000">▲</button>
-                      <button type="button" class="stepper__btn" data-dir="-1" aria-label="Subtract 1,000">▼</button>
+                      <button type="button" class="stepper__btn" data-dir="1" aria-label="Add 1,000"><i data-icon="chevron-up"></i></button>
+                      <button type="button" class="stepper__btn" data-dir="-1" aria-label="Subtract 1,000"><i data-icon="chevron-down"></i></button>
                     </span>
                   </span>
                 </label>
@@ -245,7 +245,7 @@
 
     <div id="pin-changed-modal" class="fixed inset-0 z-50 flex items-center justify-center px-4" style="display:none; background:rgba(0,0,0,0.75);">
       <div class="panel w-full max-w-sm p-7 text-center">
-        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl border border-line bg-night-deep text-3xl">🔑</div>
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl border border-line bg-night-deep text-3xl text-accent-text"><i data-icon="key"></i></div>
         <h2 class="neon-heading text-xl text-white">Uh-oh!</h2>
         <p class="mt-1 text-lg font-semibold text-slate-100">Your PIN has changed</p>
         <p class="mt-3 text-sm text-slate-400">The PIN has been changed. Please grab your new PIN from the host.</p>
@@ -257,7 +257,7 @@
       <div class="panel modal__card">
         <div class="modal__head">
           <h2>Enter your PIN</h2>
-          <button id="pin-close" class="modal__close" aria-label="Close">✕</button>
+          <button id="pin-close" class="modal__close" aria-label="Close"><i data-icon="close"></i></button>
         </div>
         <form id="pin-form">
           <input id="pin-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" placeholder="••••••" class="cr-input pin-input" />

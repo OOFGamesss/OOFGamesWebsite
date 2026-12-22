@@ -127,6 +127,14 @@
     @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-accent bg-button px-5 py-3 font-semibold text-slate-100 transition-colors hover:bg-button-hover hover:text-white;
   }
 
+  .icon {
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+  }
+
   .install-step {
     @apply flex gap-4 rounded-xl border border-line bg-night-deep p-4;
   }

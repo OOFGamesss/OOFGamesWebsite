@@ -1,4 +1,5 @@
 import { EMOJI_CATEGORIES, emojiByCode, searchEmoji } from './emoji-data.js';
+import { createIcon } from '../icons.js';
 
 const RECENT_KEY = 'oof-chat-emoji-recent';
 const RECENT_MAX = 16;
@@ -47,9 +48,10 @@ export function insertIntoField(field, text) {
 }
 
 export function createEmojiPicker({ onPick } = {}) {
-  const button = el('button', 'oof-chat__emoji-toggle', '\u{1F642}');
+  const button = el('button', 'oof-chat__emoji-toggle');
   button.type = 'button';
   button.setAttribute('aria-label', 'Insert emoji');
+  button.append(createIcon('smile'));
   button.setAttribute('aria-expanded', 'false');
 
   const popup = el('div', 'oof-chat__emoji-popup oof-chat__hidden');
@@ -124,10 +126,11 @@ export function createEmojiPicker({ onPick } = {}) {
     if (state.built) return;
     state.built = true;
     for (const group of EMOJI_CATEGORIES) {
-      const tab = el('button', 'oof-chat__emoji-tab', group.icon);
+      const tab = el('button', 'oof-chat__emoji-tab');
       tab.type = 'button';
       tab.title = group.label;
       tab.setAttribute('aria-label', group.label);
+      tab.append(createIcon(group.icon));
       tab.setAttribute('aria-pressed', 'false');
       tab.addEventListener('click', () => {
         search.value = '';

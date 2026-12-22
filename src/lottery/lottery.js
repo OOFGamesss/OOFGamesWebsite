@@ -4,6 +4,7 @@ import { apiBaseUrl, walletClient } from '../api/wallet-client.js';
 import { hasRecentSession } from '../api/wallet-session.js';
 import { openLoginModal } from '../components/login-modal.js';
 import { mountChat } from '../components/chat/chat-panel.js';
+import { createIcon } from '../components/icons.js';
 import { createDrawMachine } from './draw-machine.js';
 import lotteryAudio from './lottery-audio.js';
 
@@ -34,6 +35,12 @@ function el(tag, className = '', text = '') {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text) node.textContent = text;
+  return node;
+}
+
+function elWithIcon(tag, className, iconName, text) {
+  const node = el(tag, className);
+  node.append(createIcon(iconName), ` ${text}`);
   return node;
 }
 
@@ -523,9 +530,10 @@ function addLine() {
 function basketItem(line, onRemove) {
   const item = el('li');
   item.appendChild(ballRow(line.main_numbers, line.bonus_number));
-  const remove = el('button', 'basket-remove', '✕');
+  const remove = el('button', 'basket-remove');
   remove.type = 'button';
   remove.setAttribute('aria-label', 'Remove ticket');
+  remove.appendChild(createIcon('close'));
   remove.addEventListener('click', onRemove);
   item.appendChild(remove);
   return item;
@@ -563,11 +571,12 @@ function showPurchaseToast(tickets) {
   if (existing) existing.remove();
   const toast = el('div', 'lotto-toast');
   const head = el('div', 'lotto-toast__head');
-  head.appendChild(el('span', 'lotto-toast__title',
-    `🎟️ ${tickets.length} ticket${tickets.length === 1 ? '' : 's'} bought - good luck!`));
-  const dismiss = el('button', 'modal__close', '✕');
+  head.appendChild(elWithIcon('span', 'lotto-toast__title', 'ticket',
+    `${tickets.length} ticket${tickets.length === 1 ? '' : 's'} bought - good luck!`));
+  const dismiss = el('button', 'modal__close');
   dismiss.type = 'button';
   dismiss.setAttribute('aria-label', 'Dismiss');
+  dismiss.appendChild(createIcon('close'));
   dismiss.addEventListener('click', () => toast.remove());
   head.appendChild(dismiss);
   toast.appendChild(head);
@@ -957,15 +966,15 @@ function renderStats(stats) {
     const hot = sorted[0];
     const cold = sorted[sorted.length - 1];
     const overdue = [...stats.main_numbers].sort((a, b) => b.draws_since_seen - a.draws_since_seen)[0];
-    const chip = (label, row, bonus = false) => {
+    const chip = (iconName, label, row, bonus = false) => {
       const node = el('span', 'stat-chip');
-      node.appendChild(el('span', '', label));
+      node.appendChild(elWithIcon('span', '', iconName, label));
       node.appendChild(ballChip(row.number, { bonus }));
       return node;
     };
-    highlights.appendChild(chip('🔥 Hot', hot));
-    highlights.appendChild(chip('🧊 Cold', cold));
-    highlights.appendChild(chip('⏳ Overdue', overdue));
+    highlights.appendChild(chip('flame', 'Hot', hot));
+    highlights.appendChild(chip('snowflake', 'Cold', cold));
+    highlights.appendChild(chip('hourglass', 'Overdue', overdue));
   }
   const maxMain = Math.max(1, ...stats.main_numbers.map((row) => row.times_drawn));
   const maxBonus = Math.max(1, ...stats.bonus_numbers.map((row) => row.times_drawn));
@@ -1048,7 +1057,7 @@ function historyDetails(draw) {
 
   const totalWinners = Object.values(draw.winners_by_tier).reduce((sum, count) => sum + count, 0);
   if (draw.jackpot_winner_count > 0) {
-    body.appendChild(el('p', 'history-detail is-jackpot', `💰 Jackpot won - ${gil(draw.jackpot_paid)} paid out!`));
+    body.appendChild(elWithIcon('p', 'history-detail is-jackpot', 'money-bag', `Jackpot won - ${gil(draw.jackpot_paid)} paid out!`));
   }
   body.appendChild(el('p', 'history-detail history-detail--muted', poolLine(draw)));
   if (totalWinners === 0) {
@@ -1071,6 +1080,14 @@ function historyDetails(draw) {
   return body;
 }
 
+function jackpotWonMarker() {
+  const marker = el('span', 'is-jackpot');
+  marker.setAttribute('role', 'img');
+  marker.setAttribute('aria-label', 'Jackpot won');
+  marker.appendChild(createIcon('money-bag'));
+  return marker;
+}
+
 function renderHistory(draws, append) {
   const list = $('history-list');
   if (!append) list.replaceChildren();
@@ -1090,10 +1107,10 @@ function renderHistory(draws, append) {
     head.appendChild(ballRow(draw.main_numbers, draw.bonus_number));
     const meta = el('span', 'history-meta');
     const mine = state.myTicketsByDraw.get(draw.draw_id) || [];
-    if (draw.jackpot_winner_count > 0) meta.appendChild(el('span', 'is-jackpot', '💰 '));
+    if (draw.jackpot_winner_count > 0) meta.append(jackpotWonMarker(), ' ');
     meta.appendChild(el('span', '', mine.length > 0 ? `${mine.length} of your tickets` : `${draw.ticket_count} tickets`));
     head.appendChild(meta);
-    head.appendChild(el('span', 'history-chevron', '▾'));
+    head.appendChild(createIcon('chevron-down', 'history-chevron'));
     item.appendChild(head);
 
     let body = null;
@@ -1299,8 +1316,8 @@ async function showWinnerPopup(result, expiresAtMs) {
   if (state.winnerPopupFor !== result.draw_id) return;
   content.replaceChildren();
   if (result.jackpot_winner_count > 0) {
-    content.appendChild(el('p', 'winner-banner winner-banner--won',
-      `💰 JACKPOT WON - ${gil(result.jackpot_paid)} paid out!`));
+    content.appendChild(elWithIcon('p', 'winner-banner winner-banner--won', 'money-bag',
+      `JACKPOT WON - ${gil(result.jackpot_paid)} paid out!`));
   } else {
     content.appendChild(el('p', 'winner-banner',
       'Nobody hit the jackpot - it rolls over and keeps growing!'));
@@ -1310,8 +1327,8 @@ async function showWinnerPopup(result, expiresAtMs) {
     const nextAt = parseUtc(state.current.scheduled_at).toLocaleString('en-GB', {
       weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
     });
-    content.appendChild(el('p', 'winner-banner winner-banner--next',
-      `🎟️ Ticket sales are now open - next draw ${nextAt}!`));
+    content.appendChild(elWithIcon('p', 'winner-banner winner-banner--next', 'ticket',
+      `Ticket sales are now open - next draw ${nextAt}!`));
   }
   if (!response.ok) {
     content.appendChild(el('p', 'history-detail history-detail--muted', 'Could not load the winners.'));

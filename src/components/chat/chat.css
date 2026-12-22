@@ -47,6 +47,11 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.oof-chat__handle .icon {
+  width: 18px;
+  height: 18px;
+}
+
 .oof-chat__handle:hover {
   background: var(--color-button-hover);
   color: #ffffff;
@@ -407,8 +412,6 @@
   cursor: not-allowed;
 }
 
-.oof-chat__emoji-toggle,
-.oof-chat__emoji-tab,
 .oof-chat__emoji,
 .oof-chat__shortcode-emoji {
   font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', sans-serif;
@@ -419,6 +422,7 @@
   border: 1px solid var(--color-accent);
   border-radius: 8px;
   background: var(--color-button);
+  color: #f1f5f9;
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
@@ -460,6 +464,7 @@
   border: none;
   border-radius: 8px;
   background: transparent;
+  color: var(--oof-chat-text);
   font-size: 16px;
   line-height: 1.2;
   opacity: 0.55;
@@ -619,6 +624,11 @@
     justify-content: center;
     font-size: 20px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  }
+
+  .oof-chat__handle .icon {
+    width: 24px;
+    height: 24px;
   }
 
   .oof-chat__handle-text {

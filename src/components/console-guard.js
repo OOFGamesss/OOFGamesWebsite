@@ -1,3 +1,5 @@
+import { createIcon } from './icons.js';
+
 const FLAG = 'oof-console-guard';
 const HOME = '/';
 const SUS_IMAGE = '/images/susdog.jpg';
@@ -94,7 +96,7 @@ function showSusModal() {
   const close = document.createElement('button');
   close.type = 'button';
   close.setAttribute('aria-label', 'Close');
-  close.textContent = '✕';
+  close.appendChild(createIcon('close'));
   close.style.cssText =
     'position:absolute;top:0.5rem;right:0.5rem;width:2.25rem;height:2.25rem;border:none;border-radius:8px;cursor:pointer;font-size:1.1rem;font-weight:700;color:#fff;background:#43318c;';
   close.addEventListener('click', () => overlay.remove());
