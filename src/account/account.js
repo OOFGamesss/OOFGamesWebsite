@@ -28,7 +28,7 @@ function groupDigits(value) {
 
 function gilStepper(placeholder) {
   const wrap = el('span', 'relative inline-flex w-full sm:flex-1');
-  const input = el('input', 'w-full rounded-xl border border-neon-violet/30 bg-night-deep/80 px-4 py-2 pr-8 text-slate-100 placeholder-slate-500 focus:border-neon-cyan focus:outline-none');
+  const input = el('input', 'w-full rounded-xl border border-line bg-night-deep px-4 py-2 pr-8 text-slate-100 placeholder-slate-500 focus:border-accent-text focus:outline-none');
   input.type = 'text';
   input.inputMode = 'numeric';
   input.placeholder = placeholder;
@@ -42,7 +42,7 @@ function gilStepper(placeholder) {
     input.value = groupDigits(String(Math.max(0, current + direction * STAKE_STEP)));
   };
   for (const [direction, glyph, label] of [[1, '▲', 'Add 1,000'], [-1, '▼', 'Subtract 1,000']]) {
-    const button = el('button', 'grid w-[17px] flex-1 cursor-pointer place-items-center rounded border-none bg-gradient-to-b from-neon-violet to-neon-magenta text-[0.48rem] leading-none text-night-deep shadow transition hover:brightness-125 active:brightness-90', glyph);
+    const button = el('button', 'grid w-[17px] flex-1 cursor-pointer place-items-center rounded border-none bg-line text-[0.48rem] leading-none text-slate-200 transition-colors hover:bg-line-strong', glyph);
     button.type = 'button';
     button.setAttribute('aria-label', label);
     button.addEventListener('click', () => step(direction));
@@ -105,7 +105,7 @@ function primaryButton(text) {
 }
 
 function subtleButton(text) {
-  const button = el('button', 'rounded-xl border border-neon-violet/40 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-neon-cyan hover:text-neon-cyan', text);
+  const button = el('button', 'rounded-xl border border-line px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-line-strong hover:text-white', text);
   button.type = 'button';
   return button;
 }
@@ -121,10 +121,10 @@ function renderLogin(message = '') {
   stopCountdown();
   clear(app);
   const panel = el('section', 'panel mx-auto flex w-full max-w-md flex-col gap-5 p-10 text-center');
-  panel.appendChild(el('h2', 'text-2xl font-semibold text-neon-gold', 'Connect your wallet'));
+  panel.appendChild(el('h2', 'text-2xl font-semibold text-white', 'Connect your wallet'));
   panel.appendChild(el('p', 'text-sm text-slate-300', 'Enter the account token an OOF Games host gave you in-game.'));
 
-  const input = el('input', 'w-full rounded-xl border border-neon-violet/30 bg-night-deep/80 px-4 py-3 text-center font-mono tracking-widest text-slate-100 placeholder-slate-500 focus:border-neon-cyan focus:outline-none');
+  const input = el('input', 'w-full rounded-xl border border-line bg-night-deep px-4 py-3 text-center font-mono tracking-widest text-slate-100 placeholder-slate-500 focus:border-accent-text focus:outline-none');
   input.type = 'password';
   input.placeholder = 'OOF-XXXX-XXXX-XXXX';
   input.autocomplete = 'off';
@@ -175,12 +175,12 @@ function balanceCard() {
   panel.appendChild(identity);
 
   const balances = el('div', 'grid grid-cols-1 gap-3 sm:grid-cols-2');
-  const totalBox = el('div', 'rounded-xl border border-neon-gold/30 bg-night-deep/60 p-4');
+  const totalBox = el('div', 'rounded-xl border border-line bg-night-deep p-4');
   totalBox.appendChild(el('p', 'text-xs uppercase tracking-wide text-slate-400', 'Balance'));
   totalBox.appendChild(el('p', 'text-2xl font-bold text-neon-gold', gil(wallet.balance)));
-  const availableBox = el('div', 'rounded-xl border border-neon-cyan/30 bg-night-deep/60 p-4');
+  const availableBox = el('div', 'rounded-xl border border-line bg-night-deep p-4');
   availableBox.appendChild(el('p', 'text-xs uppercase tracking-wide text-slate-400', 'Available'));
-  availableBox.appendChild(el('p', 'text-2xl font-bold text-neon-cyan', gil(wallet.available)));
+  availableBox.appendChild(el('p', 'text-2xl font-bold text-white', gil(wallet.available)));
   balances.appendChild(totalBox);
   balances.appendChild(availableBox);
   panel.appendChild(balances);
@@ -191,7 +191,7 @@ function balanceCard() {
 function pendingCard(container) {
   const pending = state.wallet.pending_withdrawal;
   const panel = el('section', 'panel flex flex-col gap-3 border border-neon-gold/40 p-6');
-  panel.appendChild(el('h3', 'text-lg font-semibold text-neon-gold', 'Pending withdrawal'));
+  panel.appendChild(el('h3', 'text-lg font-semibold text-white', 'Pending withdrawal'));
   panel.appendChild(el('p', 'text-sm text-slate-300', `${gil(pending.amount)} is on hold for cash-out. Give your PIN to a host in-game to complete it.`));
 
   const countdown = el('p', 'text-sm text-slate-400', `Expires in ${remainingText(pending.expires_at)}`);
@@ -225,7 +225,7 @@ function pendingCard(container) {
 
 function withdrawCard(container) {
   const panel = el('section', 'panel flex flex-col gap-3 p-6');
-  panel.appendChild(el('h3', 'text-lg font-semibold text-neon-violet', 'Withdraw Gil'));
+  panel.appendChild(el('h3', 'text-lg font-semibold text-white', 'Withdraw Gil'));
   panel.appendChild(el('p', 'text-sm text-slate-300', 'Request a withdrawal PIN, then hand the PIN to a host in-game within 15 minutes. The amount is held from your available balance until it completes, expires or you cancel.'));
 
   const row = el('div', 'flex flex-col gap-3 sm:flex-row');
@@ -262,8 +262,8 @@ function renderPinReveal(data) {
   stopCountdown();
   clear(app);
   const panel = el('section', 'panel mx-auto flex w-full max-w-md flex-col gap-4 p-10 text-center');
-  panel.appendChild(el('h2', 'text-xl font-semibold text-neon-gold', 'Your withdrawal PIN'));
-  panel.appendChild(el('p', 'font-mono text-5xl font-black tracking-[0.3em] text-neon-cyan', data.pin));
+  panel.appendChild(el('h2', 'text-xl font-semibold text-white', 'Your withdrawal PIN'));
+  panel.appendChild(el('p', 'font-mono text-5xl font-black tracking-[0.3em] text-white', data.pin));
   panel.appendChild(el('p', 'text-sm text-slate-300', `Tell this PIN to an OOF Games host in-game to collect ${gil(data.amount)}.`));
 
   const countdown = el('p', 'text-sm text-slate-400', `Expires in ${remainingText(data.expires_at)}`);
@@ -297,21 +297,21 @@ const FILTERS = [
 
 function historyCard(container) {
   const panel = el('section', 'panel flex flex-col gap-3 p-6');
-  panel.appendChild(el('h3', 'text-lg font-semibold text-neon-violet', 'Transaction history'));
+  panel.appendChild(el('h3', 'text-lg font-semibold text-white', 'Transaction history'));
 
   const chips = el('div', 'flex flex-wrap gap-2');
   const chipButtons = new Map();
   panel.appendChild(chips);
 
-  const list = el('div', 'flex flex-col divide-y divide-neon-violet/10');
+  const list = el('div', 'flex flex-col divide-y divide-line');
   panel.appendChild(list);
   const status = statusLine();
   panel.appendChild(status);
 
   const pager = el('div', 'flex items-center justify-between');
-  const prev = subtleButton('⇠ Newer');
+  const prev = subtleButton('← Newer');
   const pageLabel = el('span', 'text-xs text-slate-500', '');
-  const next = subtleButton('Older ⇢');
+  const next = subtleButton('Older →');
   pager.appendChild(prev);
   pager.appendChild(pageLabel);
   pager.appendChild(next);
@@ -320,9 +320,7 @@ function historyCard(container) {
   const updateChips = () => {
     for (const [value, chip] of chipButtons) {
       const active = value === state.filter;
-      chip.classList.toggle('bg-neon-violet/20', active);
-      chip.classList.toggle('text-neon-cyan', active);
-      chip.classList.toggle('border-neon-cyan/60', active);
+      chip.classList.toggle('is-chosen', active);
       chip.classList.toggle('text-slate-400', !active);
     }
   };
@@ -332,11 +330,11 @@ function historyCard(container) {
     for (let i = 0; i < 4; i += 1) {
       const row = el('div', 'flex animate-pulse items-center justify-between gap-3 py-3');
       const left = el('div', 'flex flex-col gap-2');
-      left.appendChild(el('div', 'h-4 w-24 rounded bg-neon-violet/15'));
-      left.appendChild(el('div', 'h-3 w-36 rounded bg-neon-violet/10'));
+      left.appendChild(el('div', 'h-4 w-24 rounded bg-white/10'));
+      left.appendChild(el('div', 'h-3 w-36 rounded bg-white/5'));
       const right = el('div', 'flex flex-col items-end gap-2');
-      right.appendChild(el('div', 'h-4 w-20 rounded bg-neon-violet/15'));
-      right.appendChild(el('div', 'h-3 w-28 rounded bg-neon-violet/10'));
+      right.appendChild(el('div', 'h-4 w-20 rounded bg-white/10'));
+      right.appendChild(el('div', 'h-3 w-28 rounded bg-white/5'));
       row.appendChild(left);
       row.appendChild(right);
       list.appendChild(row);
@@ -389,7 +387,7 @@ function historyCard(container) {
   });
 
   for (const filter of FILTERS) {
-    const chip = el('button', 'rounded-full border border-neon-violet/30 px-3 py-1 text-xs font-semibold transition hover:text-neon-cyan', filter.label);
+    const chip = el('button', 'cursor-pointer rounded-md border border-line px-3 py-1 text-xs font-semibold transition hover:text-white', filter.label);
     chip.type = 'button';
     chip.addEventListener('click', () => {
       state.filter = filter.value;
@@ -421,7 +419,7 @@ function renderDashboard() {
   const footer = el('div', 'flex justify-center');
   const logout = el(
     'button',
-    'rounded-xl border-2 border-red-500/70 bg-red-500/10 px-8 py-3 text-base font-bold text-red-400 shadow-lg shadow-red-500/20 transition hover:bg-red-500/25 hover:text-red-300',
+    'rounded-xl border border-red-500/50 bg-red-500/10 px-8 py-3 text-base font-semibold text-red-400 transition hover:bg-red-500/20 hover:text-red-300',
     'Sign out'
   );
   logout.type = 'button';

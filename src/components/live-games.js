@@ -1,7 +1,6 @@
 import { liveSessions } from '../api/chocobo-racing-client.js';
 import { liveSessions as drtLiveSessions } from '../api/minigames-emporium-client.js';
 import { lotteryClient } from '../api/lottery-client.js';
-import { enableCardHover } from '../utils/card-hover.js';
 
 const POLL_MS = 15000;
 const RACE_BASE = '/chocobo-racing/race/';
@@ -13,32 +12,31 @@ const PHASES = {
   Betting: { label: 'Betting Open', tone: 'green', pulse: true },
   BetsClosed: { label: 'Bets closed', tone: 'gold', pulse: false },
   Racing: { label: 'Racing now', tone: 'red', pulse: true },
-  Finished: { label: 'Race finished', tone: 'violet', pulse: false },
-  Idle: { label: 'Lobby open', tone: 'violet', pulse: false },
+  Finished: { label: 'Race finished', tone: 'neutral', pulse: false },
+  Idle: { label: 'Lobby open', tone: 'neutral', pulse: false },
 };
 
 const DRT_PHASES = {
   registration: { label: 'Sign-ups open', tone: 'green', pulse: true },
   tournament: { label: 'Tournament live', tone: 'red', pulse: true },
-  complete: { label: 'Tournament finished', tone: 'violet', pulse: false },
+  complete: { label: 'Tournament finished', tone: 'neutral', pulse: false },
 };
 
 const DRT_CTA = {
-  registration: 'Join & Watch ➔',
-  tournament: 'Watch Live ➔',
-  complete: 'View Results ➔',
+  registration: 'Join & Watch →',
+  tournament: 'Watch Live →',
+  complete: 'View Results →',
 };
 
 const TONES = {
   green: 'bg-neon-green/15 text-neon-green',
   gold: 'bg-neon-gold/15 text-neon-gold',
   red: 'bg-red-500/15 text-red-400',
-  violet: 'bg-neon-violet/20 text-slate-300',
+  neutral: 'bg-white/5 text-slate-300',
 };
 
 const grid = document.querySelector('[data-live-grid]');
 const hostRegion = document.querySelector('[data-live-hosts]');
-const drtSection = document.querySelector('[data-drt-section]');
 const drtRegion = document.querySelector('[data-drt-hosts]');
 
 let lastPayload = '';
@@ -57,7 +55,7 @@ const parseUtcMs = (value) =>
 
 function phasePill(meta) {
   const pill = document.createElement('span');
-  pill.className = `inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${TONES[meta.tone]}`;
+  pill.className = `tag ${TONES[meta.tone]}`;
 
   const dot = document.createElement('span');
   dot.className = 'relative flex h-1.5 w-1.5';
@@ -79,15 +77,13 @@ const drtPill = (phase) => phasePill(DRT_PHASES[phase] || DRT_PHASES.registratio
 
 function venueImage(url, alt, fallbackSrc) {
   const img = document.createElement('img');
-  img.className = 'mx-auto h-28 w-28 rounded-xl object-cover';
+  img.className = 'hub-card__logo object-cover';
   img.alt = alt;
   img.loading = 'lazy';
   img.referrerPolicy = 'no-referrer';
-  img.style.filter = 'drop-shadow(0 0 10px rgba(139, 92, 255, 0.6))';
 
   const fallback = () => {
     img.src = fallbackSrc;
-    img.classList.add('object-contain');
     img.classList.remove('object-cover');
   };
   img.addEventListener('error', fallback, { once: true });
@@ -100,29 +96,44 @@ function venueImage(url, alt, fallbackSrc) {
   return img;
 }
 
-function buildCard({ href, title, pill, stats, cta, image }) {
-  const card = document.createElement('a');
-  card.href = href;
-  card.className = 'panel group flex flex-col gap-3 p-6 transition-transform duration-150';
-  card.setAttribute('data-plugin-card', '');
+function buildCardHead({ game, title, image }) {
+  const head = document.createElement('div');
+  head.className = 'hub-card__head';
 
-  const heading = document.createElement('h4');
-  heading.className = 'text-center text-xl font-semibold text-neon-gold';
+  const label = document.createElement('p');
+  label.className = 'hub-card__label';
+  label.textContent = game;
+
+  const heading = document.createElement('h3');
+  heading.className = 'hub-card__title break-words';
   heading.textContent = title;
 
+  const names = document.createElement('div');
+  names.className = 'min-w-0';
+  names.append(label, heading);
+
+  head.append(image, names);
+  return head;
+}
+
+function buildCard({ href, game, title, pill, stats, cta, image }) {
+  const card = document.createElement('a');
+  card.href = href;
+  card.className = 'panel hub-card';
+
   const status = document.createElement('div');
-  status.className = 'flex justify-center';
+  status.className = 'flex';
   status.appendChild(pill);
 
   const statLine = document.createElement('p');
-  statLine.className = 'text-center text-sm text-slate-300';
+  statLine.className = 'hub-card__text';
   statLine.textContent = stats;
 
   const action = document.createElement('span');
-  action.className = 'mt-auto text-center text-sm font-semibold text-neon-cyan group-hover:underline';
+  action.className = 'hub-card__action';
   action.textContent = cta;
 
-  card.append(image, heading, status, statLine, action);
+  card.append(buildCardHead({ game, title, image }), status, statLine, action);
   return card;
 }
 
@@ -150,10 +161,11 @@ function hostCard(session) {
   const title = session.venueName || session.hostName || 'Chocobo Racing';
   return buildCard({
     href: `${RACE_BASE}?s=${encodeURIComponent(session.sessionId)}`,
+    game: 'Chocobo Racing',
     title,
     pill: racePill(session.phase),
     stats: session.mode === 'grand_national' ? raffleStats(session) : classicStats(session),
-    cta: 'Watch Live ➔',
+    cta: 'Watch Live →',
     image: venueImage(session.venueImageUrl, `${title} venue image`, RACE_FALLBACK_IMAGE),
   });
 }
@@ -175,6 +187,7 @@ function drtCard(session) {
   const title = session.venueName || session.hostName || 'Deathroll Tournament';
   return buildCard({
     href: `${DRT_BASE}?s=${encodeURIComponent(session.sessionId)}`,
+    game: 'Deathroll Tournament',
     title,
     pill: drtPill(session.phase),
     stats: drtStats(session),
@@ -186,14 +199,11 @@ function drtCard(session) {
 function renderHosts(sessions) {
   hostRegion.textContent = '';
   sessions.forEach((s) => hostRegion.appendChild(hostCard(s)));
-  enableCardHover(hostRegion);
 }
 
 function renderDrt(sessions) {
-  drtSection.classList.toggle('hidden', sessions.length === 0);
   drtRegion.textContent = '';
   sessions.forEach((s) => drtRegion.appendChild(drtCard(s)));
-  enableCardHover(drtRegion);
 }
 
 function renderHouse(house) {
@@ -317,7 +327,7 @@ async function pollLottery() {
 }
 
 async function pollDrt() {
-  if (!drtSection || !drtRegion) {
+  if (!drtRegion) {
     return;
   }
   const result = await drtLiveSessions();

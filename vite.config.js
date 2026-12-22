@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
@@ -29,6 +29,25 @@ function gameImageManifests() {
     name: 'game-image-manifests',
     buildStart: generateManifests,
     configureServer: generateManifests
+  };
+}
+
+function siteNav() {
+  const partialPath = resolve(root, 'partials/site-nav.html');
+  return {
+    name: 'site-nav',
+    configureServer(server) {
+      server.watcher.on('change', (changedPath) => {
+        if (resolve(changedPath) === partialPath) server.ws.send({ type: 'full-reload' });
+      });
+    },
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        const partial = readFileSync(partialPath, 'utf8').trimEnd();
+        return html.replace(/<body[^>]*>/, (bodyTag) => `${bodyTag}\n    ${partial}`);
+      }
+    }
   };
 }
 
@@ -97,7 +116,7 @@ function sitemap() {
 export default defineConfig({
   root,
   publicDir,
-  plugins: [tailwindcss(), gameImageManifests(), chocoboRaceDevFallback(), drtBracketDevFallback(), vaultDevFallback(), devCspAllowsViteClient(), sitemap()],
+  plugins: [tailwindcss(), gameImageManifests(), siteNav(), chocoboRaceDevFallback(), drtBracketDevFallback(), vaultDevFallback(), devCspAllowsViteClient(), sitemap()],
   build: {
     outDir,
     emptyOutDir: true,

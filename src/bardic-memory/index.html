@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0612" />
+    <meta name="theme-color" content="#0a0a0b" />
     <meta name="description" content="Guess the tune from FFXIV's orchestrion library. Bardic Memory plays half a second of a random track for six points, and lets you stretch the clip to 15 seconds as the points come down." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OOF Games" />
@@ -38,24 +38,23 @@
     <link rel="stylesheet" href="/assets/style.css" />
   </head>
   <body>
-    <main class="relative z-0 mx-auto flex max-w-4xl flex-col gap-10 px-4 py-12">
-      <nav class="text-sm">
-        <a href="/" class="text-neon-cyan hover:underline">⇠ Back to the hub</a>
-      </nav>
-
+    <main class="relative z-0 mx-auto flex max-w-4xl flex-col gap-10 px-4 py-12" style="--accent: #ef4444">
       <header class="text-center">
-        <h1 class="neon-heading text-3xl font-black sm:text-5xl" style="color: #c81e1e; -webkit-text-stroke: 2px #000; text-shadow: 0 0 8px rgba(200, 30, 30, 1), 0 0 20px rgba(200, 30, 30, 0.85), 0 0 50px rgba(200, 30, 30, 0.55), 0 0 100px rgba(200, 30, 30, 0.25);">Bardic Memory</h1>
+        <div class="page-brand">
+          <img src="/images/bardicmemory.png" alt="" class="page-brand__logo" />
+          <h1 class="page-title">Bardic Memory</h1>
+        </div>
         <p class="mt-3 text-slate-300">Guess the tune from FFXIV's orchestrion library.</p>
       </header>
 
       <section data-game-id="bardicmemory" data-accent="#ef4444" class="w-full">
-        <div class="panel flex aspect-video w-full flex-col items-center justify-center gap-3">
+        <div class="panel flex aspect-4/3 w-full flex-col items-center justify-center gap-3">
           <p class="text-sm uppercase tracking-widest text-slate-400">Screenshots coming soon</p>
         </div>
       </section>
 
       <section class="panel p-6">
-        <h2 class="mb-4 text-2xl font-semibold" style="color: #ef4444; text-shadow: 0 0 10px rgba(239, 68, 68, 0.9), 0 0 25px rgba(239, 68, 68, 0.6), 0 0 50px rgba(239, 68, 68, 0.3);">About the plugin</h2>
+        <h2 class="section-title mb-4">About the plugin</h2>
         <p class="text-slate-300">
           Bardic Memory is a Dalamud plugin that turns the game's own orchestrion library into a music guessing game.
           Each round picks a random track and plays you the opening of it, starting with just half a second. Name it
@@ -67,7 +66,7 @@
       </section>
 
       <section class="panel p-6">
-        <h2 class="mb-6 text-2xl font-semibold" style="color: #ef4444; text-shadow: 0 0 10px rgba(239, 68, 68, 0.9), 0 0 25px rgba(239, 68, 68, 0.6), 0 0 50px rgba(239, 68, 68, 0.3);">Key Features</h2>
+        <h2 class="section-title mb-6">Key Features</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="install-step flex-col items-start gap-1">
             <span class="font-semibold text-slate-200">The Real Opening of the Track</span>
@@ -121,7 +120,7 @@
       </section>
 
       <section class="panel p-6">
-        <h2 class="mb-4 text-2xl font-semibold" style="color: #ef4444; text-shadow: 0 0 10px rgba(239, 68, 68, 0.9), 0 0 25px rgba(239, 68, 68, 0.6), 0 0 50px rgba(239, 68, 68, 0.3);">Interface</h2>
+        <h2 class="section-title mb-4">Interface</h2>
         <p class="mb-6 text-sm text-slate-400">
           The window opens with <code>/bardicmemory</code> and holds four tabs: Play, History, Settings, and Support.
         </p>
@@ -129,7 +128,7 @@
         <div class="flex flex-col gap-8">
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-lg font-semibold" style="color: #fca5a5; text-shadow: 0 0 8px rgba(252, 165, 165, 0.9), 0 0 20px rgba(252, 165, 165, 0.6), 0 0 40px rgba(252, 165, 165, 0.25);">Play</h3>
+            <h3 class="sub-title">Play</h3>
             <p class="text-sm text-slate-300">
               A strip of category buttons sits above six rows, one for each points value, and each row is marked
               <span class="font-semibold text-slate-200">Skipped</span> as you stretch past it. Below them, a bar shows
@@ -142,7 +141,7 @@
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-lg font-semibold" style="color: #fca5a5; text-shadow: 0 0 8px rgba(252, 165, 165, 0.9), 0 0 20px rgba(252, 165, 165, 0.6), 0 0 40px rgba(252, 165, 165, 0.25);">Play: The Reveal</h3>
+            <h3 class="sub-title">Play: The Reveal</h3>
             <p class="text-sm text-slate-300">
               A panel over the play tab shows your score and the track's name, along with the roll's description and
               where it plays. From there you can choose <span class="font-semibold text-slate-200">Play full track</span>,
@@ -152,7 +151,7 @@
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-lg font-semibold" style="color: #fca5a5; text-shadow: 0 0 8px rgba(252, 165, 165, 0.9), 0 0 20px rgba(252, 165, 165, 0.6), 0 0 40px rgba(252, 165, 165, 0.25);">History</h3>
+            <h3 class="sub-title">History</h3>
             <p class="text-sm text-slate-300">
               Five tiles across the top show rounds played, solve rate, total points, average score, and your current
               and best streak. Below them, a table lists each round's song, score, and time, newest first. Times are
@@ -161,7 +160,7 @@
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-lg font-semibold" style="color: #fca5a5; text-shadow: 0 0 8px rgba(252, 165, 165, 0.9), 0 0 20px rgba(252, 165, 165, 0.6), 0 0 40px rgba(252, 165, 165, 0.25);">Settings</h3>
+            <h3 class="sub-title">Settings</h3>
             <p class="text-sm text-slate-300">
               <span class="font-semibold text-slate-200">Silence the game's music during a round</span> is on by
               default, and <span class="font-semibold text-slate-200">Skip songs already guessed correctly</span> is
@@ -172,7 +171,7 @@
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-lg font-semibold" style="color: #fca5a5; text-shadow: 0 0 8px rgba(252, 165, 165, 0.9), 0 0 20px rgba(252, 165, 165, 0.6), 0 0 40px rgba(252, 165, 165, 0.25);">Support</h3>
+            <h3 class="sub-title">Support</h3>
             <p class="text-sm text-slate-300">
               A short FAQ covering how to play, where the songs come from, why your music goes quiet during a round,
               and what a wrong guess costs. A button at the bottom opens the OOF Games Discord.
@@ -183,10 +182,10 @@
       </section>
 
       <section class="panel p-6">
-        <h2 class="mb-4 text-2xl font-semibold" style="color: #ef4444; text-shadow: 0 0 10px rgba(239, 68, 68, 0.9), 0 0 25px rgba(239, 68, 68, 0.6), 0 0 50px rgba(239, 68, 68, 0.3);">Commands</h2>
+        <h2 class="section-title mb-4">Commands</h2>
         <ul class="flex flex-col gap-3">
           <li class="install-step">
-            <code class="font-bold text-neon-cyan">/bardicmemory</code>
+            <code class="font-bold text-accent-text">/bardicmemory</code>
             <span class="ml-2 text-slate-300">Open or close the window.</span>
           </li>
         </ul>
@@ -197,21 +196,21 @@
       </section>
 
       <section class="panel p-6">
-        <h2 class="mb-4 text-2xl font-semibold" style="color: #ef4444; text-shadow: 0 0 10px rgba(239, 68, 68, 0.9), 0 0 25px rgba(239, 68, 68, 0.6), 0 0 50px rgba(239, 68, 68, 0.3);">How to install</h2>
+        <h2 class="section-title mb-4">How to install</h2>
         <p class="mb-6 text-sm text-slate-400">
           Bardic Memory is on the official Dalamud plugin list, so there is no custom repository to add.
         </p>
         <ol class="flex flex-col gap-3">
           <li class="install-step">
-            <span class="font-bold text-neon-cyan">1.</span>
+            <span class="font-bold text-accent-text">1.</span>
             <span>Type <code>/xlplugins</code> in the in-game chat to open the plugin installer.</span>
           </li>
           <li class="install-step">
-            <span class="font-bold text-neon-cyan">2.</span>
+            <span class="font-bold text-accent-text">2.</span>
             <span>Search for <span class="font-semibold text-slate-200">Bardic Memory</span>.</span>
           </li>
           <li class="install-step">
-            <span class="font-bold text-neon-cyan">3.</span>
+            <span class="font-bold text-accent-text">3.</span>
             <span>Click <span class="font-semibold text-slate-200">Install</span>.</span>
           </li>
         </ol>

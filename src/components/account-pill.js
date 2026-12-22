@@ -86,7 +86,7 @@ function mountPill() {
 
   const link = el(
     'a',
-    'fixed right-4 top-4 z-50 flex items-center gap-3 rounded-full border border-neon-violet/40 bg-night-deep/92 px-4 py-2 shadow-lg shadow-night-deep/50 transition hover:border-neon-cyan invisible'
+    'flex min-w-0 items-center rounded-xl border border-line bg-night-panel px-3 py-1 transition-colors hover:border-line-strong invisible'
   );
   link.href = '/account/';
   link.dataset.accountPill = 'true';
@@ -162,17 +162,15 @@ function mountPill() {
     gilNode = null;
     identityNode = null;
     while (link.firstChild) link.removeChild(link.firstChild);
-    link.appendChild(el('span', 'text-base leading-none', '💰'));
-    link.appendChild(el('span', 'text-sm font-semibold text-slate-200', 'Sign in'));
+    link.appendChild(el('span', 'py-1 text-sm font-semibold text-slate-100', 'Sign in'));
   };
 
   const paintSignedIn = (wallet) => {
     if (!gilNode) {
       while (link.firstChild) link.removeChild(link.firstChild);
-      link.appendChild(el('span', 'text-base leading-none', '💰'));
-      const details = el('span', 'flex flex-col items-start leading-tight');
-      identityNode = el('span', 'text-[11px] text-slate-400');
-      gilNode = el('span', 'account-pill__gil text-sm font-bold');
+      const details = el('span', 'flex min-w-0 flex-col items-end leading-tight');
+      identityNode = el('span', 'hidden max-w-56 truncate text-[11px] text-slate-400 sm:block');
+      gilNode = el('span', 'account-pill__gil whitespace-nowrap py-1 text-sm font-bold sm:py-0');
       details.appendChild(identityNode);
       details.appendChild(gilNode);
       link.appendChild(details);
@@ -229,7 +227,8 @@ function mountPill() {
   if (!known) writeCache(null);
   const cached = known ? readCache() : null;
   render(cached ?? null);
-  document.body.appendChild(link);
+  const slot = document.querySelector('[data-site-wallet]') || document.body;
+  slot.appendChild(link);
   if (!onAccountPage && known) {
     refresh();
   }

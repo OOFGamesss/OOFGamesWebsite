@@ -62,7 +62,7 @@ const BONUS = {
 function tintColor(machine, alpha) {
   return machine.tint === 'gold'
     ? `rgba(255, 207, 77, ${alpha})`
-    : `rgba(139, 92, 255, ${alpha})`;
+    : `rgba(167, 139, 250, ${alpha})`;
 }
 
 function trayYAt(tray, x) {
@@ -324,7 +324,7 @@ function drawMachineBody(ctx, machine, parkedCount) {
 
   const glow = ctx.createRadialGradient(drum.x, drum.y, drum.r * 0.2, drum.x, drum.y, drum.r);
   glow.addColorStop(0, tintColor(machine, machine.tint === 'gold' ? 0.10 : 0.12));
-  glow.addColorStop(1, 'rgba(10, 6, 18, 0.05)');
+  glow.addColorStop(1, 'rgba(10, 10, 11, 0.05)');
   ctx.fillStyle = glow;
   ctx.beginPath();
   ctx.arc(drum.x, drum.y, drum.r, 0, Math.PI * 2);
@@ -381,7 +381,7 @@ function drawMachineBody(ctx, machine, parkedCount) {
   ctx.lineTo(nearX, rimTop - 2);
   ctx.stroke();
 
-  ctx.font = '700 11px "Trebuchet MS", "Segoe UI", sans-serif';
+  ctx.font = '700 11px "Segoe UI", system-ui, sans-serif';
   ctx.textAlign = 'center';
   for (let i = 0; i < machine.slotXs.length; i += 1) {
     if (i < parkedCount) continue;
@@ -393,7 +393,7 @@ function drawMachineBody(ctx, machine, parkedCount) {
     ctx.stroke();
     ctx.setLineDash([]);
   }
-  ctx.font = '800 13px "Trebuchet MS", "Segoe UI", sans-serif';
+  ctx.font = '800 13px "Segoe UI", system-ui, sans-serif';
   ctx.letterSpacing = '3px';
   ctx.shadowColor = tintColor(machine, 0.5);
   ctx.shadowBlur = 10;
@@ -514,7 +514,7 @@ function drawBall(ctx, ball) {
   ctx.arc(0, 0, windowR, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = ball.bonus ? '#7a5200' : '#252a6e';
-  ctx.font = `900 ${Math.round(windowR * 1.1)}px "Trebuchet MS", "Segoe UI", sans-serif`;
+  ctx.font = `900 ${Math.round(windowR * 1.1)}px "Segoe UI", system-ui, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(String(ball.n), 0, 1);

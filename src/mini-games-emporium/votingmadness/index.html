@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0612" />
+    <meta name="theme-color" content="#0a0a0b" />
     <meta name="description" content="Players cast votes by saying option keywords in chat. Live colour-coded bar chart, voter table, optional closing time, and custom shout templates for FFXIV venues." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OOF Games" />
@@ -41,54 +41,57 @@
     <link rel="stylesheet" href="/assets/style.css" />
   </head>
   <body>
-    <main class="relative z-0 mx-auto flex max-w-4xl flex-col gap-10 px-4 py-12">
+    <main class="relative z-0 mx-auto flex max-w-4xl flex-col gap-10 px-4 py-12" style="--accent: #B8FF14">
       <nav class="text-sm">
-        <a href="/mini-games-emporium/" class="text-neon-cyan hover:underline">⇠ Back to the Emporium</a>
+        <a href="/mini-games-emporium/" class="text-accent-text hover:underline">← Back to the Emporium</a>
       </nav>
 
       <header class="text-center">
-        <h1 class="neon-heading text-3xl font-black sm:text-5xl" style="color: #B8FF14; -webkit-text-stroke: 2px #000; text-shadow: 0 0 8px rgba(184, 255, 20, 1), 0 0 20px rgba(184, 255, 20, 0.85), 0 0 50px rgba(184, 255, 20, 0.55), 0 0 100px rgba(184, 255, 20, 0.25);">Voting Madness</h1>
+        <div class="page-brand">
+          <img src="/images/minigamesemporium.png" alt="Mini Games Emporium" class="page-brand__logo" />
+          <h1 class="page-title">Voting Madness</h1>
+        </div>
         <p class="mt-3 text-slate-300">Say your choice in chat and let the crowd decide.</p>
       </header>
 
       <section data-game-id="votingmadness" data-accent="#B8FF14" class="w-full">
-        <div class="panel flex aspect-video w-full flex-col items-center justify-center gap-3">
+        <div class="panel flex aspect-4/3 w-full flex-col items-center justify-center gap-3">
           <p class="text-sm uppercase tracking-widest text-slate-400">Screenshots coming soon</p>
         </div>
       </section>
 
       <section class="panel p-6">
-        <h2 class="mb-4 text-2xl font-semibold" style="color: #B8FF14; text-shadow: 0 0 10px rgba(184, 255, 20, 0.9), 0 0 25px rgba(184, 255, 20, 0.6), 0 0 50px rgba(184, 255, 20, 0.3);">How to play</h2>
+        <h2 class="section-title mb-4">How to play</h2>
         <ol class="flex flex-col gap-3">
           <li class="install-step">
-            <span class="font-bold text-neon-cyan">1.</span>
+            <span class="font-bold text-accent-text">1.</span>
             <span class="text-slate-300">Add at least two voting options, choose which chats to listen on, set the vote rules and an optional closing time, then start the session.</span>
           </li>
           <li class="install-step">
-            <span class="font-bold text-neon-cyan">2.</span>
+            <span class="font-bold text-accent-text">2.</span>
             <span class="text-slate-300">Players cast a vote by saying an option keyword as a whole word in an enabled chat channel (Say, Shout, Yell, or Tell). The host's own messages are ignored.</span>
           </li>
           <li class="install-step">
-            <span class="font-bold text-neon-cyan">3.</span>
+            <span class="font-bold text-accent-text">3.</span>
             <span class="text-slate-300">Watch the live colour-coded bar chart and the voter table as tallies update in real time.</span>
           </li>
           <li class="install-step">
-            <span class="font-bold text-neon-cyan">4.</span>
+            <span class="font-bold text-accent-text">4.</span>
             <span class="text-slate-300">When ready, stop the vote. Voting closes and the Vote Ended shout is sent automatically.</span>
           </li>
           <li class="install-step">
-            <span class="font-bold text-neon-cyan">5.</span>
+            <span class="font-bold text-accent-text">5.</span>
             <span class="text-slate-300">Announce the winning vote, or the tie message if two or more options share the lead.</span>
           </li>
           <li class="install-step">
-            <span class="font-bold text-neon-cyan">6.</span>
+            <span class="font-bold text-accent-text">6.</span>
             <span class="text-slate-300">Stop the session to clear the poll and write the result to session history.</span>
           </li>
         </ol>
       </section>
 
       <section class="panel p-6">
-        <h2 class="mb-6 text-2xl font-semibold" style="color: #B8FF14; text-shadow: 0 0 10px rgba(184, 255, 20, 0.9), 0 0 25px rgba(184, 255, 20, 0.6), 0 0 50px rgba(184, 255, 20, 0.3);">Key Features</h2>
+        <h2 class="section-title mb-6">Key Features</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="install-step flex-col items-start gap-1">
             <span class="font-semibold text-slate-200">Keyword Voting from Chat</span>
@@ -118,39 +121,39 @@
       </section>
 
       <section class="panel p-6">
-        <h2 class="mb-6 text-2xl font-semibold" style="color: #B8FF14; text-shadow: 0 0 10px rgba(184, 255, 20, 0.9), 0 0 25px rgba(184, 255, 20, 0.6), 0 0 50px rgba(184, 255, 20, 0.3);">Custom Chat</h2>
+        <h2 class="section-title mb-6">Custom Chat</h2>
 
         <div class="flex flex-col gap-8">
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-lg font-semibold" style="color: #B8FF14; text-shadow: 0 0 8px rgba(184, 255, 20, 0.9), 0 0 20px rgba(184, 255, 20, 0.6), 0 0 40px rgba(184, 255, 20, 0.25);">Manual Trigger Messages</h3>
+            <h3 class="sub-title">Manual Trigger Messages</h3>
             <div class="flex flex-col gap-2">
               <div class="install-step">
-                <span class="min-w-52 shrink-0 font-semibold" style="color: #B8FF14;">Announce Options</span>
+                <span class="min-w-52 shrink-0 font-semibold text-slate-200">Announce Options</span>
                 <span class="text-slate-400">Sent from the 'Announce Options' button on the Game panel to list the voting keywords.</span>
               </div>
               <div class="install-step">
-                <span class="min-w-52 shrink-0 font-semibold" style="color: #B8FF14;">Vote Started</span>
+                <span class="min-w-52 shrink-0 font-semibold text-slate-200">Vote Started</span>
                 <span class="text-slate-400">Sent from the 'Vote Started' button on the Game panel to tell the crowd voting is open.</span>
               </div>
               <div class="install-step">
-                <span class="min-w-52 shrink-0 font-semibold" style="color: #B8FF14;">Closing Time</span>
+                <span class="min-w-52 shrink-0 font-semibold text-slate-200">Closing Time</span>
                 <span class="text-slate-400">Sent from the 'Closing Time' button on the Game panel when a close time is set, including the close time and how long is left.</span>
               </div>
               <div class="install-step">
-                <span class="min-w-52 shrink-0 font-semibold" style="color: #B8FF14;">Standings</span>
+                <span class="min-w-52 shrink-0 font-semibold text-slate-200">Standings</span>
                 <span class="text-slate-400">Sent from the 'Standings' button on the Game panel to broadcast the current tallies with percentages.</span>
               </div>
               <div class="install-step">
-                <span class="min-w-52 shrink-0 font-semibold" style="color: #B8FF14;">Vote Ended</span>
+                <span class="min-w-52 shrink-0 font-semibold text-slate-200">Vote Ended</span>
                 <span class="text-slate-400">Sent automatically when 'Stop Vote' is pressed, and available as a button afterwards.</span>
               </div>
               <div class="install-step">
-                <span class="min-w-52 shrink-0 font-semibold" style="color: #B8FF14;">Announce Winning Vote</span>
+                <span class="min-w-52 shrink-0 font-semibold text-slate-200">Announce Winning Vote</span>
                 <span class="text-slate-400">Sent from the 'Announce Winning Vote' button after the vote is stopped, including the winner, share, and vote counts.</span>
               </div>
               <div class="install-step">
-                <span class="min-w-52 shrink-0 font-semibold" style="color: #B8FF14;">Announce Tie</span>
+                <span class="min-w-52 shrink-0 font-semibold text-slate-200">Announce Tie</span>
                 <span class="text-slate-400">Used instead of Announce Winning Vote when two or more options share the lead.</span>
               </div>
             </div>
@@ -160,25 +163,25 @@
       </section>
 
       <section class="panel p-6">
-        <h2 class="mb-4 text-2xl font-semibold" style="color: #B8FF14; text-shadow: 0 0 10px rgba(184, 255, 20, 0.9), 0 0 25px rgba(184, 255, 20, 0.6), 0 0 50px rgba(184, 255, 20, 0.3);">Stats panel</h2>
+        <h2 class="section-title mb-4">Stats panel</h2>
         <p class="mb-4 text-sm text-slate-400">
           The Stats panel at the bottom of the Game tab tracks the live tallies.
         </p>
         <div class="flex flex-col gap-2">
           <div class="install-step">
-            <span class="min-w-40 shrink-0 font-semibold" style="color: #B8FF14;">Total Votes</span>
+            <span class="min-w-40 shrink-0 font-semibold text-slate-200">Total Votes</span>
             <span class="text-slate-300">Number of votes cast this session.</span>
           </div>
           <div class="install-step">
-            <span class="min-w-40 shrink-0 font-semibold" style="color: #B8FF14;">Unique Voters</span>
+            <span class="min-w-40 shrink-0 font-semibold text-slate-200">Unique Voters</span>
             <span class="text-slate-300">Number of distinct players who have voted.</span>
           </div>
           <div class="install-step">
-            <span class="min-w-40 shrink-0 font-semibold" style="color: #B8FF14;">Leading Option</span>
+            <span class="min-w-40 shrink-0 font-semibold text-slate-200">Leading Option</span>
             <span class="text-slate-300">The option currently ahead, or a tie list when more than one shares the top count.</span>
           </div>
           <div class="install-step">
-            <span class="min-w-40 shrink-0 font-semibold" style="color: #B8FF14;">Time Left</span>
+            <span class="min-w-40 shrink-0 font-semibold text-slate-200">Time Left</span>
             <span class="text-slate-300">Countdown to the configured closing time when one is set. Displays "Closed" once that time has passed.</span>
           </div>
         </div>

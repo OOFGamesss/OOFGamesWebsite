@@ -21,9 +21,9 @@ function buildWidget() {
   anchor.rel = 'noopener noreferrer';
   anchor.setAttribute('aria-label', 'Join the OOF Games Discord support server');
   anchor.className =
-    'group fixed bottom-4 right-4 z-50 flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full bg-neon-violet px-4 py-3 font-semibold text-white shadow-lg transition-colors hover:bg-neon-magenta';
+    'group fixed bottom-4 right-4 z-50 flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-xl border border-line bg-night-panel px-3.5 py-2.5 text-sm font-semibold text-slate-100 shadow-lg shadow-black/40 transition-colors hover:border-line-strong hover:text-white';
   anchor.innerHTML = `
-    <svg viewBox="0 0 24 24" class="h-6 w-6 shrink-0 fill-current" aria-hidden="true">
+    <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 fill-accent-text" aria-hidden="true">
       <path d="M20.32 4.37A19.8 19.8 0 0 0 15.45 3l-.24.49a18.3 18.3 0 0 1 4.3 1.4 16.6 16.6 0 0 0-14.94 0 18.3 18.3 0 0 1 4.3-1.4L8.62 3a19.8 19.8 0 0 0-4.94 1.37C1.4 7.7.8 10.96 1.05 14.17a19.9 19.9 0 0 0 6.05 3.06l.78-1.07a13 13 0 0 1-2.05-.99c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.14 0c.17.14.34.27.5.38a13 13 0 0 1-2.05.99l.78 1.07a19.9 19.9 0 0 0 6.05-3.06c.3-3.74-.66-6.97-2.43-9.8ZM8.7 12.96c-.96 0-1.75-.88-1.75-1.96 0-1.08.78-1.96 1.75-1.96.97 0 1.76.89 1.75 1.96 0 1.08-.78 1.96-1.75 1.96Zm6.6 0c-.96 0-1.75-.88-1.75-1.96 0-1.08.78-1.96 1.75-1.96.97 0 1.76.89 1.75 1.96 0 1.08-.78 1.96-1.75 1.96Z" />
     </svg>
     <span data-discord-widget-label class="hidden items-center whitespace-nowrap sm:flex">

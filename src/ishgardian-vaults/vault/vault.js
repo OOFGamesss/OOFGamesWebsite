@@ -1313,8 +1313,10 @@ dom.back.addEventListener('pointerenter', () => audio.hover());
 function fitStage() {
   const header = document.querySelector('.race-header');
   const nav = document.querySelector('.vault-nav');
+  const siteNav = document.querySelector('[data-site-nav]');
   if (!header || !nav || dom.main.hidden) return;
-  const chrome = header.offsetHeight + nav.offsetHeight + 88;
+  const siteNavHeight = siteNav ? siteNav.offsetHeight : 0;
+  const chrome = header.offsetHeight + nav.offsetHeight + siteNavHeight + 88;
   const height = Math.max(360, window.innerHeight - chrome);
   dom.main.style.setProperty('--stage-h', `${height}px`);
 }

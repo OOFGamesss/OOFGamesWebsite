@@ -1,5 +1,5 @@
 const IMAGE_BASE = '/game-images';
-const DEFAULT_ACCENT = '#18e0ff';
+const DEFAULT_ACCENT = '#a78bfa';
 const ZOOM_SCALE = 2.5;
 
 const CHEVRON_LEFT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7" aria-hidden="true"><polyline points="15 4 7 12 15 20"></polyline></svg>`;
@@ -42,7 +42,7 @@ function ensureStyles() {
       align-items: center;
       justify-content: center;
       padding: 3.5rem 1rem;
-      background: rgba(5, 3, 10, 0.92);
+      background: rgba(0, 0, 0, 0.92);
       animation: carouselFadeIn 0.18s ease-out both;
     }
     .carousel-lightbox-img {
@@ -85,11 +85,11 @@ function openLightbox(gameId, images, startIndex, accent) {
   root.style.setProperty('--accent', accent);
 
   root.innerHTML = `
-    <button class="carousel-arrow absolute right-4 top-4 rounded-full border border-neon-violet/40 bg-night-panel/92 text-3xl text-slate-300 transition" data-close aria-label="Close viewer">&times;</button>
+    <button class="carousel-arrow absolute right-4 top-4 rounded-xl border border-line bg-night-panel/92 text-3xl text-slate-300 transition" data-close aria-label="Close viewer">&times;</button>
     <img class="carousel-lightbox-img" src="${IMAGE_BASE}/${gameId}/${images[current]}" alt="Screenshot ${current + 1} of ${total}" />
     ${total > 1 ? `
-      <button class="carousel-arrow absolute left-4 top-1/2 -translate-y-1/2 rounded-full border border-neon-violet/40 bg-night-panel/92 text-slate-300 transition" data-prev aria-label="Previous screenshot">${CHEVRON_LEFT}</button>
-      <button class="carousel-arrow absolute right-4 top-1/2 -translate-y-1/2 rounded-full border border-neon-violet/40 bg-night-panel/92 text-slate-300 transition" data-next aria-label="Next screenshot">${CHEVRON_RIGHT}</button>
+      <button class="carousel-arrow absolute left-4 top-1/2 -translate-y-1/2 rounded-xl border border-line bg-night-panel/92 text-slate-300 transition" data-prev aria-label="Previous screenshot">${CHEVRON_LEFT}</button>
+      <button class="carousel-arrow absolute right-4 top-1/2 -translate-y-1/2 rounded-xl border border-line bg-night-panel/92 text-slate-300 transition" data-next aria-label="Next screenshot">${CHEVRON_RIGHT}</button>
       <div class="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2" data-dots>
         ${images.map((_, i) => `<button class="carousel-dot h-2.5 w-2.5 rounded-full ${i === current ? 'is-active' : 'bg-slate-600'}" aria-label="Go to screenshot ${i + 1}"></button>`).join('')}
       </div>
@@ -179,15 +179,15 @@ async function initCarousel(el) {
   let current = 0;
 
   el.innerHTML = `
-    <div class="relative aspect-video w-full overflow-hidden rounded-2xl border border-neon-violet/30 bg-night-deep/60">
+    <div class="relative aspect-4/3 w-full overflow-hidden rounded-2xl border border-line bg-night-deep">
       <img
         src="${IMAGE_BASE}/${gameId}/${images[0]}"
         alt="Screenshot 1 of ${total}"
         class="carousel-img h-full w-full object-contain"
       />
       ${total > 1 ? `
-        <button class="carousel-arrow carousel-prev absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-neon-violet/40 bg-night-panel/92 text-slate-300 transition" aria-label="Previous screenshot">${CHEVRON_LEFT}</button>
-        <button class="carousel-arrow carousel-next absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-neon-violet/40 bg-night-panel/92 text-slate-300 transition" aria-label="Next screenshot">${CHEVRON_RIGHT}</button>
+        <button class="carousel-arrow carousel-prev absolute left-3 top-1/2 -translate-y-1/2 rounded-xl border border-line bg-night-panel/92 text-slate-300 transition" aria-label="Previous screenshot">${CHEVRON_LEFT}</button>
+        <button class="carousel-arrow carousel-next absolute right-3 top-1/2 -translate-y-1/2 rounded-xl border border-line bg-night-panel/92 text-slate-300 transition" aria-label="Next screenshot">${CHEVRON_RIGHT}</button>
         <div class="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2" data-dots>
           ${images.map((_, i) => `<button class="carousel-dot h-2.5 w-2.5 rounded-full ${i === 0 ? 'is-active' : 'bg-slate-600'}" aria-label="Go to screenshot ${i + 1}"></button>`).join('')}
         </div>

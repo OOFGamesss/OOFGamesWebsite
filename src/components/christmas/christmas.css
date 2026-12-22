@@ -26,14 +26,6 @@ html[data-christmas] body {
   margin-bottom: calc(var(--xm-wreath-overflow) + 6px);
 }
 
-html[data-christmas]:not([data-gfx="low"]) [data-hub-hero] h1 {
-  text-shadow:
-    0 0 8px rgba(229, 50, 59, 0.9),
-    0 0 20px rgba(229, 50, 59, 0.6),
-    0 0 45px rgba(47, 168, 79, 0.55),
-    0 0 80px rgba(47, 168, 79, 0.3) !important;
-}
-
 html[data-christmas]:not([data-gfx="low"]) .neon-logo {
   filter: drop-shadow(0 0 10px rgba(229, 50, 59, 0.6)) drop-shadow(0 0 26px rgba(47, 168, 79, 0.45));
 }
@@ -279,7 +271,7 @@ html[data-christmas]:not([data-gfx="low"]) .neon-logo {
   --xm-holly: clamp(110px, 17vw, 240px);
   position: absolute;
   z-index: 1;
-  top: 0;
+  top: var(--site-nav-h, 0px);
   left: 0;
   width: 100%;
   height: 0;

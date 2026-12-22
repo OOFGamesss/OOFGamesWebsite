@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0612" />
+    <meta name="theme-color" content="#0a0a0b" />
     <meta name="description" content="Host live FFXIV Chocobo Racing at your venue. Classic betting races, raffle mode, integrated banks, decimal payout odds, and a live website for spectators and PIN betting." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OOF Games" />
@@ -38,24 +38,23 @@
     <link rel="stylesheet" href="/assets/style.css" />
   </head>
   <body>
-    <main class="relative z-0 mx-auto flex max-w-4xl flex-col gap-10 px-4 py-12">
-      <nav class="text-sm">
-        <a href="/" class="text-neon-cyan hover:underline">⇠ Back to the hub</a>
-      </nav>
-
+    <main class="relative z-0 mx-auto flex max-w-4xl flex-col gap-10 px-4 py-12" style="--accent: #f5c518">
       <header class="text-center">
-        <h1 class="neon-heading text-3xl font-black sm:text-5xl" style="color: #c98500; -webkit-text-stroke: 2px #000; text-shadow: 0 0 8px rgba(201, 133, 0, 1), 0 0 20px rgba(201, 133, 0, 0.85), 0 0 50px rgba(201, 133, 0, 0.55), 0 0 100px rgba(201, 133, 0, 0.25);">Chocobo Racing</h1>
+        <div class="page-brand">
+          <img src="/images/chocoboracing.png" alt="" class="page-brand__logo" />
+          <h1 class="page-title">Chocobo Racing</h1>
+        </div>
         <p class="mt-3 text-slate-300">Bet on the birds, run a raffle, and watch the track ignite.</p>
       </header>
 
-      <section data-game-id="chocoboracing" data-accent="#c98500" class="w-full">
-        <div class="panel flex aspect-video w-full flex-col items-center justify-center gap-3">
+      <section data-game-id="chocoboracing" data-accent="#f5c518" class="w-full">
+        <div class="panel flex aspect-4/3 w-full flex-col items-center justify-center gap-3">
           <p class="text-sm uppercase tracking-widest text-slate-400">Screenshots coming soon</p>
         </div>
       </section>
 
       <section class="panel p-6">
-        <h2 class="mb-4 text-2xl font-semibold" style="color: #f5c518; text-shadow: 0 0 10px rgba(245, 197, 24, 0.9), 0 0 25px rgba(245, 197, 24, 0.6), 0 0 50px rgba(245, 197, 24, 0.3);">About the plugin</h2>
+        <h2 class="section-title mb-4">About the plugin</h2>
         <p class="text-slate-300">
           Bring racing to your own venue with this host suite for Classic betting races and
           Raffle races. Designed for hosts who want a professional, automated event, the plugin covers everything from
@@ -67,7 +66,7 @@
       </section>
 
       <section class="panel p-6">
-        <h2 class="mb-6 text-2xl font-semibold" style="color: #f5c518; text-shadow: 0 0 10px rgba(245, 197, 24, 0.9), 0 0 25px rgba(245, 197, 24, 0.6), 0 0 50px rgba(245, 197, 24, 0.3);">Key Features</h2>
+        <h2 class="section-title mb-6">Key Features</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="install-step flex-col items-start gap-1">
             <span class="font-semibold text-slate-200">Classic and Raffle Modes</span>
@@ -121,7 +120,7 @@
       </section>
 
       <section class="panel p-6">
-        <h2 class="mb-4 text-2xl font-semibold" style="color: #f5c518; text-shadow: 0 0 10px rgba(245, 197, 24, 0.9), 0 0 25px rgba(245, 197, 24, 0.6), 0 0 50px rgba(245, 197, 24, 0.3);">Interface</h2>
+        <h2 class="section-title mb-4">Interface</h2>
         <p class="mb-6 text-sm text-slate-400">
           The plugin is organised through a sidebar. Race expands to Classic and Raffle. Settings expands to Classic Race, Classic Chat, Raffle Chat, and Sounds. Support expands to Help and Game Key.
         </p>
@@ -129,7 +128,7 @@
         <div class="flex flex-col gap-8">
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-lg font-semibold" style="color: #fcd34d; text-shadow: 0 0 8px rgba(252, 211, 77, 0.9), 0 0 20px rgba(252, 211, 77, 0.6), 0 0 40px rgba(252, 211, 77, 0.25);">Race: Classic</h3>
+            <h3 class="sub-title">Race: Classic</h3>
             <p class="text-sm text-slate-300">
               The control panel for taking and recording bets. You must be in a party or alliance to use Classic host
               controls. Race Info lets you announce rules, shout your Advertise message, and repost the chocobo list
@@ -141,7 +140,7 @@
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-lg font-semibold" style="color: #fcd34d; text-shadow: 0 0 8px rgba(252, 211, 77, 0.9), 0 0 20px rgba(252, 211, 77, 0.6), 0 0 40px rgba(252, 211, 77, 0.25);">Race: Raffle</h3>
+            <h3 class="sub-title">Race: Raffle</h3>
             <p class="text-sm text-slate-300">
               A raffle race needs a live web session first: open Webview, enter your game key and venue details, then
               press Go Live. On setup you choose a gil pot (host boost plus an optional venue cut), an item, or a
@@ -156,7 +155,7 @@
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-lg font-semibold" style="color: #fcd34d; text-shadow: 0 0 8px rgba(252, 211, 77, 0.9), 0 0 20px rgba(252, 211, 77, 0.6), 0 0 40px rgba(252, 211, 77, 0.25);">Banks</h3>
+            <h3 class="sub-title">Banks</h3>
             <p class="text-sm text-slate-300">
               Classic only: this tab is disabled during raffle races. A table of party members plus any external
               players you add. Collect funds into each player's bank, add or remove gil, or keep an amount as a tip.
@@ -170,7 +169,7 @@
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-lg font-semibold" style="color: #fcd34d; text-shadow: 0 0 8px rgba(252, 211, 77, 0.9), 0 0 20px rgba(252, 211, 77, 0.6), 0 0 40px rgba(252, 211, 77, 0.25);">Webview</h3>
+            <h3 class="sub-title">Webview</h3>
             <p class="text-sm text-slate-300">
               Start and stop the live website session. Enter your game key, set the venue name and image shown on the
               site, then Go Live. Copy the spectator link to share with guests. Classic players need their PIN from the
@@ -180,7 +179,7 @@
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-lg font-semibold" style="color: #fcd34d; text-shadow: 0 0 8px rgba(252, 211, 77, 0.9), 0 0 20px rgba(252, 211, 77, 0.6), 0 0 40px rgba(252, 211, 77, 0.25);">Settings</h3>
+            <h3 class="sub-title">Settings</h3>
             <p class="text-sm text-slate-300">
               Four sections, plus named presets on Classic Race, Classic Chat, Raffle Chat, and Webview. Presets cannot
               be switched or edited while a race or raffle is running. <span class="font-semibold text-slate-200">Classic Race</span>
@@ -197,7 +196,7 @@
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-lg font-semibold" style="color: #fcd34d; text-shadow: 0 0 8px rgba(252, 211, 77, 0.9), 0 0 20px rgba(252, 211, 77, 0.6), 0 0 40px rgba(252, 211, 77, 0.25);">History</h3>
+            <h3 class="sub-title">History</h3>
             <p class="text-sm text-slate-300">
               A complete log of every round, tagged as Classic or Raffle, showing the winner, the bets or payouts, and
               tools to delete a round or a whole session. Useful for reviewing individual events, settling disputes, or
@@ -206,7 +205,7 @@
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-lg font-semibold" style="color: #fcd34d; text-shadow: 0 0 8px rgba(252, 211, 77, 0.9), 0 0 20px rgba(252, 211, 77, 0.6), 0 0 40px rgba(252, 211, 77, 0.25);">Profit/Loss</h3>
+            <h3 class="sub-title">Profit/Loss</h3>
             <p class="text-sm text-slate-300">
               A running summary of your net position across all sessions, breaking down total bets taken, total
               payouts made, tips, and your overall margin so you can track performance over time and calculate any
@@ -215,7 +214,7 @@
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-lg font-semibold" style="color: #fcd34d; text-shadow: 0 0 8px rgba(252, 211, 77, 0.9), 0 0 20px rgba(252, 211, 77, 0.6), 0 0 40px rgba(252, 211, 77, 0.25);">Support</h3>
+            <h3 class="sub-title">Support</h3>
             <p class="text-sm text-slate-300">
               Help covers common questions for bug reports, feature requests, and software commissions, with links to
               the OOF Games Discord and website. Game Key explains how to claim a free key from the
@@ -228,65 +227,65 @@
       </section>
 
       <section class="panel p-6">
-        <h2 class="mb-4 text-2xl font-semibold" style="color: #f5c518; text-shadow: 0 0 10px rgba(245, 197, 24, 0.9), 0 0 25px rgba(245, 197, 24, 0.6), 0 0 50px rgba(245, 197, 24, 0.3);">Commands</h2>
+        <h2 class="section-title mb-4">Commands</h2>
         <ul class="flex flex-col gap-3">
           <li class="install-step">
-            <code class="font-bold text-neon-cyan">/chocoboracing</code>
+            <code class="font-bold text-accent-text">/chocoboracing</code>
             <span class="ml-2 text-slate-300">Open the main plugin window.</span>
           </li>
           <li class="install-step">
-            <code class="font-bold text-neon-cyan">/cr</code>
+            <code class="font-bold text-accent-text">/cr</code>
             <span class="ml-2 text-slate-300">Alias for /chocoboracing.</span>
           </li>
           <li class="install-step">
-            <code class="font-bold text-neon-cyan">/chocoboracingconfig</code>
+            <code class="font-bold text-accent-text">/chocoboracingconfig</code>
             <span class="ml-2 text-slate-300">Open directly to the settings tab.</span>
           </li>
         </ul>
       </section>
 
       <section class="panel p-6">
-        <h2 class="mb-4 text-2xl font-semibold" style="color: #f5c518; text-shadow: 0 0 10px rgba(245, 197, 24, 0.9), 0 0 25px rgba(245, 197, 24, 0.6), 0 0 50px rgba(245, 197, 24, 0.3);">How to install</h2>
+        <h2 class="section-title mb-4">How to install</h2>
         <ol class="flex flex-col gap-3">
           <li class="install-step">
-            <span class="font-bold text-neon-cyan">1.</span>
+            <span class="font-bold text-accent-text">1.</span>
             <span>Type <code>/xlsettings</code> in the in-game chat to open the Dalamud settings window.</span>
           </li>
           <li class="install-step">
-            <span class="font-bold text-neon-cyan">2.</span>
+            <span class="font-bold text-accent-text">2.</span>
             <span>Navigate to the <span class="font-semibold text-slate-200">Experimental</span> tab.</span>
           </li>
           <li class="install-step">
-            <span class="font-bold text-neon-cyan">3.</span>
+            <span class="font-bold text-accent-text">3.</span>
             <span>Paste the following link into the Custom Plugin Repositories field at the bottom:</span>
           </li>
         </ol>
-        <div class="my-4 flex items-center gap-3 rounded border border-slate-700 bg-slate-900 px-4 py-3">
-          <code class="flex-1 break-all text-sm text-neon-cyan">https://puni.sh/api/repository/oof-games</code>
+        <div class="copy-field">
+          <code class="flex-1 break-all text-sm text-accent-text">https://puni.sh/api/repository/oof-games</code>
           <button
             id="copy-repo-url"
-            class="shrink-0 rounded border border-slate-600 bg-slate-800 px-3 py-1 text-xs text-slate-300 transition hover:border-neon-cyan hover:text-neon-cyan"
+            class="copy-field__button"
           >
             Copy
           </button>
         </div>
         <ol class="flex flex-col gap-3" start="4">
           <li class="install-step">
-            <span class="font-bold text-neon-cyan">4.</span>
+            <span class="font-bold text-accent-text">4.</span>
             <span>Click the <span class="font-semibold text-slate-200">+</span> button, ensure the repository is set to <span class="font-semibold text-slate-200">Enabled</span>, then click <span class="font-semibold text-slate-200">Save and Close</span>.</span>
           </li>
           <li class="install-step">
-            <span class="font-bold text-neon-cyan">5.</span>
+            <span class="font-bold text-accent-text">5.</span>
             <span>Type <code>/xlplugins</code>, search for <span class="font-semibold text-slate-200">Chocobo Racing</span>, and click <span class="font-semibold text-slate-200">Install</span>.</span>
           </li>
         </ol>
       </section>
     </main>
 
-    <div id="race-ended-modal" class="fixed inset-0 z-50 flex items-center justify-center px-4" style="display:none; background:rgba(5,3,12,0.78);">
+    <div id="race-ended-modal" class="fixed inset-0 z-50 flex items-center justify-center px-4" style="display:none; background:rgba(0,0,0,0.75);">
       <div class="panel w-full max-w-sm p-7 text-center">
-        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full text-3xl" style="background:rgba(255,43,214,0.14);">🏁</div>
-        <h2 class="neon-heading text-2xl font-black" style="color:#ff5db1;">Uh-oh!</h2>
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl border border-line bg-night-deep text-3xl">🏁</div>
+        <h2 class="neon-heading text-xl text-white">Uh-oh!</h2>
         <p class="mt-1 text-lg font-semibold text-slate-100">Looks like the race is over!</p>
         <p id="race-ended-reason" class="mt-3 text-sm text-slate-400">This race has finished or is no longer available.</p>
         <button id="race-ended-close" class="btn-primary mt-6 w-full">Got it</button>

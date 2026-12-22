@@ -38,7 +38,7 @@ function fieldLabel(text) {
 }
 
 function textInput(placeholder, value = '') {
-  const input = el('input', 'mt-1 w-full rounded-xl border border-neon-violet/30 bg-night-deep/80 px-4 py-2 text-slate-100 placeholder-slate-500 focus:border-neon-cyan focus:outline-none');
+  const input = el('input', 'mt-1 w-full rounded-xl border border-line bg-night-deep px-4 py-2 text-slate-100 placeholder-slate-500 focus:border-accent-text focus:outline-none');
   input.type = 'text';
   input.placeholder = placeholder;
   input.value = value;
@@ -52,7 +52,7 @@ function primaryButton(text) {
 }
 
 function subtleButton(text) {
-  const button = el('button', 'rounded-xl border border-neon-violet/40 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-neon-cyan hover:text-neon-cyan', text);
+  const button = el('button', 'rounded-xl border border-line px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-line-strong hover:text-white', text);
   button.type = 'button';
   return button;
 }
@@ -69,7 +69,7 @@ function statusBadge(status) {
     approved: 'bg-neon-green/15 text-neon-green border-neon-green/40',
     rejected: 'bg-red-500/15 text-red-400 border-red-500/40'
   };
-  return el('span', `rounded-full border px-3 py-0.5 text-xs font-semibold uppercase ${styles[status] || ''}`, status);
+  return el('span', `rounded-md border px-2 py-0.5 text-xs font-semibold uppercase ${styles[status] || ''}`, status);
 }
 
 function playerCountText(game) {
@@ -81,7 +81,7 @@ function playerCountText(game) {
 function renderLogin() {
   clear(app);
   const panel = el('section', 'panel mx-auto flex w-full max-w-md flex-col items-center gap-5 p-10 text-center');
-  panel.appendChild(el('h2', 'text-2xl font-semibold text-neon-gold', 'Sign in required'));
+  panel.appendChild(el('h2', 'text-2xl font-semibold text-white', 'Sign in required'));
   panel.appendChild(el('p', 'text-sm text-slate-300', 'Log in with Discord to access the developer hub.'));
 
   const outcome = new URLSearchParams(window.location.search).get('login');
@@ -136,18 +136,17 @@ function renderDashboard() {
 
   const updateHighlights = (tab) => {
     for (const [id, button] of buttons) {
-      button.classList.toggle('bg-neon-violet/20', id === tab.id);
-      button.classList.toggle('text-neon-cyan', id === tab.id);
+      button.classList.toggle('is-chosen', id === tab.id);
     }
     for (const [id, subList] of subLists) {
       subList.classList.toggle('hidden', id !== tab.id);
     }
     for (const subButton of subButtons.values()) {
-      subButton.classList.remove('bg-neon-violet/20', 'text-neon-cyan');
+      subButton.classList.remove('is-chosen');
     }
     if (tab.children) {
       const activeSub = subButtons.get(state.activeGamesSubTab);
-      if (activeSub) activeSub.classList.add('bg-neon-violet/20', 'text-neon-cyan');
+      if (activeSub) activeSub.classList.add('is-chosen');
     }
   };
 
@@ -158,16 +157,16 @@ function renderDashboard() {
   };
 
   for (const tab of tabs) {
-    const button = el('button', 'whitespace-nowrap rounded-xl px-4 py-2 text-left text-sm font-semibold text-slate-200 transition hover:text-neon-cyan', tab.label);
+    const button = el('button', 'whitespace-nowrap rounded-xl px-4 py-2 text-left text-sm font-semibold text-slate-200 transition hover:text-white', tab.label);
     button.type = 'button';
     button.addEventListener('click', () => activate(tab));
     buttons.set(tab.id, button);
     sidebar.appendChild(button);
 
     if (tab.children) {
-      const subList = el('div', 'hidden flex flex-row gap-1 md:ml-3 md:flex-col md:border-l md:border-neon-violet/20 md:pl-2');
+      const subList = el('div', 'hidden flex flex-row gap-1 md:ml-3 md:flex-col md:border-l md:border-line md:pl-2');
       for (const sub of tab.children) {
-        const subButton = el('button', 'whitespace-nowrap rounded-xl px-3 py-1.5 text-left text-xs font-semibold text-slate-400 transition hover:text-neon-cyan', sub.label);
+        const subButton = el('button', 'whitespace-nowrap rounded-xl px-3 py-1.5 text-left text-xs font-semibold text-slate-400 transition hover:text-white', sub.label);
         subButton.type = 'button';
         subButton.addEventListener('click', () => {
           state.activeGamesSubTab = sub.id;
@@ -192,10 +191,10 @@ function renderDashboard() {
 
 function renderProfileTab(container) {
   const panel = el('div', 'panel flex flex-col gap-6 p-6');
-  panel.appendChild(el('h2', 'text-xl font-semibold text-neon-violet', 'Profile Management'));
+  panel.appendChild(el('h2', 'text-xl font-semibold text-white', 'Profile Management'));
 
   const identity = el('div', 'flex items-center gap-4');
-  const avatar = el('img', 'h-20 w-20 rounded-full border-2 border-neon-violet/50 object-cover');
+  const avatar = el('img', 'h-20 w-20 rounded-2xl border border-line object-cover');
   avatar.src = state.me.avatar_url;
   avatar.alt = 'Your avatar';
   avatar.referrerPolicy = 'no-referrer';
@@ -235,7 +234,7 @@ function renderProfileTab(container) {
   const avatarBlock = el('div', 'flex flex-col gap-2');
   avatarBlock.appendChild(fieldLabel('Custom avatar'));
   avatarBlock.appendChild(el('p', 'text-xs text-slate-400', 'PNG, JPEG, GIF or WebP up to 5 MB.'));
-  const fileInput = el('input', 'text-sm text-slate-300 file:mr-3 file:rounded-xl file:border-0 file:bg-neon-violet file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-neon-magenta');
+  const fileInput = el('input', 'text-sm text-slate-300 file:mr-3 file:rounded-xl file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-accent-strong');
   fileInput.type = 'file';
   fileInput.accept = 'image/png,image/jpeg,image/gif,image/webp';
   fileInput.addEventListener('change', async () => {
@@ -260,7 +259,7 @@ function renderProfileTab(container) {
 }
 
 function pendingChangesBadge() {
-  return el('span', 'rounded-full border border-neon-cyan/40 bg-neon-cyan/10 px-3 py-0.5 text-xs font-semibold uppercase text-neon-cyan', 'changes in review');
+  return el('span', 'rounded-md border border-accent-text/40 bg-accent/15 px-2 py-0.5 text-xs font-semibold uppercase text-accent-text', 'changes in review');
 }
 
 async function refreshMyGames() {
@@ -272,7 +271,7 @@ function gameCard(game, { withdrawable }) {
   const card = el('article', 'install-step flex-col items-stretch gap-3');
   const header = el('div', 'flex flex-wrap items-center justify-between gap-2');
   const title = el('div', 'flex items-center gap-3');
-  const thumb = el('img', 'h-12 w-12 rounded-lg border border-neon-violet/30 object-cover');
+  const thumb = el('img', 'h-12 w-12 rounded-lg border border-line object-cover');
   thumb.src = game.image_url;
   thumb.alt = '';
   thumb.referrerPolicy = 'no-referrer';
@@ -299,7 +298,7 @@ function gameCard(game, { withdrawable }) {
     ['Discord', game.discord_invite_url]
   ]) {
     if (!url) continue;
-    const link = el('a', 'text-neon-cyan hover:underline', label);
+    const link = el('a', 'text-accent-text hover:underline', label);
     link.href = url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
@@ -392,7 +391,7 @@ function gameFormFields(initial) {
 
   const descriptionBlock = el('div');
   descriptionBlock.appendChild(fieldLabel('Description'));
-  const descriptionInput = el('textarea', 'mt-1 w-full rounded-xl border border-neon-violet/30 bg-night-deep/80 px-4 py-2 text-slate-100 placeholder-slate-500 focus:border-neon-cyan focus:outline-none');
+  const descriptionInput = el('textarea', 'mt-1 w-full rounded-xl border border-line bg-night-deep px-4 py-2 text-slate-100 placeholder-slate-500 focus:border-accent-text focus:outline-none');
   descriptionInput.rows = 4;
   descriptionInput.maxLength = 2000;
   descriptionInput.placeholder = 'What is the game and how is it played?';
@@ -470,7 +469,7 @@ function renderSubmitGameTab(container) {
   const initial = editing ? { ...editing, ...(editing.pending_changes || {}) } : null;
 
   const formPanel = el('div', 'panel flex flex-col gap-4 p-6');
-  formPanel.appendChild(el('h2', 'text-xl font-semibold text-neon-violet', editing ? `Editing "${editing.name}"` : 'Submit a game'));
+  formPanel.appendChild(el('h2', 'text-xl font-semibold text-white', editing ? `Editing "${editing.name}"` : 'Submit a game'));
   formPanel.appendChild(el('p', 'text-sm text-slate-400', editing && editing.status === 'approved'
     ? 'Your live listing stays published while these changes wait for admin review.'
     : 'Submissions are reviewed by an admin before appearing in the public catalogue.'));
@@ -514,7 +513,7 @@ function renderSubmitGameTab(container) {
 
 function renderMySubmissionsTab(container) {
   const listPanel = el('div', 'panel flex flex-col gap-4 p-6');
-  listPanel.appendChild(el('h2', 'text-xl font-semibold text-neon-violet', 'My submissions'));
+  listPanel.appendChild(el('h2', 'text-xl font-semibold text-white', 'My submissions'));
   if (state.myGames.length === 0) {
     listPanel.appendChild(el('p', 'text-sm text-slate-400', 'Nothing submitted yet.'));
   } else {
@@ -527,7 +526,7 @@ function renderMySubmissionsTab(container) {
 
 function renderSettingsTab(container) {
   const panel = el('div', 'panel flex flex-col gap-6 p-6');
-  panel.appendChild(el('h2', 'text-xl font-semibold text-neon-violet', 'Settings'));
+  panel.appendChild(el('h2', 'text-xl font-semibold text-white', 'Settings'));
 
   const sessionBlock = el('div', 'flex flex-col gap-2');
   sessionBlock.appendChild(fieldLabel('Session'));
@@ -579,8 +578,8 @@ function renderSettingsTab(container) {
 
 function buildChangesDiff(game) {
   const changes = game.pending_changes;
-  const block = el('div', 'flex flex-col gap-1 rounded-xl border border-neon-cyan/30 bg-neon-cyan/5 p-3');
-  block.appendChild(el('p', 'text-sm font-semibold text-neon-cyan', 'Proposed changes (live version stays published until approved)'));
+  const block = el('div', 'flex flex-col gap-1 rounded-xl border border-accent-text/30 bg-accent/5 p-3');
+  block.appendChild(el('p', 'text-sm font-semibold text-accent-text', 'Proposed changes (live version stays published until approved)'));
 
   const playerText = (maxPlayers, over24) => {
     if (over24) return '24+ players';
@@ -627,8 +626,8 @@ const ADMIN_STATUS_OPTIONS = [
 ];
 
 function adminGameEditor(game, { onSaved, onCancel }) {
-  const panel = el('div', 'flex flex-col gap-4 rounded-xl border border-neon-cyan/40 bg-neon-cyan/5 p-4');
-  panel.appendChild(el('h3', 'text-lg font-semibold text-neon-cyan', `Editing "${game.name}"`));
+  const panel = el('div', 'flex flex-col gap-4 rounded-xl border border-accent-text/40 bg-accent/5 p-4');
+  panel.appendChild(el('h3', 'text-lg font-semibold text-white', `Editing "${game.name}"`));
   panel.appendChild(el('p', 'text-xs text-slate-400', game.developer_name
     ? `Submitted by ${game.developer_name}. Saved changes go live immediately, with no review step.`
     : 'Saved changes go live immediately, with no review step.'));
@@ -695,7 +694,7 @@ function adminGameEditor(game, { onSaved, onCancel }) {
 
 function renderAdminCataloguePanel({ onChanged }) {
   const panel = el('div', 'panel flex flex-col gap-4 p-6');
-  panel.appendChild(el('h2', 'text-xl font-semibold text-neon-violet', 'All games'));
+  panel.appendChild(el('h2', 'text-xl font-semibold text-white', 'All games'));
   panel.appendChild(el('p', 'text-sm text-slate-400', 'Every listing in the catalogue, whatever its status. Edits here go live immediately.'));
 
   const controls = el('div', 'flex flex-wrap items-end gap-3');
@@ -843,7 +842,7 @@ async function renderAdminTab(container) {
   const wrapper = el('div', 'flex flex-col gap-6');
 
   const queuePanel = el('div', 'panel flex flex-col gap-4 p-6');
-  queuePanel.appendChild(el('h2', 'text-xl font-semibold text-neon-violet', 'Review queue'));
+  queuePanel.appendChild(el('h2', 'text-xl font-semibold text-white', 'Review queue'));
   const queueStatus = statusLine();
   queuePanel.appendChild(queueStatus);
   const queueList = el('div', 'flex flex-col gap-4');
@@ -854,10 +853,10 @@ async function renderAdminTab(container) {
   wrapper.appendChild(catalogue.node);
 
   const typesPanel = el('div', 'panel flex flex-col gap-4 p-6');
-  typesPanel.appendChild(el('h2', 'text-xl font-semibold text-neon-violet', 'Game types'));
+  typesPanel.appendChild(el('h2', 'text-xl font-semibold text-white', 'Game types'));
   const typesStatus = statusLine();
   const typesList = el('div', 'flex flex-col gap-2');
-  const editor = el('div', 'flex flex-col gap-3 rounded-xl border border-neon-violet/30 p-4');
+  const editor = el('div', 'flex flex-col gap-3 rounded-xl border border-line p-4');
   editor.appendChild(el('h3', 'text-sm font-semibold text-slate-200', 'Add / edit game type'));
 
   const nameInput = textInput('Name (e.g. Blackjack)');
@@ -872,7 +871,7 @@ async function renderAdminTab(container) {
   const emptyRulesInput = textInput('Empty rules message (optional)');
   emptyRulesInput.maxLength = 500;
   const fieldsLabel = fieldLabel('Manual fields JSON');
-  const fieldsArea = el('textarea', 'mt-1 w-full rounded-xl border border-neon-violet/30 bg-night-deep/80 px-4 py-2 font-mono text-sm text-slate-100 placeholder-slate-500 focus:border-neon-cyan focus:outline-none');
+  const fieldsArea = el('textarea', 'mt-1 w-full rounded-xl border border-line bg-night-deep px-4 py-2 font-mono text-sm text-slate-100 placeholder-slate-500 focus:border-accent-text focus:outline-none');
   fieldsArea.rows = 8;
   fieldsArea.placeholder = '[{"name":"minBet","kind":"Money","label":"Min Bet (gil)","default":10000,"min":0}]';
   fieldsArea.value = '[]';
@@ -969,7 +968,7 @@ async function renderAdminTab(container) {
     state.gameTypes = result.data;
     clear(typesList);
     for (const gameType of state.gameTypes) {
-      const row = el('div', 'flex flex-wrap items-center justify-between gap-2 rounded-xl border border-neon-violet/30 px-3 py-2');
+      const row = el('div', 'flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line px-3 py-2');
       const meta = el('div', 'flex flex-col gap-0.5');
       meta.appendChild(el('span', 'text-sm font-semibold text-slate-100', gameType.name));
       meta.appendChild(el('span', 'text-xs text-slate-400', `${gameType.emoji} / ${gameType.discord_emoji} · #${Number(gameType.discord_colour).toString(16).toUpperCase().padStart(6, '0')}`));

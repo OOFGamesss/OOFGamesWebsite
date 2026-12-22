@@ -31,7 +31,7 @@ frontend/
 │   ├── assets/               # raw CSS / local style assets
 │   ├── components/           # reusable JS components (carousel, widgets)
 │   ├── chocobo-racing/, gamba-where/, minigames-emporium/  # plugin & game pages (multi-page entries)
-│   ├── utils/                # reusable helpers (e.g. card-hover)
+│   ├── partials/             # shared markup added to every page at build time (top menu)
 │   └── main.js               # hub entry script
 ├── dist/                     # production build output
 ├── package.json

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0612" />
+    <meta name="theme-color" content="#0a0a0b" />
     <meta name="description" content="Discover OOF Games - a custom suite of FFXIV plugins and interactive mini-games for gambling venues and entertainment hosts." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OOF Games" />
@@ -48,111 +48,142 @@
     <link rel="stylesheet" href="/assets/style.css" />
   </head>
   <body>
-    <main class="relative z-0 mx-auto flex min-h-screen max-w-5xl flex-col items-center px-4 py-12">
-      <header data-hub-hero class="mb-12 flex flex-col items-center text-center">
-        <img src="/images/oofgameslogo.png" alt="OOF Games logo" class="neon-logo mb-6 h-48 w-48 sm:h-64 sm:w-64" />
-        <h1 class="neon-heading text-4xl sm:text-5xl" style="color:#FFF44F;text-shadow: 0 0 8px rgba(123,79,208,0.9), 0 0 20px rgba(123,79,208,0.75), 0 0 45px rgba(123,79,208,0.55), 0 0 80px rgba(123,79,208,0.3);">Welcome to OOF Games</h1>
-        <p class="mt-4 max-w-xl text-slate-300">
-          Discover our custom suite of interactive mini-games, dynamic Discord integrations, and immersive FFXIV plugins.
-        </p>
+    <main class="site-main relative z-0 mx-auto flex max-w-6xl flex-col px-4 py-12">
+      <header class="hub-hero">
+        <div>
+          <h1 class="neon-heading text-4xl text-white sm:text-6xl">OOF Games</h1>
+          <p class="mx-auto mt-4 max-w-md text-lg text-slate-300 xl:mx-0">
+            Interactive mini-games, Discord integrations and FFXIV plugins for venues, hosts and players.
+          </p>
+          <div class="mt-7 flex flex-wrap justify-center gap-3 xl:justify-start">
+            <a href="/chocobo-racing/race/?s=house" class="btn-primary">Watch live</a>
+            <a href="#plugins" class="btn-secondary">Browse plugins</a>
+          </div>
+        </div>
+        <div class="hub-hero__art">
+          <div data-hub-hero class="w-full">
+            <img src="/images/oofgameslogo.png" alt="OOF Games logo" class="neon-logo mx-auto h-48 w-48 sm:h-64 sm:w-64" />
+          </div>
+        </div>
       </header>
 
-      <section class="mb-12 w-full">
-        <h2 class="mb-6 flex items-center justify-center gap-3 text-center text-2xl font-bold text-slate-100">
-          <span class="relative flex h-3 w-3">
+      <section id="live" class="mb-14 w-full scroll-mt-20">
+        <h2 class="mb-5 flex items-center gap-3 text-xl font-semibold tracking-tight text-white">
+          <span class="relative flex h-2.5 w-2.5">
             <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75"></span>
-            <span class="relative inline-flex h-3 w-3 rounded-full bg-red-500"></span>
+            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-500"></span>
           </span>
-          Live Games
+          Live now
         </h2>
-        <div class="mb-4 flex items-center gap-3">
-          <img src="/images/chocoboracing.png" alt="" aria-hidden="true" class="h-10 w-10 object-contain" style="filter: drop-shadow(0 0 8px rgba(245, 197, 24, 0.65));" />
-          <h3 class="text-xl font-semibold text-neon-gold">Chocobo Racing</h3>
-        </div>
-        <div data-live-grid class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          <a href="/chocobo-racing/race/?s=house" data-plugin-card class="panel group flex flex-col gap-3 p-6 transition-transform duration-150">
-            <img src="/images/oofgameslogo.png" alt="OOF Games logo" class="mx-auto h-28 w-28 object-contain" style="filter: drop-shadow(0 0 10px rgba(255, 43, 214, 0.75)) drop-shadow(0 0 24px rgba(255, 110, 199, 0.55));" />
-            <h4 class="text-center text-xl font-semibold text-neon-gold">OOF Games 24/7</h4>
-            <div data-house-status class="flex justify-center"></div>
-            <p data-house-stats class="text-center text-sm text-slate-300">Runs 24/7</p>
-            <span class="mt-auto text-center text-sm font-semibold text-neon-cyan group-hover:underline">Watch &amp; Bet Live ➔</span>
+        <div data-live-grid class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="/chocobo-racing/race/?s=house" class="panel hub-card">
+            <div class="hub-card__head">
+              <img src="/images/oofgameslogo.png" alt="OOF Games logo" class="hub-card__logo" />
+              <div class="min-w-0">
+                <p class="hub-card__label">Chocobo Racing</p>
+                <h3 class="hub-card__title">OOF Games 24/7</h3>
+              </div>
+            </div>
+            <div data-house-status class="flex"></div>
+            <p data-house-stats class="hub-card__text">Runs 24/7</p>
+            <span class="hub-card__action">Watch and bet live →</span>
+          </a>
+          <a href="/lottery/" class="panel hub-card">
+            <div class="hub-card__head">
+              <img src="/images/eorzealottery.png" alt="Eorzea Lottery logo" class="hub-card__logo" />
+              <div class="min-w-0">
+                <p class="hub-card__label">Weekly draw</p>
+                <h3 class="hub-card__title">Eorzea Lottery</h3>
+              </div>
+            </div>
+            <div data-lottery-status class="flex"></div>
+            <p data-lottery-stats class="hub-card__text">Pick 4 numbers + a bonus ball. Weekly draw, rolling jackpot!</p>
+            <span class="hub-card__action">Play the lottery →</span>
           </a>
           <div data-live-hosts class="contents"></div>
-        </div>
-
-        <div class="mb-4 mt-8 flex items-center gap-3">
-          <img src="/images/eorzealottery.png" alt="" aria-hidden="true" class="h-10 w-10 object-contain" style="filter: drop-shadow(0 0 8px rgba(139, 92, 255, 0.65));" />
-          <h3 class="text-xl font-semibold text-neon-gold">Eorzea Lottery</h3>
-        </div>
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          <a href="/lottery/" data-plugin-card class="panel group flex flex-col gap-3 p-6 transition-transform duration-150">
-            <img src="/images/eorzealottery.png" alt="Eorzea Lottery" class="mx-auto h-28 w-28 object-contain" style="filter: drop-shadow(0 0 10px rgba(106, 48, 224, 0.75)) drop-shadow(0 0 24px rgba(139, 92, 255, 0.55));" />
-            <h4 class="text-center text-xl font-semibold text-neon-gold">Eorzea Lottery</h4>
-            <div data-lottery-status class="flex justify-center"></div>
-            <p data-lottery-stats class="text-center text-sm text-slate-300">Pick 4 numbers + a bonus ball. Weekly draw, rolling jackpot!</p>
-            <span class="mt-auto text-center text-sm font-semibold text-neon-cyan group-hover:underline">Play the Lottery ➔</span>
-          </a>
-        </div>
-
-        <div data-drt-section class="hidden">
-          <div class="mb-4 mt-8 flex items-center gap-3">
-            <img src="/images/minigamesemporium.png" alt="" aria-hidden="true" class="h-10 w-10 object-contain" style="filter: drop-shadow(0 0 8px rgba(0, 212, 74, 0.65));" />
-            <h3 class="text-xl font-semibold text-neon-gold">Deathroll Tournament</h3>
-          </div>
-          <div data-drt-hosts class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3"></div>
+          <div data-drt-hosts class="contents"></div>
         </div>
       </section>
 
-      <section class="w-full">
-        <h2 class="mb-6 text-center text-2xl font-bold text-slate-100">Plugins</h2>
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          <a href="/aetheric-flow/" data-plugin-card class="panel group flex flex-col gap-3 p-6 transition-transform duration-150">
-            <img src="/images/aethericflow.png" alt="Aetheric Flow logo" class="mx-auto h-28 w-28 object-contain" style="filter: drop-shadow(0 0 10px rgba(20, 143, 119, 0.75)) drop-shadow(0 0 24px rgba(26, 188, 156, 0.55));" />
-            <h3 class="text-center text-xl font-semibold text-neon-gold">Aetheric Flow</h3>
-            <p class="text-center text-sm text-slate-300">Teleport to any map link in chat with one click.</p>
-            <span class="mt-auto text-center text-sm font-semibold text-neon-cyan group-hover:underline">View Information ➔</span>
+      <section id="plugins" class="w-full scroll-mt-20">
+        <h2 class="mb-5 text-xl font-semibold tracking-tight text-white">Plugins</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="/aetheric-flow/" class="panel hub-card">
+            <div class="hub-card__head">
+              <img src="/images/aethericflow.png" alt="Aetheric Flow logo" class="hub-card__logo" loading="lazy" />
+              <div class="min-w-0">
+                <h3 class="hub-card__title">Aetheric Flow</h3>
+              </div>
+            </div>
+            <p class="hub-card__text">Teleport to any map link in chat with one click.</p>
+            <span class="hub-card__action">View plugin →</span>
           </a>
 
-          <a href="/bardic-memory/" data-plugin-card class="panel group flex flex-col gap-3 p-6 transition-transform duration-150">
-            <img src="/images/bardicmemory.png" alt="Bardic Memory logo" class="mx-auto h-28 w-28 object-contain" style="filter: drop-shadow(0 0 10px rgba(200, 30, 30, 0.75)) drop-shadow(0 0 24px rgba(239, 68, 68, 0.55));" />
-            <h3 class="text-center text-xl font-semibold text-neon-gold">Bardic Memory</h3>
-            <p class="text-center text-sm text-slate-300">Guess the tune from FFXIV's orchestrion library.</p>
-            <span class="mt-auto text-center text-sm font-semibold text-neon-cyan group-hover:underline">View Information ➔</span>
+          <a href="/bardic-memory/" class="panel hub-card">
+            <div class="hub-card__head">
+              <img src="/images/bardicmemory.png" alt="Bardic Memory logo" class="hub-card__logo" loading="lazy" />
+              <div class="min-w-0">
+                <h3 class="hub-card__title">Bardic Memory</h3>
+              </div>
+            </div>
+            <p class="hub-card__text">Guess the tune from FFXIV's orchestrion library.</p>
+            <span class="hub-card__action">View plugin →</span>
           </a>
 
-          <a href="/chocobo-racing/" data-plugin-card class="panel group flex flex-col gap-3 p-6 transition-transform duration-150">
-            <img src="/images/chocoboracing.png" alt="Chocobo Racing logo" class="mx-auto h-28 w-28 object-contain" style="filter: drop-shadow(0 0 10px rgba(201, 133, 0, 0.75)) drop-shadow(0 0 24px rgba(245, 197, 24, 0.55));" />
-            <h3 class="text-center text-xl font-semibold text-neon-gold">Chocobo Racing</h3>
-            <p class="text-center text-sm text-slate-300">A thrilling racing experience where you can bet and race chocobos.</p>
-            <span class="mt-auto text-center text-sm font-semibold text-neon-cyan group-hover:underline">View Information ➔</span>
+          <a href="/chocobo-racing/" class="panel hub-card">
+            <div class="hub-card__head">
+              <img src="/images/chocoboracing.png" alt="Chocobo Racing logo" class="hub-card__logo" loading="lazy" />
+              <div class="min-w-0">
+                <h3 class="hub-card__title">Chocobo Racing</h3>
+              </div>
+            </div>
+            <p class="hub-card__text">A thrilling racing experience where you can bet and race chocobos.</p>
+            <span class="hub-card__action">View plugin →</span>
           </a>
 
-          <div data-plugin-card class="panel flex flex-col gap-3 p-6 transition-transform duration-150">
-            <img src="/images/ishgardianvaults.png" alt="Ishgardian Vaults logo" class="mx-auto h-28 w-28 object-contain" style="filter: drop-shadow(0 0 10px rgba(14, 165, 199, 0.75)) drop-shadow(0 0 24px rgba(24, 224, 255, 0.55));" />
-            <h3 class="text-center text-xl font-semibold text-neon-gold">Ishgardian Vaults (Coming Soon)</h3>
-            <p class="text-center text-sm text-slate-300">TBA</p>
+          <a href="/gamba-where/" class="panel hub-card">
+            <div class="hub-card__head">
+              <img src="/images/gambawhere.png" alt="Gamba Where logo" class="hub-card__logo" loading="lazy" />
+              <div class="min-w-0">
+                <h3 class="hub-card__title">Gamba Where</h3>
+              </div>
+            </div>
+            <p class="hub-card__text">A central hub for hosts to advertise their services.</p>
+            <span class="hub-card__action">View plugin →</span>
+          </a>
+
+          <a href="/mini-games-emporium/" class="panel hub-card">
+            <div class="hub-card__head">
+              <img src="/images/minigamesemporium.png" alt="Mini Games Emporium logo" class="hub-card__logo" loading="lazy" />
+              <div class="min-w-0">
+                <h3 class="hub-card__title">Mini Games Emporium</h3>
+              </div>
+            </div>
+            <p class="hub-card__text">A growing collection of mini-games under one roof.</p>
+            <span class="hub-card__action">View plugin →</span>
+          </a>
+
+          <a href="/truth-or-dare/" class="panel hub-card">
+            <div class="hub-card__head">
+              <img src="/images/truthordare.png" alt="Truth or Dare logo" class="hub-card__logo" loading="lazy" />
+              <div class="min-w-0">
+                <h3 class="hub-card__title">Truth or Dare</h3>
+              </div>
+            </div>
+            <p class="hub-card__text">Run Truth or Dare rounds at your venue without tracking rolls by hand.</p>
+            <span class="hub-card__action">View plugin →</span>
+          </a>
+
+          <div class="panel hub-card">
+            <div class="hub-card__head">
+              <img src="/images/ishgardianvaults.png" alt="Ishgardian Vaults logo" class="hub-card__logo" loading="lazy" />
+              <div class="min-w-0">
+                <h3 class="hub-card__title">Ishgardian Vaults</h3>
+                <span class="tag mt-1 bg-white/5 text-slate-300">Coming soon</span>
+              </div>
+            </div>
+            <p class="hub-card__text">More details to be announced.</p>
           </div>
-
-          <a href="/gamba-where/" data-plugin-card class="panel group flex flex-col gap-3 p-6 transition-transform duration-150">
-            <img src="/images/gambawhere.png" alt="Gamba Where logo" class="mx-auto h-28 w-28 object-contain" style="filter: drop-shadow(0 0 10px rgba(106, 48, 224, 0.75)) drop-shadow(0 0 24px rgba(139, 92, 255, 0.55));" />
-            <h3 class="text-center text-xl font-semibold text-neon-gold">Gamba Where</h3>
-            <p class="text-center text-sm text-slate-300">A central hub for hosts to advertise their services.</p>
-            <span class="mt-auto text-center text-sm font-semibold text-neon-cyan group-hover:underline">View Information ➔</span>
-          </a>
-
-          <a href="/mini-games-emporium/" data-plugin-card class="panel group flex flex-col gap-3 p-6 transition-transform duration-150">
-            <img src="/images/minigamesemporium.png" alt="Mini Games Emporium logo" class="mx-auto h-28 w-28 object-contain" style="filter: drop-shadow(0 0 10px rgba(0, 168, 50, 0.75)) drop-shadow(0 0 24px rgba(0, 212, 74, 0.55));" />
-            <h3 class="text-center text-xl font-semibold text-neon-gold">Mini Games Emporium</h3>
-            <p class="text-center text-sm text-slate-300">A growing collection of mini-games under one roof.</p>
-            <span class="mt-auto text-center text-sm font-semibold text-neon-cyan group-hover:underline">View Information ➔</span>
-          </a>
-
-          <a href="/truth-or-dare/" data-plugin-card class="panel group flex flex-col gap-3 p-6 transition-transform duration-150">
-            <img src="/images/truthordare.png" alt="Truth or Dare logo" class="mx-auto h-28 w-28 object-contain" style="filter: drop-shadow(0 0 10px rgba(29, 78, 216, 0.75)) drop-shadow(0 0 24px rgba(59, 130, 246, 0.55));" />
-            <h3 class="text-center text-xl font-semibold text-neon-gold">Truth or Dare</h3>
-            <p class="text-center text-sm text-slate-300">Run Truth or Dare rounds at your venue without tracking rolls by hand.</p>
-            <span class="mt-auto text-center text-sm font-semibold text-neon-cyan group-hover:underline">View Information ➔</span>
-          </a>
         </div>
       </section>
     </main>

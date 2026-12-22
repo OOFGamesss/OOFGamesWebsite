@@ -67,7 +67,7 @@ function build() {
   overlay = el('div', 'fixed inset-0 z-[70] flex items-center justify-center px-4');
   overlay.id = 'account-login-modal';
   overlay.style.display = 'none';
-  overlay.style.background = 'rgba(5,3,12,0.78)';
+  overlay.style.background = 'rgba(0,0,0,0.75)';
   overlay.setAttribute('role', 'dialog');
   overlay.setAttribute('aria-modal', 'true');
   overlay.setAttribute('aria-label', 'Connect your wallet');
@@ -77,18 +77,18 @@ function build() {
 
   card = el('section', 'panel relative flex w-full max-w-sm flex-col gap-4 p-7 text-center');
 
-  const dismiss = el('button', 'absolute right-3 top-3 cursor-pointer border-none bg-transparent text-lg text-slate-400 transition hover:text-neon-cyan', '✕');
+  const dismiss = el('button', 'absolute right-3 top-3 cursor-pointer border-none bg-transparent text-lg text-slate-400 transition hover:text-white', '✕');
   dismiss.type = 'button';
   dismiss.setAttribute('aria-label', 'Close');
   dismiss.addEventListener('click', close);
   card.appendChild(dismiss);
 
-  card.appendChild(el('h2', 'text-xl font-semibold text-neon-gold', 'Connect your wallet'));
+  card.appendChild(el('h2', 'text-xl font-semibold text-white', 'Connect your wallet'));
 
   intro = el('p', 'text-sm text-slate-300', DEFAULT_INTRO);
   card.appendChild(intro);
 
-  input = el('input', 'w-full rounded-xl border border-neon-violet/30 bg-night-deep/80 px-4 py-3 text-center font-mono tracking-widest text-slate-100 placeholder-slate-500 focus:border-neon-cyan focus:outline-none');
+  input = el('input', 'w-full rounded-xl border border-line bg-night-deep px-4 py-3 text-center font-mono tracking-widest text-slate-100 placeholder-slate-500 focus:border-accent-text focus:outline-none');
   input.type = 'password';
   input.placeholder = 'OOF-XXXX-XXXX-XXXX';
   input.autocomplete = 'off';

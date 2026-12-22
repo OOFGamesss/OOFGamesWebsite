@@ -80,11 +80,11 @@ function showSusModal() {
   const overlay = document.createElement('div');
   overlay.dataset.consoleGuardModal = 'true';
   overlay.style.cssText =
-    'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(2,6,23,0.85);backdrop-filter:blur(4px);';
+    'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,0.85);backdrop-filter:blur(4px);';
 
   const card = document.createElement('div');
   card.style.cssText =
-    'position:relative;max-width:90vw;max-height:90vh;border-radius:1rem;overflow:hidden;box-shadow:0 0 30px rgba(139,92,255,0.6),0 0 60px rgba(255,43,214,0.35);';
+    'position:relative;max-width:90vw;max-height:90vh;border-radius:12px;overflow:hidden;border:1px solid #2a2a2f;box-shadow:0 12px 32px rgba(0,0,0,0.5);';
 
   const image = document.createElement('img');
   image.src = SUS_IMAGE;
@@ -96,7 +96,7 @@ function showSusModal() {
   close.setAttribute('aria-label', 'Close');
   close.textContent = '✕';
   close.style.cssText =
-    'position:absolute;top:0.5rem;right:0.5rem;width:2.25rem;height:2.25rem;border:none;border-radius:9999px;cursor:pointer;font-size:1.1rem;font-weight:700;color:#fff;background:rgba(2,6,23,0.7);box-shadow:0 0 10px rgba(255,43,214,0.7);';
+    'position:absolute;top:0.5rem;right:0.5rem;width:2.25rem;height:2.25rem;border:none;border-radius:8px;cursor:pointer;font-size:1.1rem;font-weight:700;color:#fff;background:rgba(0,0,0,0.7);';
   close.addEventListener('click', () => overlay.remove());
 
   card.appendChild(image);

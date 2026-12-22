@@ -47,7 +47,7 @@ function primaryButton(text) {
 }
 
 function subtleButton(text) {
-  const button = el('button', 'rounded-xl border border-neon-violet/40 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-neon-cyan hover:text-neon-cyan', text);
+  const button = el('button', 'rounded-xl border border-line px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-line-strong hover:text-white', text);
   button.type = 'button';
   return button;
 }
@@ -59,7 +59,7 @@ function dangerButton(text) {
 }
 
 function textInput(placeholder) {
-  const input = el('input', 'w-full rounded-xl border border-neon-violet/30 bg-night-deep/80 px-4 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-neon-cyan focus:outline-none');
+  const input = el('input', 'w-full rounded-xl border border-line bg-night-deep px-4 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-accent-text focus:outline-none');
   input.type = 'text';
   input.placeholder = placeholder;
   return input;
@@ -76,19 +76,19 @@ function badge(text, tone) {
     green: 'bg-neon-green/15 text-neon-green border-neon-green/40',
     slate: 'bg-slate-500/15 text-slate-400 border-slate-500/40'
   };
-  return el('span', `rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase ${tones[tone]}`, text);
+  return el('span', `rounded-md border px-2 py-0.5 text-[10px] font-semibold uppercase ${tones[tone]}`, text);
 }
 
 function tableShell(headers) {
   const wrap = el('div', 'overflow-x-auto');
   const table = el('table', 'w-full text-left text-sm');
   const head = el('thead');
-  const headRow = el('tr', 'border-b border-neon-violet/20 text-xs uppercase tracking-wide text-slate-500');
+  const headRow = el('tr', 'border-b border-line text-xs uppercase tracking-wide text-slate-500');
   for (const header of headers) {
     headRow.appendChild(el('th', 'px-3 py-2 font-semibold', header));
   }
   head.appendChild(headRow);
-  const body = el('tbody', 'divide-y divide-neon-violet/10');
+  const body = el('tbody', 'divide-y divide-line');
   table.appendChild(head);
   table.appendChild(body);
   wrap.appendChild(table);
@@ -101,9 +101,9 @@ function cell(text, className = 'px-3 py-2 text-slate-300') {
 
 function pagerRow(onPrev, onNext) {
   const pager = el('div', 'flex items-center justify-between');
-  const prev = subtleButton('⇠ Prev');
+  const prev = subtleButton('← Prev');
   const label = el('span', 'text-xs text-slate-500');
-  const next = subtleButton('Next ⇢');
+  const next = subtleButton('Next →');
   prev.addEventListener('click', onPrev);
   next.addEventListener('click', onNext);
   pager.appendChild(prev);
@@ -178,7 +178,7 @@ function banControls(banType, subjectId, banned, banId, onDone, status) {
 function renderLogin() {
   clear(app);
   const panel = el('section', 'panel mx-auto flex w-full max-w-md flex-col items-center gap-5 p-10 text-center');
-  panel.appendChild(el('h2', 'text-2xl font-semibold text-neon-gold', 'Sign in required'));
+  panel.appendChild(el('h2', 'text-2xl font-semibold text-white', 'Sign in required'));
   panel.appendChild(el('p', 'text-sm text-slate-300', 'Log in with Discord to access administration.'));
   const outcome = new URLSearchParams(window.location.search).get('login');
   if (outcome === 'error') {
@@ -201,16 +201,16 @@ function renderDenied() {
   app.appendChild(panel);
 }
 
-function statCard(label, value, accent = 'text-neon-cyan') {
-  const card = el('div', 'rounded-xl border border-neon-violet/25 bg-night-deep/60 p-4');
+function statCard(label, value, accent = 'text-white') {
+  const card = el('div', 'rounded-xl border border-line bg-night-deep p-4');
   card.appendChild(el('p', 'text-xs uppercase tracking-wide text-slate-500', label));
   card.appendChild(el('p', `mt-1 text-xl font-bold ${accent}`, value));
   return card;
 }
 
 function chestAdjustBox(summary, onDone) {
-  const box = el('div', 'flex flex-col gap-3 rounded-xl border border-neon-violet/25 bg-night-deep/60 p-4');
-  box.appendChild(el('h4', 'text-sm font-semibold text-neon-gold', 'Adjust gil in chest'));
+  const box = el('div', 'flex flex-col gap-3 rounded-xl border border-line bg-night-deep p-4');
+  box.appendChild(el('h4', 'text-sm font-semibold text-white', 'Adjust gil in chest'));
   box.appendChild(
     el('p', 'text-xs text-slate-500', 'For gil physically added to or taken out of the chest outside deposits and withdrawals. Player balances are untouched, so house profit held moves by the same amount. To take the profit of a single game, use the Games tab instead so the withdrawal is tagged to that game.')
   );
@@ -352,13 +352,13 @@ async function renderOverview(container) {
 
     content.appendChild(chestAdjustBox(s, load));
 
-    content.appendChild(el('h3', 'text-lg font-semibold text-neon-violet', 'Manual chest adjustments'));
+    content.appendChild(el('h3', 'text-lg font-semibold text-white', 'Manual chest adjustments'));
     content.appendChild(
       el('p', 'text-xs text-slate-500', `Net effect on the chest so far: ${gil(s.chest_adjustment_total)}.`)
     );
     content.appendChild(chestAdjustmentsTable(s.chest_adjustments));
 
-    content.appendChild(el('h3', 'text-lg font-semibold text-neon-violet', 'Top balances'));
+    content.appendChild(el('h3', 'text-lg font-semibold text-white', 'Top balances'));
     const { wrap, body } = tableShell(['Player', 'World', 'Balance']);
     if (s.top_balances.length === 0) {
       body.appendChild(el('tr')).appendChild(cell('No balances yet'));
@@ -377,8 +377,8 @@ async function renderOverview(container) {
 }
 
 function takeProfitBox(game, onDone) {
-  const box = el('div', 'flex flex-col gap-3 rounded-xl border border-neon-violet/25 bg-night-deep/60 p-4');
-  box.appendChild(el('h5', 'text-sm font-semibold text-neon-gold', 'Take profit out of the chest'));
+  const box = el('div', 'flex flex-col gap-3 rounded-xl border border-line bg-night-deep p-4');
+  box.appendChild(el('h5', 'text-sm font-semibold text-white', 'Take profit out of the chest'));
   box.appendChild(
     el(
       'p',
@@ -436,7 +436,7 @@ function takeProfitBox(game, onDone) {
 
 async function renderGames(container) {
   const panel = el('section', 'panel flex flex-col gap-5 p-6');
-  panel.appendChild(el('h3', 'text-lg font-semibold text-neon-violet', 'House game profits'));
+  panel.appendChild(el('h3', 'text-lg font-semibold text-white', 'House game profits'));
   panel.appendChild(
     el('p', 'text-xs text-slate-500', 'Computed from the wallet ledger, so every figure reconciles with the system ledger. House profit is what the house actually keeps: for a pot game the gil parked in the pot is owed to a future winner, so it is taken off the ledger net. Host-run sessions are host money and never appear here.')
   );
@@ -449,8 +449,7 @@ async function renderGames(container) {
 
   const load = async (message = '') => {
     for (const [id, button] of buttons) {
-      button.classList.toggle('border-neon-cyan', id === period);
-      button.classList.toggle('text-neon-cyan', id === period);
+      button.classList.toggle('is-chosen', id === period);
     }
     setStatus(status, 'Loading…');
     const result = await adminClient.getGamesProfit(period);
@@ -465,7 +464,7 @@ async function renderGames(container) {
     }
     for (const game of result.data.games) {
       const box = el('div', 'flex flex-col gap-3');
-      box.appendChild(el('h4', 'text-base font-semibold text-neon-gold', game.label));
+      box.appendChild(el('h4', 'text-base font-semibold text-white', game.label));
       const cards = el('div', 'grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6');
       const hasPot = game.pot_change !== 0 || game.pot_held !== 0;
       cards.appendChild(statCard('Staked', gil(game.staked)));
@@ -480,7 +479,7 @@ async function renderGames(container) {
       cards.appendChild(statCard('Bettors', String(game.unique_players)));
       if (hasPot) {
         cards.appendChild(
-          statCard('Pot owed to players', gil(game.pot_held), game.pot_held >= 0 ? 'text-neon-violet' : 'text-red-400')
+          statCard('Pot owed to players', gil(game.pot_held), game.pot_held >= 0 ? 'text-white' : 'text-red-400')
         );
       }
       cards.appendChild(statCard('Profit taken (all time)', gil(game.profit_taken), 'text-slate-300'));
@@ -553,7 +552,7 @@ function lotteryBalls(mains, bonus) {
 
 async function renderLottery(container) {
   const panel = el('section', 'panel flex flex-col gap-6 p-6');
-  panel.appendChild(el('h3', 'text-lg font-semibold text-neon-violet', 'Eorzea Lottery'));
+  panel.appendChild(el('h3', 'text-lg font-semibold text-white', 'Eorzea Lottery'));
   const status = statusLine();
   panel.appendChild(status);
   const content = el('div', 'flex flex-col gap-6');
@@ -587,8 +586,8 @@ async function renderLottery(container) {
 
     const forms = el('div', 'grid gap-4 lg:grid-cols-3');
 
-    const adjustBox = el('div', 'flex flex-col gap-3 rounded-xl border border-neon-violet/25 bg-night-deep/60 p-4');
-    adjustBox.appendChild(el('h4', 'text-sm font-semibold text-neon-gold', 'Adjust pot'));
+    const adjustBox = el('div', 'flex flex-col gap-3 rounded-xl border border-line bg-night-deep p-4');
+    adjustBox.appendChild(el('h4', 'text-sm font-semibold text-white', 'Adjust pot'));
     const amountInput = textInput('Amount (negative to remove)');
     amountInput.type = 'number';
     const noteInput = textInput('Reason (required, goes in the audit log)');
@@ -616,8 +615,8 @@ async function renderLottery(container) {
     adjustBox.appendChild(adjustStatus);
     forms.appendChild(adjustBox);
 
-    const scheduleBox = el('div', 'flex flex-col gap-3 rounded-xl border border-neon-violet/25 bg-night-deep/60 p-4');
-    scheduleBox.appendChild(el('h4', 'text-sm font-semibold text-neon-gold', 'Draw schedule (UTC / ST)'));
+    const scheduleBox = el('div', 'flex flex-col gap-3 rounded-xl border border-line bg-night-deep p-4');
+    scheduleBox.appendChild(el('h4', 'text-sm font-semibold text-white', 'Draw schedule (UTC / ST)'));
     const daySelect = el('select', 'neon-select');
     LOTTERY_WEEKDAYS.forEach((label, index) => {
       const option = el('option', '', label);
@@ -655,8 +654,8 @@ async function renderLottery(container) {
     scheduleBox.appendChild(scheduleButton);
     scheduleBox.appendChild(scheduleStatus);
 
-    scheduleBox.appendChild(el('div', 'border-t border-neon-violet/20'));
-    scheduleBox.appendChild(el('h4', 'text-sm font-semibold text-neon-gold', `One-off: draw #${data.current.draw_id}`));
+    scheduleBox.appendChild(el('div', 'border-t border-line'));
+    scheduleBox.appendChild(el('h4', 'text-sm font-semibold text-white', `One-off: draw #${data.current.draw_id}`));
     scheduleBox.appendChild(
       el('p', 'text-xs text-slate-500', `Currently ${when(data.current.scheduled_at)}. Move this draw to an exact date, or push it back a week if you are busy. Sold tickets stay valid either way; the weekly schedule resumes after it settles.`)
     );
@@ -699,8 +698,8 @@ async function renderLottery(container) {
     scheduleBox.appendChild(moveStatus);
     forms.appendChild(scheduleBox);
 
-    const drawBox = el('div', 'flex flex-col gap-3 rounded-xl border border-neon-violet/25 bg-night-deep/60 p-4');
-    drawBox.appendChild(el('h4', 'text-sm font-semibold text-neon-gold', 'Manual draw entry (fallback)'));
+    const drawBox = el('div', 'flex flex-col gap-3 rounded-xl border border-line bg-night-deep p-4');
+    drawBox.appendChild(el('h4', 'text-sm font-semibold text-white', 'Manual draw entry (fallback)'));
     drawBox.appendChild(
       el('p', 'text-xs text-slate-500', `Draw #${data.current.draw_id} · ${when(data.current.scheduled_at)}. Normally the host submits via the plugin; use this only if that fails. Settlement pays winners immediately.`)
     );
@@ -737,7 +736,7 @@ async function renderLottery(container) {
 
     content.appendChild(forms);
 
-    content.appendChild(el('h4', 'text-base font-semibold text-neon-gold', 'Draw history'));
+    content.appendChild(el('h4', 'text-base font-semibold text-white', 'Draw history'));
     const draws = tableShell(['Draw', 'Scheduled', 'Status', 'Numbers', 'Tickets', 'Sales', 'House cut', 'Fixed prizes', 'Jackpot', 'Pot after', 'By']);
     for (const draw of data.draws) {
       const tr = el('tr');
@@ -766,7 +765,7 @@ async function renderLottery(container) {
     content.appendChild(draws.wrap);
 
     if (data.recent_winners.length > 0) {
-      content.appendChild(el('h4', 'text-base font-semibold text-neon-gold', 'Recent winners'));
+      content.appendChild(el('h4', 'text-base font-semibold text-white', 'Recent winners'));
       const winners = tableShell(['Player', 'World', 'Ticket', 'Tier', 'Prize']);
       for (const winner of data.recent_winners) {
         const tr = el('tr');
@@ -782,7 +781,7 @@ async function renderLottery(container) {
       content.appendChild(winners.wrap);
     }
 
-    content.appendChild(el('h4', 'text-base font-semibold text-neon-gold', 'Pot ledger'));
+    content.appendChild(el('h4', 'text-base font-semibold text-white', 'Pot ledger'));
     const potTable = tableShell(['When', 'Type', 'Amount', 'Draw', 'Note / By']);
     for (const entry of data.pot_entries) {
       const tr = el('tr');
@@ -813,7 +812,7 @@ const TYPE_LABELS = {
 
 async function renderLedger(container) {
   const panel = el('section', 'panel flex flex-col gap-4 p-6');
-  panel.appendChild(el('h3', 'text-lg font-semibold text-neon-violet', 'System ledger'));
+  panel.appendChild(el('h3', 'text-lg font-semibold text-white', 'System ledger'));
   const status = statusLine();
   const { wrap, body } = tableShell(['When', 'Player', 'Type', 'Amount', 'Balance after', 'Host', 'Reference']);
   panel.appendChild(wrap);
@@ -866,7 +865,7 @@ async function renderLedger(container) {
 
 async function renderPlayers(container) {
   const panel = el('section', 'panel flex flex-col gap-4 p-6');
-  panel.appendChild(el('h3', 'text-lg font-semibold text-neon-violet', 'Players'));
+  panel.appendChild(el('h3', 'text-lg font-semibold text-white', 'Players'));
   const search = textInput('Search by name or content ID');
   panel.appendChild(search);
   const status = statusLine();
@@ -893,7 +892,7 @@ async function renderPlayers(container) {
 
   const showDetail = async (contentId) => {
     clear(detailHolder);
-    const box = el('div', 'mt-2 rounded-xl border border-neon-cyan/30 bg-night-deep/60 p-4 text-sm text-slate-300');
+    const box = el('div', 'mt-2 rounded-xl border border-line bg-night-deep p-4 text-sm text-slate-300');
     box.appendChild(el('p', 'text-slate-400', 'Loading…'));
     detailHolder.appendChild(box);
     const result = await adminClient.getPlayerDetail(contentId);
@@ -933,7 +932,7 @@ async function renderPlayers(container) {
     setStatus(status, '');
     clear(body);
     for (const player of result.data.players) {
-      const tr = el('tr', 'cursor-pointer transition hover:bg-neon-violet/5');
+      const tr = el('tr', 'cursor-pointer transition hover:bg-white/5');
       tr.addEventListener('click', () => showDetail(player.content_id));
       tr.appendChild(cell(player.name, 'px-3 py-2 font-semibold text-slate-200'));
       tr.appendChild(cell(player.world));
@@ -967,7 +966,7 @@ async function renderPlayers(container) {
 
 async function renderDevelopers(container) {
   const panel = el('section', 'panel flex flex-col gap-4 p-6');
-  panel.appendChild(el('h3', 'text-lg font-semibold text-neon-violet', 'Developer accounts'));
+  panel.appendChild(el('h3', 'text-lg font-semibold text-white', 'Developer accounts'));
   const search = textInput('Search by username or Discord ID');
   panel.appendChild(search);
   const status = statusLine();
@@ -1002,7 +1001,7 @@ async function renderDevelopers(container) {
     for (const user of result.data.users) {
       const tr = el('tr');
       const identity = el('td', 'flex items-center gap-2 px-3 py-2');
-      const avatar = el('img', 'h-8 w-8 rounded-full border border-neon-violet/40 object-cover');
+      const avatar = el('img', 'h-8 w-8 rounded-md border border-line object-cover');
       avatar.src = user.avatar_url;
       avatar.alt = '';
       avatar.referrerPolicy = 'no-referrer';
@@ -1039,7 +1038,7 @@ async function renderDevelopers(container) {
 
 async function renderHosts(container) {
   const panel = el('section', 'panel flex flex-col gap-4 p-6');
-  panel.appendChild(el('h3', 'text-lg font-semibold text-neon-violet', 'Hosts'));
+  panel.appendChild(el('h3', 'text-lg font-semibold text-white', 'Hosts'));
   panel.appendChild(
     el('p', 'text-xs text-slate-500', 'Mirrored from the Google Sheet - manage keys there; changes apply within about a minute.')
   );
@@ -1070,9 +1069,9 @@ async function renderHosts(container) {
 
 async function renderLogs(container) {
   const panel = el('section', 'panel flex flex-col gap-4 p-6');
-  panel.appendChild(el('h3', 'text-lg font-semibold text-neon-violet', 'System logs'));
+  panel.appendChild(el('h3', 'text-lg font-semibold text-white', 'System logs'));
   const status = statusLine();
-  const list = el('div', 'flex flex-col divide-y divide-neon-violet/10');
+  const list = el('div', 'flex flex-col divide-y divide-line');
   panel.appendChild(list);
   panel.appendChild(status);
   let page = 1;
@@ -1119,10 +1118,10 @@ async function renderLogs(container) {
 
 async function renderBans(container) {
   const panel = el('section', 'panel flex flex-col gap-4 p-6');
-  panel.appendChild(el('h3', 'text-lg font-semibold text-neon-violet', 'Ban list'));
+  panel.appendChild(el('h3', 'text-lg font-semibold text-white', 'Ban list'));
 
   const form = el('div', 'flex flex-col gap-2 sm:flex-row');
-  const typeSelect = el('select', 'rounded-xl border border-neon-violet/30 bg-night-deep/80 px-3 py-2 text-sm text-slate-100 focus:border-neon-cyan focus:outline-none');
+  const typeSelect = el('select', 'rounded-xl border border-line bg-night-deep px-3 py-2 text-sm text-slate-100 focus:border-accent-text focus:outline-none');
   for (const [value, label] of [['player', 'Player (content ID)'], ['developer', 'Developer (Discord ID)']]) {
     const option = el('option', '', label);
     option.value = value;
@@ -1230,15 +1229,14 @@ function renderShell() {
   const activate = (tab) => {
     state.activeTab = tab.id;
     for (const [id, button] of buttons) {
-      button.classList.toggle('bg-neon-violet/20', id === tab.id);
-      button.classList.toggle('text-neon-cyan', id === tab.id);
+      button.classList.toggle('is-chosen', id === tab.id);
     }
     clear(content);
     tab.render(content);
   };
 
   for (const tab of TABS) {
-    const button = el('button', 'whitespace-nowrap rounded-xl px-4 py-2 text-left text-sm font-semibold text-slate-200 transition hover:text-neon-cyan', tab.label);
+    const button = el('button', 'whitespace-nowrap rounded-xl px-4 py-2 text-left text-sm font-semibold text-slate-200 transition hover:text-white', tab.label);
     button.type = 'button';
     button.addEventListener('click', () => activate(tab));
     buttons.set(tab.id, button);
