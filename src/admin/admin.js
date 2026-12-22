@@ -47,13 +47,13 @@ function primaryButton(text) {
 }
 
 function subtleButton(text) {
-  const button = el('button', 'rounded-xl border border-line px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-line-strong hover:text-white', text);
+  const button = el('button', 'btn-secondary px-3 py-1.5 text-xs', text);
   button.type = 'button';
   return button;
 }
 
 function dangerButton(text) {
-  const button = el('button', 'rounded-xl border border-red-500/50 px-3 py-1.5 text-xs font-semibold text-red-400 transition hover:bg-red-500/10', text);
+  const button = el('button', 'rounded-xl border border-red-500/60 bg-red-500/25 px-3 py-1.5 text-xs font-semibold text-red-300 transition hover:bg-red-500/40', text);
   button.type = 'button';
   return button;
 }

@@ -116,12 +116,12 @@
 .bracket-tools { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
 .bracket-focus {
   flex: 0 0 auto; padding: 7px 14px; font-size: 0.85rem; font-weight: 600; white-space: nowrap;
-  color: #e2e8f0; border-radius: 8px; cursor: pointer;
-  border: 1px solid var(--color-line);
-  background-color: var(--color-night-deep);
-  transition: border-color 0.15s ease, color 0.15s ease;
+  color: #f1f5f9; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--color-accent);
+  background-color: var(--color-button);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
-.bracket-focus:hover { border-color: var(--color-line-strong); color: #ffffff; }
+.bracket-focus:hover { background-color: var(--color-button-hover); color: #ffffff; }
 .bracket-focus:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 2px; }
 
 .bracket-viewport {

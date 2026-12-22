@@ -18,12 +18,12 @@ function ensureStyles() {
     .oof-settings { position: fixed; left: 16px; bottom: 16px; z-index: 50; font-family: inherit; }
     .oof-settings__btn {
       display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
-      border-radius: 8px; cursor: pointer; color: #cbd5e1;
-      border: 1px solid var(--color-line); background: var(--color-night-panel);
-      transition: color 0.15s ease, border-color 0.15s ease;
+      border-radius: 8px; cursor: pointer; color: #f1f5f9;
+      border: 1px solid var(--color-accent); background: var(--color-button);
+      transition: color 0.15s ease, background-color 0.15s ease;
     }
     .oof-settings__btn svg { width: 20px; height: 20px; }
-    .oof-settings__btn:hover { color: #ffffff; border-color: var(--color-line-strong); }
+    .oof-settings__btn:hover { color: #ffffff; background: var(--color-button-hover); }
     .oof-settings__panel {
       position: absolute; left: 0; bottom: 50px; width: 250px; padding: 14px;
       display: none; flex-direction: column; gap: 14px;
@@ -45,8 +45,8 @@ function ensureStyles() {
     .oof-settings__choices { display: flex; gap: 6px; }
     .oof-settings__choice {
       flex: 1 1 0; padding: 6px 4px; border-radius: 8px; cursor: pointer;
-      font-size: 0.78rem; font-weight: 700; color: #cbd5e1;
-      border: 1px solid var(--color-line); background: transparent;
+      font-size: 0.78rem; font-weight: 700; color: #f1f5f9;
+      border: 1px solid var(--color-accent); background: var(--color-button);
     }
     .oof-settings__choice[aria-pressed="true"] { color: #ffffff; background: var(--color-accent); border-color: var(--color-accent); }
     .oof-settings__slider {

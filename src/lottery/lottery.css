@@ -20,8 +20,8 @@
 .jackpot-hero__value { font-size: clamp(1.6rem, 3.4vw, 2.4rem); font-weight: 900; line-height: 1.05; color: var(--color-neon-gold, #ffcf4d); font-variant-numeric: tabular-nums; white-space: nowrap; text-shadow: 0 0 14px rgba(255, 207, 77, 0.65), 0 0 34px rgba(255, 207, 77, 0.4), 0 0 60px rgba(255, 160, 20, 0.25); animation: jackpotPulse 2.4s ease-in-out infinite; }
 .jackpot-hero__sub { font-size: 0.7rem; color: #94a3b8; max-width: 42ch; }
 
-.infotip { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 15px; height: 15px; margin-left: 6px; padding: 0; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--color-accent-text) 55%, transparent); background: var(--color-night-deep); color: var(--color-accent-text); font-size: 0.6rem; font-weight: 900; line-height: 1; letter-spacing: 0; text-transform: none; cursor: help; vertical-align: middle; }
-.infotip:hover, .infotip:focus-visible { background: color-mix(in srgb, var(--color-accent-text) 24%, transparent); color: #eaf9ff; }
+.infotip { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 15px; height: 15px; margin-left: 6px; padding: 0; border-radius: 4px; border: 1px solid var(--color-accent); background: var(--color-button); color: #ffffff; font-size: 0.6rem; font-weight: 900; line-height: 1; letter-spacing: 0; text-transform: none; cursor: help; vertical-align: middle; }
+.infotip:hover, .infotip:focus-visible { background: var(--color-button-hover); color: #ffffff; }
 
 .infotip-bubble { position: fixed; z-index: 80; max-width: min(280px, calc(100vw - 16px)); padding: 8px 11px; border-radius: 10px; border: 1px solid var(--color-line); background: var(--color-night-panel); color: #e2e8f0; font-size: 0.75rem; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: none; text-align: left; white-space: normal; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); pointer-events: none; }
 
@@ -44,9 +44,9 @@
 .card-head h2 { font-size: 1.02rem; font-weight: 700; color: #f1f5f9; margin: 0; }
 .card-head__hint { font-size: 0.74rem; color: #94a3b8; }
 .card-head__actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.sort-toggle { display: inline-flex; overflow: hidden; border-radius: 6px; border: 1px solid var(--color-line); background: var(--color-night-deep); }
-.sort-toggle__btn { border: none; background: transparent; color: #94a3b8; font: inherit; font-size: 0.72rem; font-weight: 700; padding: 5px 10px; cursor: pointer; }
-.sort-toggle__btn:hover { color: #e2e8f0; }
+.sort-toggle { display: inline-flex; overflow: hidden; border-radius: 6px; border: 1px solid var(--color-accent); background: var(--color-button); }
+.sort-toggle__btn { border: none; background: transparent; color: #e2e8f0; font: inherit; font-size: 0.72rem; font-weight: 700; padding: 5px 10px; cursor: pointer; }
+.sort-toggle__btn:hover { color: #ffffff; background: var(--color-button-hover); }
 .sort-toggle__btn.is-active { color: #ffffff; background: var(--color-accent); }
 
 .lotto-view { display: flex; flex-direction: column; gap: 14px; }
@@ -115,8 +115,8 @@
 .modal__close { background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 1.1rem; }
 .modal__close:hover { color: var(--color-accent-text); }
 
-.howto-btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; font-weight: 600; cursor: pointer; border: 1px solid var(--color-line); color: #e2e8f0; background: var(--color-night-deep); transition: border-color 0.12s, color 0.12s; }
-.howto-btn:hover { border-color: var(--color-line-strong); color: #ffffff; }
+.howto-btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; font-weight: 600; cursor: pointer; border: 1px solid var(--color-accent); color: #f1f5f9; background: var(--color-button); transition: background 0.12s, color 0.12s; }
+.howto-btn:hover { background: var(--color-button-hover); color: #ffffff; }
 .howto-btn svg { flex: none; width: 1.1em; height: 1.1em; }
 
 .howto-card { max-width: 28rem; gap: 18px; }
@@ -208,13 +208,13 @@
 .picker-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .picker-grid--wide { grid-template-columns: repeat(auto-fill, 54px); justify-content: center; }
 .picker-grid--bonus { grid-template-columns: repeat(5, 54px); justify-content: center; }
-.pick-ball { display: flex; align-items: center; justify-content: center; height: 40px; border-radius: 10px; border: 1px solid var(--color-line); background: var(--color-night-deep); color: #e2e8f0; font-weight: 800; font-size: 0.95rem; cursor: pointer; transition: border-color 0.1s ease, background 0.1s ease; font-variant-numeric: tabular-nums; }
+.pick-ball { display: flex; align-items: center; justify-content: center; height: 40px; border-radius: 10px; border: 1px solid #62626e; background: #33333a; color: #f1f5f9; font-weight: 800; font-size: 0.95rem; cursor: pointer; transition: border-color 0.1s ease, background 0.1s ease; font-variant-numeric: tabular-nums; }
 .pick-ball:hover { border-color: var(--color-accent-text); }
 .pick-ball.is-picked { background: var(--color-accent); border-color: var(--color-accent); color: #ffffff; }
 .picker-grid--bonus .pick-ball.is-picked { background: var(--color-neon-gold, #ffcf4d); border-color: var(--color-neon-gold, #ffcf4d); color: #1a1208; }
 .picker-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; }
-.btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--color-line); background: var(--color-night-deep); color: #e2e8f0; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
-.btn-ghost:hover { border-color: var(--color-line-strong); color: #ffffff; }
+.btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--color-accent); background: var(--color-button); color: #f1f5f9; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: background 0.12s ease, color 0.12s ease; }
+.btn-ghost:hover { background: var(--color-button-hover); color: #ffffff; }
 .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 
@@ -223,8 +223,8 @@
 .lucky-batch__row { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 10px; }
 .lucky-batch__hint { margin: 8px 0 0; text-align: center; font-size: 0.72rem; color: var(--color-slate-500); min-height: 1.1em; }
 .lucky-batch__stepper { display: inline-flex; align-items: stretch; border-radius: 8px; overflow: hidden; border: 1px solid var(--color-line); background: var(--color-night-deep); }
-.lucky-batch__step { width: 32px; border: none; background: transparent; color: var(--color-accent-text); font-size: 1.05rem; font-weight: 800; cursor: pointer; }
-.lucky-batch__step:hover { background: rgba(167, 139, 250, 0.12); }
+.lucky-batch__step { width: 32px; border: none; background: var(--color-button); color: #ffffff; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+.lucky-batch__step:hover { background: var(--color-button-hover); }
 .lucky-batch__step:disabled { opacity: 0.35; cursor: not-allowed; }
 #lucky-count { width: 44px; border: none; background: transparent; color: #f1f5f9; font-weight: 800; font-size: 0.95rem; text-align: center; font-variant-numeric: tabular-nums; outline: none; -moz-appearance: textfield; appearance: textfield; }
 #lucky-count::-webkit-outer-spin-button,

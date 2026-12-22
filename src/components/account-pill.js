@@ -86,7 +86,7 @@ function mountPill() {
 
   const link = el(
     'a',
-    'flex min-w-0 items-center rounded-xl border border-line bg-night-panel px-3 py-1 transition-colors hover:border-line-strong invisible'
+    'flex min-w-0 items-center rounded-xl border border-accent bg-button px-3 py-1 transition-colors hover:bg-button-hover invisible'
   );
   link.href = '/account/';
   link.dataset.accountPill = 'true';
@@ -169,7 +169,7 @@ function mountPill() {
     if (!gilNode) {
       while (link.firstChild) link.removeChild(link.firstChild);
       const details = el('span', 'flex min-w-0 flex-col items-end leading-tight');
-      identityNode = el('span', 'hidden max-w-56 truncate text-[11px] text-slate-400 sm:block');
+      identityNode = el('span', 'hidden max-w-56 truncate text-[11px] text-slate-300 sm:block');
       gilNode = el('span', 'account-pill__gil whitespace-nowrap py-1 text-sm font-bold sm:py-0');
       details.appendChild(identityNode);
       details.appendChild(gilNode);

@@ -32,11 +32,11 @@
   align-items: center;
   gap: 8px;
   padding: 14px 10px;
-  border: 1px solid var(--oof-chat-border);
+  border: 1px solid var(--color-accent);
   border-right: none;
   border-radius: 12px 0 0 12px;
-  background: var(--oof-chat-bg);
-  color: var(--oof-chat-text);
+  background: var(--color-button);
+  color: #f1f5f9;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -44,12 +44,12 @@
   writing-mode: vertical-rl;
   cursor: pointer;
   pointer-events: auto;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .oof-chat__handle:hover {
-  border-color: var(--oof-chat-accent);
-  color: var(--oof-chat-accent);
+  background: var(--color-button-hover);
+  color: #ffffff;
 }
 
 .oof-chat__unread {
@@ -118,17 +118,18 @@
 
 .oof-chat__close {
   padding: 4px 10px;
-  border: 1px solid var(--oof-chat-border);
+  border: 1px solid var(--color-accent);
   border-radius: 8px;
-  background: transparent;
-  color: var(--oof-chat-muted);
+  background: var(--color-button);
+  color: #f1f5f9;
   font-size: 16px;
   line-height: 1;
   cursor: pointer;
 }
 
 .oof-chat__close:hover {
-  color: var(--oof-chat-text);
+  background: var(--color-button-hover);
+  color: #ffffff;
 }
 
 .oof-chat__messages {
@@ -326,10 +327,10 @@
 
 .oof-chat__recolour {
   padding: 4px 8px;
-  border: 1px solid var(--oof-chat-border);
+  border: 1px solid var(--color-accent);
   border-radius: 8px;
-  background: transparent;
-  color: var(--oof-chat-muted);
+  background: var(--color-button);
+  color: #f1f5f9;
   font-size: 11px;
   cursor: pointer;
 }
@@ -386,10 +387,10 @@
 .oof-chat__rename-action {
   flex: 0 0 auto;
   padding: 3px 7px;
-  border: 1px solid var(--oof-chat-border);
+  border: 1px solid var(--color-accent);
   border-radius: 8px;
-  background: transparent;
-  color: var(--oof-chat-muted);
+  background: var(--color-button);
+  color: #f1f5f9;
   font: inherit;
   font-size: 11px;
   line-height: 1.4;
@@ -397,7 +398,8 @@
 }
 
 .oof-chat__rename-action:hover {
-  color: var(--oof-chat-text);
+  background: var(--color-button-hover);
+  color: #ffffff;
 }
 
 .oof-chat__rename-action:disabled {
@@ -414,9 +416,9 @@
 
 .oof-chat__emoji-toggle {
   padding: 6px 8px;
-  border: 1px solid var(--oof-chat-border);
+  border: 1px solid var(--color-accent);
   border-radius: 8px;
-  background: transparent;
+  background: var(--color-button);
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
@@ -426,7 +428,7 @@
 .oof-chat__emoji-toggle:hover,
 .oof-chat__emoji-toggle[aria-expanded='true'] {
   border-color: var(--oof-chat-accent);
-  background: rgba(167, 139, 250, 0.16);
+  background: var(--color-button-hover);
 }
 
 .oof-chat__emoji-popup {
@@ -611,7 +613,7 @@
     padding: 0;
     width: 54px;
     height: 54px;
-    border: 1px solid var(--oof-chat-border);
+    border: 1px solid var(--color-accent);
     border-radius: 12px;
     writing-mode: horizontal-tb;
     justify-content: center;

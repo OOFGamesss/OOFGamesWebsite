@@ -96,7 +96,7 @@ function showSusModal() {
   close.setAttribute('aria-label', 'Close');
   close.textContent = '✕';
   close.style.cssText =
-    'position:absolute;top:0.5rem;right:0.5rem;width:2.25rem;height:2.25rem;border:none;border-radius:8px;cursor:pointer;font-size:1.1rem;font-weight:700;color:#fff;background:rgba(0,0,0,0.7);';
+    'position:absolute;top:0.5rem;right:0.5rem;width:2.25rem;height:2.25rem;border:none;border-radius:8px;cursor:pointer;font-size:1.1rem;font-weight:700;color:#fff;background:#43318c;';
   close.addEventListener('click', () => overlay.remove());
 
   card.appendChild(image);

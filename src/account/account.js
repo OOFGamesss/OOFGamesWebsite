@@ -42,7 +42,7 @@ function gilStepper(placeholder) {
     input.value = groupDigits(String(Math.max(0, current + direction * STAKE_STEP)));
   };
   for (const [direction, glyph, label] of [[1, '▲', 'Add 1,000'], [-1, '▼', 'Subtract 1,000']]) {
-    const button = el('button', 'grid w-[17px] flex-1 cursor-pointer place-items-center rounded border-none bg-line text-[0.48rem] leading-none text-slate-200 transition-colors hover:bg-line-strong', glyph);
+    const button = el('button', 'grid w-[17px] flex-1 cursor-pointer place-items-center rounded border-none bg-button text-[0.48rem] leading-none text-slate-100 transition-colors hover:bg-button-hover', glyph);
     button.type = 'button';
     button.setAttribute('aria-label', label);
     button.addEventListener('click', () => step(direction));
@@ -105,13 +105,13 @@ function primaryButton(text) {
 }
 
 function subtleButton(text) {
-  const button = el('button', 'rounded-xl border border-line px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-line-strong hover:text-white', text);
+  const button = el('button', 'btn-secondary px-4 py-2 text-sm', text);
   button.type = 'button';
   return button;
 }
 
 function dangerButton(text) {
-  const button = el('button', 'rounded-xl border border-red-500/50 px-4 py-2 text-sm font-semibold text-red-400 transition hover:bg-red-500/10', text);
+  const button = el('button', 'rounded-xl border border-red-500/60 bg-red-500/25 px-4 py-2 text-sm font-semibold text-red-300 transition hover:bg-red-500/40', text);
   button.type = 'button';
   return button;
 }
@@ -321,7 +321,6 @@ function historyCard(container) {
     for (const [value, chip] of chipButtons) {
       const active = value === state.filter;
       chip.classList.toggle('is-chosen', active);
-      chip.classList.toggle('text-slate-400', !active);
     }
   };
 
@@ -387,7 +386,7 @@ function historyCard(container) {
   });
 
   for (const filter of FILTERS) {
-    const chip = el('button', 'cursor-pointer rounded-md border border-line px-3 py-1 text-xs font-semibold transition hover:text-white', filter.label);
+    const chip = el('button', 'cursor-pointer rounded-md border border-accent bg-button px-3 py-1 text-xs font-semibold text-slate-100 transition hover:bg-button-hover hover:text-white', filter.label);
     chip.type = 'button';
     chip.addEventListener('click', () => {
       state.filter = filter.value;
@@ -419,7 +418,7 @@ function renderDashboard() {
   const footer = el('div', 'flex justify-center');
   const logout = el(
     'button',
-    'rounded-xl border border-red-500/50 bg-red-500/10 px-8 py-3 text-base font-semibold text-red-400 transition hover:bg-red-500/20 hover:text-red-300',
+    'rounded-xl border border-red-500/60 bg-red-500/25 px-8 py-3 text-base font-semibold text-red-300 transition hover:bg-red-500/40',
     'Sign out'
   );
   logout.type = 'button';

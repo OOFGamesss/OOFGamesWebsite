@@ -52,13 +52,13 @@ function primaryButton(text) {
 }
 
 function subtleButton(text) {
-  const button = el('button', 'rounded-xl border border-line px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-line-strong hover:text-white', text);
+  const button = el('button', 'btn-secondary px-4 py-2 text-sm', text);
   button.type = 'button';
   return button;
 }
 
 function dangerButton(text) {
-  const button = el('button', 'rounded-xl border border-red-500/50 px-4 py-2 text-sm font-semibold text-red-400 transition hover:bg-red-500/10', text);
+  const button = el('button', 'rounded-xl border border-red-500/60 bg-red-500/25 px-4 py-2 text-sm font-semibold text-red-300 transition hover:bg-red-500/40', text);
   button.type = 'button';
   return button;
 }
