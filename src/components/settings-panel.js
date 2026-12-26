@@ -66,6 +66,11 @@ function ensureStyles() {
       box-shadow: 0 0 0 3px var(--color-night-panel);
     }
     .oof-settings__slider:disabled { opacity: 0.4; cursor: not-allowed; }
+    @media (max-width: 767px) {
+      .oof-settings__btn { width: var(--corner-button-size); height: var(--corner-button-size); }
+      .oof-settings__btn svg { width: var(--corner-button-icon); height: var(--corner-button-icon); }
+      .oof-settings__panel { bottom: calc(var(--corner-button-size) + 10px); max-height: calc(100vh - 98px); }
+    }
   `;
   document.head.appendChild(style);
 }

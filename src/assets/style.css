@@ -31,6 +31,8 @@
 
 :root {
   --site-nav-h: 56px;
+  --corner-button-size: 48px;
+  --corner-button-icon: 24px;
 }
 
 :root:has(> body[data-nav="compact"]) {

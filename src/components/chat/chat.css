@@ -9,7 +9,7 @@
   --oof-chat-text: #e2e8f0;
   --oof-chat-muted: #94a3b8;
   --oof-chat-accent: var(--color-accent-text);
-  --oof-chat-bubble-offset: 76px;
+  --oof-chat-bubble-offset: calc(var(--corner-button-size) + 28px);
   position: fixed;
   inset: 0 0 0 auto;
   z-index: 70;
@@ -607,19 +607,19 @@
 
 @media (max-width: 767px) {
   .oof-chat {
-    inset: 0;
+    inset: auto 0 0 0;
   }
 
   .oof-chat__handle {
     top: auto;
     right: 16px;
-    bottom: calc(var(--oof-chat-bubble-offset) + env(safe-area-inset-bottom, 0px));
+    bottom: var(--oof-chat-bubble-offset);
     transform: none;
     padding: 0;
-    width: 54px;
-    height: 54px;
+    width: var(--corner-button-size);
+    height: var(--corner-button-size);
     border: 1px solid var(--color-accent);
-    border-radius: 12px;
+    border-radius: 8px;
     writing-mode: horizontal-tb;
     justify-content: center;
     font-size: 20px;
@@ -627,8 +627,8 @@
   }
 
   .oof-chat__handle .icon {
-    width: 24px;
-    height: 24px;
+    width: var(--corner-button-icon);
+    height: var(--corner-button-icon);
   }
 
   .oof-chat__handle-text {
