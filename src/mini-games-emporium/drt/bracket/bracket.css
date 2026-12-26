@@ -17,6 +17,8 @@
 .track-stat__value { font-size: 1.18rem; font-weight: 900; color: #f1f5f9; font-variant-numeric: tabular-nums; line-height: 1.05; }
 .track-stat--prize .track-stat__value { color: var(--color-neon-gold, #ffcf4d); font-size: 0.95rem; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+.track-stat__split { margin-top: 2px; font-size: 0.68rem; font-weight: 600; color: #cbd5e1; white-space: nowrap; }
+
 .card-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; padding: 14px 16px 0; flex: 0 0 auto; }
 .card-head--center { justify-content: center; }
 .card-head h2 { font-size: 1.02rem; font-weight: 700; color: #f1f5f9; margin: 0; }
@@ -71,6 +73,7 @@
 .player-list .tag--unpaid { color: #f1f5f9; background: rgba(148, 163, 184, 0.25); }
 .player-list .tag--unlinked { color: #1a1208; background: var(--color-neon-gold, #ffcf4d); }
 
+.match-stage { padding: 0 16px; margin: 0 0 2px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #e6b178; }
 .match-vs { padding: 0 16px; margin: 0 0 4px; font-size: 0.95rem; font-weight: 700; color: #f1f5f9; }
 .match-status { padding: 0 16px; margin: 0 0 8px; color: var(--color-neon-gold, #ffcf4d); font-size: 0.86rem; }
 .roll-log { list-style: none; margin: 0; padding: 0 16px 14px; max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
@@ -88,6 +91,16 @@
 .winner-panel h2 { font-size: 1.1rem; font-weight: 800; color: var(--color-neon-gold, #ffcf4d); margin: 0 0 8px; }
 .winner-name { font-size: 1.8rem; font-weight: 900; color: #f1f5f9; margin: 0; }
 .winner-payout { color: #94a3b8; margin: 6px 0 0; }
+
+.podium-row { display: flex; align-items: flex-end; justify-content: center; gap: 8px; margin-top: 14px; }
+.pod { flex: 1 1 0; min-width: 0; max-width: 150px; }
+.pod__block { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 10px 10px 0 0; color: #0a0a0b; }
+.pod--1 .pod__block { min-height: 140px; background: linear-gradient(#ffe66b, #f5b300); box-shadow: 0 0 20px rgba(255, 200, 0, 0.5), inset 0 -3px 0 rgba(0, 0, 0, 0.12); }
+.pod--2 .pod__block { min-height: 118px; background: linear-gradient(#f6f8fb, #c2c9d2); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12); }
+.pod--3 .pod__block { min-height: 100px; background: linear-gradient(#e6b178, #cd7f32); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12); }
+.pod__rank { font-size: 1rem; font-weight: 900; }
+.pod__name { max-width: 100%; font-size: 0.84rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.pod__prize { max-width: 100%; font-size: 0.74rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
 #bracket-panel { position: relative; overflow: hidden; }
 #bracket-panel.has-venue::before {
@@ -145,6 +158,10 @@
 .bracket__match { margin: 3px 0; border: 1px solid var(--color-line); border-radius: 7px; background: var(--color-night-deep); overflow: hidden; }
 .bracket__match.is-current { border-color: var(--color-neon-gold, #ffcf4d); box-shadow: 0 0 12px rgba(255, 207, 77, 0.25); }
 .bracket__match.is-resolved { opacity: 0.85; }
+.bracket.has-third .bracket__round:last-child .bracket__matches { position: relative; }
+.bracket__third { position: absolute; top: calc(50% + 44px); left: 0; right: 0; }
+.bracket__third-title { color: #e6b178; }
+.bracket.has-third { min-height: 230px; }
 .bracket__slot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 7px; font-size: 0.75rem; line-height: 1.35; color: #e2e8f0; }
 .bracket__slot + .bracket__slot { border-top: 1px solid var(--color-line); }
 .bracket__slot.is-winner { color: var(--color-neon-green, #00d44a); font-weight: 800; }

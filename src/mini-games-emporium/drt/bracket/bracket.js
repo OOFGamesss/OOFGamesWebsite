@@ -87,6 +87,17 @@ function renderHeader(s) {
 
   const prize = s.prize;
   el('stat-prize').textContent = prize && prize.label ? prize.label : '-';
+
+  const split = s.prizeSplit;
+  show('stat-split', Boolean(split));
+  if (split) el('stat-split').textContent = splitLabel(split);
+}
+
+function splitLabel(split) {
+  return [['1st', split.first], ['2nd', split.second], ['3rd', split.third]]
+    .filter(([, percent]) => Number(percent) > 0)
+    .map(([place, percent]) => `${place} ${Number(percent)}%`)
+    .join(' · ');
 }
 
 function renderVenue(s) {
@@ -121,6 +132,7 @@ function renderPlayers(s) {
 function currentMatch(s) {
   const b = s.bracket;
   if (!b || !b.rounds || !b.rounds.length) return null;
+  if (b.thirdPlaceActive) return b.thirdPlaceMatch || null;
   const round = b.rounds[b.currentRoundIndex];
   if (!round) return null;
   return round[b.currentMatchIndex] || null;
@@ -134,7 +146,11 @@ function renderActiveMatch(s) {
 
   const p1 = m.p1Bye ? 'BYE' : m.p1 || 'TBD';
   const p2 = m.p2Bye ? 'BYE' : m.p2 || 'TBD';
-  const bestOf = (s.bracket.bestOfPerRound || [])[s.bracket.currentRoundIndex];
+  const thirdPlace = Boolean(s.bracket.thirdPlaceActive);
+  const bestOf = thirdPlace
+    ? s.bracket.thirdPlaceBestOf
+    : (s.bracket.bestOfPerRound || [])[s.bracket.currentRoundIndex];
+  show('match-stage', thirdPlace);
   el('match-vs').textContent = `${p1} vs ${p2}`;
   el('match-score').textContent = bestOf
     ? `${active.p1Wins}-${active.p2Wins} · Best of ${bestOf}`
@@ -180,6 +196,21 @@ function slotHtml(m, which) {
   return `<div class="${classes.join(' ')}"${search}><span class="bracket__name" title="${escapeHtml(label)}">${escapeHtml(label)}</span><span class="bracket__score">${Number(wins || 0)}</span></div>`;
 }
 
+function matchHtml(m, isCurrent) {
+  const classes = ['bracket__match'];
+  if (isCurrent) classes.push('is-current');
+  if (m.resolved) classes.push('is-resolved');
+  return `<div class="${classes.join(' ')}">${slotHtml(m, 1)}${slotHtml(m, 2)}</div>`;
+}
+
+function thirdPlaceHtml(s) {
+  const b = s.bracket;
+  if (!b.thirdPlaceMatch) return '';
+  const isCurrent = s.phase === 'tournament' && Boolean(b.thirdPlaceActive);
+  return '<div class="bracket__third"><p class="bracket__round-title bracket__third-title">3rd place</p>'
+    + `${matchHtml(b.thirdPlaceMatch, isCurrent)}</div>`;
+}
+
 function renderBracket(s) {
   const b = s.bracket;
   const hasBracket = Boolean(b && b.rounds && b.rounds.length);
@@ -191,17 +222,16 @@ function renderBracket(s) {
     .map((round, ri) => {
       const matches = round
         .map((m, mi) => {
-          const isCurrent = s.phase === 'tournament' && ri === b.currentRoundIndex && mi === b.currentMatchIndex;
-          const classes = ['bracket__match'];
-          if (isCurrent) classes.push('is-current');
-          if (m.resolved) classes.push('is-resolved');
-          return `<div class="${classes.join(' ')}">${slotHtml(m, 1)}${slotHtml(m, 2)}</div>`;
+          const isCurrent = s.phase === 'tournament' && !b.thirdPlaceActive
+            && ri === b.currentRoundIndex && mi === b.currentMatchIndex;
+          return matchHtml(m, isCurrent);
         })
         .join('');
       return `<div class="bracket__round"><p class="bracket__round-title">${roundTitle(ri, total)}</p>`
-        + `<div class="bracket__matches">${matches}</div></div>`;
+        + `<div class="bracket__matches">${matches}${ri === total - 1 ? thirdPlaceHtml(s) : ''}</div></div>`;
     })
     .join('');
+  el('bracket').classList.toggle('has-third', Boolean(b.thirdPlaceMatch));
   show('focus-current', Boolean(currentMatchEl()));
   applyBracketSearch(false);
   scheduleBracketLines();
@@ -219,8 +249,8 @@ function drawBracketLines() {
 
   const segments = [];
   for (let r = 0; r < rounds.length - 1; r += 1) {
-    const src = [...rounds[r].querySelectorAll('.bracket__match')];
-    const dst = [...rounds[r + 1].querySelectorAll('.bracket__match')];
+    const src = [...rounds[r].querySelectorAll('.bracket__matches > .bracket__match')];
+    const dst = [...rounds[r + 1].querySelectorAll('.bracket__matches > .bracket__match')];
     dst.forEach((target, i) => {
       const a = src[2 * i];
       const b = src[2 * i + 1];
@@ -357,10 +387,44 @@ function enableBracketDrag() {
   viewport.addEventListener('pointercancel', release);
 }
 
+function podiumPrize(place, prize) {
+  if (Number(place.prizeGil) > 0) return gil(place.prizeGil);
+  if (place.place === 1 && prize && prize.type !== 'gil') return prize.label || '';
+  return '';
+}
+
+function renderPodium(podium, prize) {
+  const ranks = { 1: '1st', 2: '2nd', 3: '3rd' };
+  el('podium').innerHTML = [2, 1, 3]
+    .map((rank) => podium.find((p) => p.place === rank))
+    .filter(Boolean)
+    .map((p) => {
+      const amount = podiumPrize(p, prize);
+      return `<div class="pod pod--${Number(p.place)}"><div class="pod__block">`
+        + `<span class="pod__rank">${ranks[p.place]}</span>`
+        + `<span class="pod__name">${escapeHtml(p.name)}</span>`
+        + (amount ? `<span class="pod__prize">${escapeHtml(amount)}</span>` : '')
+        + '</div></div>';
+    })
+    .join('');
+}
+
 function renderWinner(s) {
   const won = s.phase === 'complete' && s.winner && s.winner.name;
   show('winner-panel', Boolean(won));
   if (!won) return;
+
+  const podium = s.podium || [];
+  const hasPodium = podium.length > 1;
+  show('podium', hasPodium);
+  show('winner-name', !hasPodium);
+  show('winner-payout', !hasPodium);
+  el('winner-title').textContent = hasPodium ? 'Tournament Results' : 'Tournament Winner';
+  if (hasPodium) {
+    renderPodium(podium, s.prize);
+    return;
+  }
+
   el('winner-name').textContent = s.winner.name;
   const prize = s.prize;
   el('winner-payout').textContent = prize && prize.type === 'gil'

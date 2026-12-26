@@ -41,7 +41,7 @@
           <div class="track-stat"><span class="track-stat__label">Phase</span><span id="stat-phase" class="track-stat__value">-</span></div>
           <div class="track-stat"><span class="track-stat__label">Players</span><span id="stat-players" class="track-stat__value">-</span></div>
           <div id="stat-entry-wrap" class="track-stat hidden"><span class="track-stat__label">Entry Cost</span><span id="stat-entry" class="track-stat__value">-</span></div>
-          <div class="track-stat track-stat--prize"><span class="track-stat__label">Prize</span><span id="stat-prize" class="track-stat__value">-</span></div>
+          <div class="track-stat track-stat--prize"><span class="track-stat__label">Prize</span><span id="stat-prize" class="track-stat__value">-</span><span id="stat-split" class="track-stat__split hidden"></span></div>
         </div>
       </header>
 
@@ -110,6 +110,7 @@
           <section id="active-match-panel" class="panel hidden">
             <div class="card-head"><h2>Rolls</h2><span id="match-score" class="card-head__hint"></span></div>
             <div class="active-match__body">
+              <p id="match-stage" class="match-stage hidden">3rd place match</p>
               <p id="match-vs" class="match-vs"></p>
               <p id="match-status" class="match-status"></p>
               <ul id="roll-log" class="roll-log scroll-area"></ul>
@@ -117,7 +118,8 @@
           </section>
 
           <section id="winner-panel" class="panel winner-panel hidden">
-            <h2><i data-icon="trophy"></i> Tournament Winner</h2>
+            <h2><i data-icon="trophy"></i> <span id="winner-title">Tournament Winner</span></h2>
+            <div id="podium" class="podium-row hidden"></div>
             <p id="winner-name" class="winner-name"></p>
             <p id="winner-payout" class="winner-payout"></p>
           </section>
