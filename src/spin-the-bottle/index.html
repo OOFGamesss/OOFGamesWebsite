@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="description" content="Run Spin the Bottle at your FFXIV venue. A roster that sticks between spins, a bottle that is passed from player to player, public and private games, and a 3D bottle on the floor." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OOF Games" />
+    <meta property="og:title" content="Spin The Bottle • OOF Games" />
+    <meta property="og:description" content="Run Spin the Bottle at your FFXIV venue. A roster that sticks between spins, a bottle that is passed from player to player, public and private games, and a 3D bottle on the floor." />
+    <meta property="og:url" content="https://oofgames.fyi/spin-the-bottle/" />
+    <meta property="og:image" content="https://oofgames.fyi/images/spinthebottle.png" />
+    <meta property="og:image:alt" content="Spin The Bottle logo" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Spin The Bottle • OOF Games" />
+    <meta name="twitter:description" content="Run Spin the Bottle at your FFXIV venue. A roster that sticks between spins, a bottle that is passed from player to player, public and private games, and a 3D bottle on the floor." />
+    <meta name="twitter:image" content="https://oofgames.fyi/images/spinthebottle.png" />
+    <meta name="twitter:image:alt" content="Spin The Bottle logo" />
+    <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- SRI does not apply to canonical links; the browser never fetches this as a subresource. -->
+    <link rel="canonical" href="https://oofgames.fyi/spin-the-bottle/" />
+    <link rel="icon" type="image/png" href="/images/spinthebottle.png" />
+    <title>Spin The Bottle • OOF Games</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Spin The Bottle",
+        "url": "https://oofgames.fyi/spin-the-bottle/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Windows",
+        "image": "https://oofgames.fyi/images/spinthebottle.png",
+        "description": "Run Spin the Bottle at your FFXIV venue. A roster that sticks between spins, a bottle that is passed from player to player, public and private games, and a 3D bottle on the floor.",
+        "publisher": { "@id": "https://oofgames.fyi/#organization" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <main class="relative z-0 mx-auto flex max-w-4xl flex-col gap-10 px-4 py-12" style="--accent: #ec4899">
+      <header class="text-center">
+        <div class="page-brand">
+          <img src="/images/spinthebottle.png" alt="" class="page-brand__logo" />
+          <h1 class="page-title">Spin The Bottle</h1>
+        </div>
+        <p class="mt-3 text-slate-300">Spin it, pass it, and pray it doesn't land on you!</p>
+      </header>
+
+      <section data-game-id="spinthebottle" data-accent="#ec4899" class="w-full">
+        <div class="panel flex aspect-4/3 w-full flex-col items-center justify-center gap-3">
+          <p class="text-sm uppercase tracking-widest text-slate-400">Screenshots coming soon</p>
+        </div>
+      </section>
+
+      <section class="panel p-6">
+        <h2 class="section-title mb-4">About the plugin</h2>
+        <p class="text-slate-300">
+          Spin The Bottle is a Dalamud plugin that keeps a roster of players and passes the bottle around them. The host
+          makes the first spin, whoever it lands on spins to see who they ask, and the player who was asked spins to
+          start the next round. Every spin is a plain <code>/random</code> or <code>/dice</code>, and the question or
+          dare is entirely up to the asker. Only the host needs this plugin. Players can take part from chat, or use
+          <a href="/gamba-where/" class="text-accent-text hover:underline">Gamba Where</a>
+          to join with a button and see the bottle spin on the floor.
+        </p>
+      </section>
+
+      <section class="panel p-6">
+        <h2 class="section-title mb-6">Key Features</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="install-step flex-col items-start gap-1">
+            <span class="font-semibold text-slate-200">A Roster That Sticks</span>
+            <p class="mt-1 text-sm text-slate-400">Players join once with <code>!join</code> and stay on the roster through as many spins as you like, and through a relog. You decide when somebody comes off.</p>
+          </div>
+          <div class="install-step flex-col items-start gap-1">
+            <span class="font-semibold text-slate-200">Pass the Bottle Around</span>
+            <p class="mt-1 text-sm text-slate-400">Whoever the bottle lands on makes the next spin. You can spin for anyone who is away, or switch to making every spin yourself.</p>
+          </div>
+          <div class="install-step flex-col items-start gap-1">
+            <span class="font-semibold text-slate-200">A Bottle on the Floor</span>
+            <p class="mt-1 text-sm text-slate-400">A 3D bottle sits where the host stands, spins, slows down, and stops pointing at whoever the roll picked. Players nearby with Gamba Where see it too.</p>
+          </div>
+          <div class="install-step flex-col items-start gap-1">
+            <span class="font-semibold text-slate-200">Public or Private Games</span>
+            <p class="mt-1 text-sm text-slate-400">Let anyone in the room type the join keyword, or host a private game with a 4-character code that is never posted in chat.</p>
+          </div>
+          <div class="install-step flex-col items-start gap-1">
+            <span class="font-semibold text-slate-200">A Player View in Gamba Where</span>
+            <p class="mt-1 text-sm text-slate-400">Your game shows up for players in the same place who have Gamba Where. They get your roster, both picks, and buttons to join, spin, and ask for ideas.</p>
+          </div>
+          <div class="install-step flex-col items-start gap-1">
+            <span class="font-semibold text-slate-200">Always Lands on Somebody Else</span>
+            <p class="mt-1 text-sm text-slate-400">The roll counts round the numbered roster, and whoever's turn it is to spin is left out. The only exception is starting a new round with two players on the roster.</p>
+          </div>
+          <div class="install-step flex-col items-start gap-1">
+            <span class="font-semibold text-slate-200">Ideas When You Are Stuck</span>
+            <p class="mt-1 text-sm text-slate-400">160 questions and dares ship across two ratings, tame and spicy. Edit them, add your own, and rename the three commands that draw them.</p>
+          </div>
+          <div class="install-step flex-col items-start gap-1">
+            <span class="font-semibold text-slate-200">Turn Reminders</span>
+            <p class="mt-1 text-sm text-slate-400">The bell beside a player's name sends them a <code>/tell</code> to spin or to ask, in your own words. Click a name to target that player in the game.</p>
+          </div>
+          <div class="install-step flex-col items-start gap-1">
+            <span class="font-semibold text-slate-200">Point at the Landed Player</span>
+            <p class="mt-1 text-sm text-slate-400">Your character can turn and point at whoever the bottle picked, so the whole room can see it, with or without a plugin.</p>
+          </div>
+          <div class="install-step flex-col items-start gap-1">
+            <span class="font-semibold text-slate-200">Your Voice, Your Channels</span>
+            <p class="mt-1 text-sm text-slate-400">Announcements are templates you can rewrite. Rules, countdowns, status, results, the roster, and prompts each get their own chat channel.</p>
+          </div>
+          <div class="install-step flex-col items-start gap-1">
+            <span class="font-semibold text-slate-200">Settings Profiles</span>
+            <p class="mt-1 text-sm text-slate-400">Save the full game settings and prompt list under a name, then load, import, or export it through the clipboard to move a setup between characters, venues, or co-hosts.</p>
+          </div>
+          <div class="install-step flex-col items-start gap-1">
+            <span class="font-semibold text-slate-200">Crash and Reload Recovery</span>
+            <p class="mt-1 text-sm text-slate-400">The live session is written to disk as it runs, so a crash or a plugin reload picks it back up where it left off instead of losing the game.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel p-6">
+        <h2 class="section-title mb-4">How a session runs</h2>
+        <ol class="flex flex-col gap-3">
+          <li class="install-step">
+            <span class="font-bold text-accent-text">1.</span>
+            <span class="text-slate-300">The host chooses <span class="font-semibold text-slate-200">Public</span> or <span class="font-semibold text-slate-200">Private</span>, then opens a session from the Session page or by typing <code>!stb</code> in chat.</span>
+          </li>
+          <li class="install-step">
+            <span class="font-bold text-accent-text">2.</span>
+            <span class="text-slate-300">The plugin announces the game and opens joining, 60 seconds by default. Players type <code>!join</code> or press Join in Gamba Where to get on the roster, and only need to do it once.</span>
+          </li>
+          <li class="install-step">
+            <span class="font-bold text-accent-text">3.</span>
+            <span class="text-slate-300">Joining closes and the numbered roster is announced. The host presses <span class="font-semibold text-slate-200">Spin the Bottle</span> for the first spin, and it stops on the asker.</span>
+          </li>
+          <li class="install-step">
+            <span class="font-bold text-accent-text">4.</span>
+            <span class="text-slate-300">The asker types <code>/random</code> or <code>/dice</code>, and this time it stops on the player who gets asked.</span>
+          </li>
+          <li class="install-step">
+            <span class="font-bold text-accent-text">5.</span>
+            <span class="text-slate-300">The asker asks them a question or dares them to do something. It is entirely up to them.</span>
+          </li>
+          <li class="install-step">
+            <span class="font-bold text-accent-text">6.</span>
+            <span class="text-slate-300">If they are stuck for ideas, they type <code>!spill</code> for a question, <code>!shake</code> for a dare, or <code>!pop</code> for a random one.</span>
+          </li>
+          <li class="install-step">
+            <span class="font-bold text-accent-text">7.</span>
+            <span class="text-slate-300">When they are done, the player who was asked types <code>/random</code> or <code>/dice</code>. That picks the next asker, and it carries on from step 4.</span>
+          </li>
+        </ol>
+        <p class="mt-4 text-sm text-slate-400">
+          For example, the host spins and gets Kaito. Kaito spins and gets Lyra, so Kaito asks Lyra. Lyra then spins and
+          gets Mira, so Mira is the next asker.
+        </p>
+      </section>
+
+      <section class="panel p-6">
+        <h2 class="section-title mb-4">Playing with Gamba Where</h2>
+        <p class="mb-6 text-sm text-slate-400">
+          Players do not need any plugin to join in. Those who have
+          <a href="/gamba-where/" class="text-accent-text hover:underline">Gamba Where</a>
+          get a window to play from.
+        </p>
+
+        <div class="flex flex-col gap-8">
+
+          <div class="flex flex-col gap-3">
+            <h3 class="sub-title">Public games</h3>
+            <p class="text-sm text-slate-300">
+              When a player is in the same place as the bottle, a window opens with the game in it. They press
+              <span class="font-semibold text-slate-200">Join</span> while joining is open, and are added once they are near the host.
+              They see the bottle on the floor, the roster, who is asking, who is answering, and whose turn it is. On
+              their turn a button rolls <code>/random</code> for them, and the asker gets buttons for the prompt
+              commands. <span class="font-semibold text-slate-200">Leave Game</span> takes them off the roster.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 class="sub-title">Private games</h3>
+            <p class="text-sm text-slate-300">
+              The host gets a 4-character code to share with whoever they like. Players with Gamba Where see that there
+              is a private game nearby and type the code to join it, and the host adds anyone else with
+              <span class="font-semibold text-slate-200">Add Target</span>. The spins and results still go out in chat,
+              so hosts can set their channels to party or a linkshell to keep them out of the room.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 class="sub-title">What gets sent</h3>
+            <p class="text-sm text-slate-300">
+              The game is shared through the OOF Games servers. Names and places are scrambled on your own computer
+              first, so the servers never get a readable one. The host's plugin sends the game from when a session
+              opens until it ends. The game is only held in memory, and is deleted when the session ends or after 30
+              minutes without the host. If a server cannot be reached, the game carries on in chat.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="panel p-6">
+        <h2 class="section-title mb-4">Interface</h2>
+        <p class="mb-6 text-sm text-slate-400">
+          Spin The Bottle organises everything through an icon sidebar covering the session, prompts, profiles, the guide, settings, and support.
+        </p>
+
+        <div class="flex flex-col gap-8">
+
+          <div class="flex flex-col gap-3">
+            <h3 class="sub-title">Session</h3>
+            <p class="text-sm text-slate-300">
+              Open a session, in public or in private. The status card shows the live phase, the join countdown, and who
+              is asking and answering. Below it is the numbered roster, with a bell and a remove button for each player,
+              along with buttons to spin, re-spin, start a new round, reopen joining, add yourself or your target, and
+              move the bottle. Once both players are picked, the round appears with
+              buttons to draw a question, a dare, or either one for the asker. A statistics card tracks both session and
+              all-time spins.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 class="sub-title">Prompts</h3>
+            <p class="text-sm text-slate-300">
+              Edit the lists of questions and dares, both the 160 prompts that ship with the plugin and your own. Choose
+              the rating drawn from, how many recent prompts to avoid repeating, and whether drawn prompts are posted to
+              chat. Shipped prompts can be hidden rather than deleted, and Restore Hidden brings them all back, so your
+              choices survive future updates to the list.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 class="sub-title">Profiles</h3>
+            <p class="text-sm text-slate-300">
+              Save, load, and delete named settings profiles. Each profile carries the full game settings and prompt
+              list, and Copy Selected, Copy All, Paste One, and Paste All move them through the clipboard as plain
+              text, so a setup can go to another character or straight to a co-host.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 class="sub-title">Guide</h3>
+            <p class="text-sm text-slate-300">
+              A step-by-step walkthrough of starting a session and playing a round, with an example. It also covers how
+              to keep the game moving, how the bottle lands, the slash commands, the chat triggers, players with
+              Gamba Where, and private games.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 class="sub-title">Settings</h3>
+            <p class="text-sm text-slate-300">
+              Manage the plugin from the <span class="font-semibold text-slate-200">Settings</span> sidebar group,
+              split into <span class="font-semibold text-slate-200">Game</span>,
+              <span class="font-semibold text-slate-200">Chat Channels</span>,
+              <span class="font-semibold text-slate-200">Announcements</span>, and
+              <span class="font-semibold text-slate-200">UI</span>. Set the join window and its warning, the join
+              keyword, who spins, which rolls count, how long the bottle spins, and the size of the bottle on the floor;
+              route each kind of message to its own chat channel and pick which channels chat triggers are read from;
+              rewrite the lines the plugin says as templates, with a reference of the placeholders you can use; and
+              change any of the 27 theme colours.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 class="sub-title">Support</h3>
+            <p class="text-sm text-slate-300">
+              A built-in FAQ covering starting a session, who spins, why a roll is being ignored, what to do when
+              somebody has gone quiet, private games, what the plugin sends to the server, and testing without spamming
+              the room. Buttons at the top open the OOF Games Discord and website.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="panel p-6">
+        <h2 class="section-title mb-4">Commands</h2>
+        <ul class="flex flex-col gap-3">
+          <li class="install-step">
+            <code class="font-bold text-accent-text">/stb</code>
+            <span class="ml-2 text-slate-300">Open the main plugin window.</span>
+          </li>
+          <li class="install-step">
+            <code class="font-bold text-accent-text">/stb config</code>
+            <span class="ml-2 text-slate-300">Open directly to the settings section.</span>
+          </li>
+          <li class="install-step">
+            <code class="font-bold text-accent-text">/stbstart</code>
+            <span class="ml-2 text-slate-300">Open a session.</span>
+          </li>
+          <li class="install-step">
+            <code class="font-bold text-accent-text">/stbstop</code>
+            <span class="ml-2 text-slate-300">End the session in progress, keeping the roster.</span>
+          </li>
+          <li class="install-step">
+            <code class="font-bold text-accent-text">/stbstatus</code>
+            <span class="ml-2 text-slate-300">Print the current session state to your own chat log.</span>
+          </li>
+          <li class="install-step">
+            <code class="font-bold text-accent-text">/stbspin</code>
+            <span class="ml-2 text-slate-300">Spin the bottle, the same as the button. On somebody else's turn, it spins for them.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel p-6">
+        <h2 class="section-title mb-4">Chat Triggers</h2>
+        <ul class="flex flex-col gap-3">
+          <li class="install-step">
+            <code class="font-bold text-accent-text">!join</code>
+            <span class="ml-2 text-slate-300">Get on the roster of a public game while joining is open. Anyone can use it, and the keyword is yours to set.</span>
+          </li>
+          <li class="install-step">
+            <code class="font-bold text-accent-text">!stb</code>
+            <span class="ml-2 text-slate-300">Open a session. Restricted to the host by default.</span>
+          </li>
+          <li class="install-step">
+            <code class="font-bold text-accent-text">!spill</code>
+            <span class="ml-2 text-slate-300">Draw a random question. Only for the asker, once both players are picked.</span>
+          </li>
+          <li class="install-step">
+            <code class="font-bold text-accent-text">!shake</code>
+            <span class="ml-2 text-slate-300">Draw a random dare. Only for the asker, once both players are picked.</span>
+          </li>
+          <li class="install-step">
+            <code class="font-bold text-accent-text">!pop</code>
+            <span class="ml-2 text-slate-300">Draw a random one from both lists. Only for the asker, once both players are picked.</span>
+          </li>
+        </ul>
+        <p class="mt-4 text-sm text-slate-400">
+          You can rename the last three and change the <code>!</code> prefix, and you choose which chat channels the
+          plugin listens to. By default it watches Say, Shout, and Yell.
+        </p>
+      </section>
+
+      <section class="panel p-6">
+        <h2 class="section-title mb-4">How to install</h2>
+        <ol class="flex flex-col gap-3">
+          <li class="install-step">
+            <span class="font-bold text-accent-text">1.</span>
+            <span>Type <code>/xlsettings</code> in the in-game chat to open the Dalamud settings window.</span>
+          </li>
+          <li class="install-step">
+            <span class="font-bold text-accent-text">2.</span>
+            <span>Navigate to the <span class="font-semibold text-slate-200">Experimental</span> tab.</span>
+          </li>
+          <li class="install-step">
+            <span class="font-bold text-accent-text">3.</span>
+            <span>Paste the following link into the Custom Plugin Repositories field at the bottom:</span>
+          </li>
+        </ol>
+        <div class="copy-field">
+          <code class="flex-1 break-all text-sm text-accent-text">https://puni.sh/api/repository/oof-games</code>
+          <button
+            id="copy-repo-url"
+            class="copy-field__button"
+          >
+            Copy
+          </button>
+        </div>
+        <ol class="flex flex-col gap-3" start="4">
+          <li class="install-step">
+            <span class="font-bold text-accent-text">4.</span>
+            <span>Click the <span class="font-semibold text-slate-200">+</span> button, ensure the repository is set to <span class="font-semibold text-slate-200">Enabled</span>, then click <span class="font-semibold text-slate-200">Save and Close</span>.</span>
+          </li>
+          <li class="install-step">
+            <span class="font-bold text-accent-text">5.</span>
+            <span>Type <code>/xlplugins</code>, search for <span class="font-semibold text-slate-200">Spin The Bottle</span>, and click <span class="font-semibold text-slate-200">Install</span>.</span>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <script type="module" src="/components/console-guard.js"></script><script type="module" src="/components/neon-background.js"></script><script type="module" src="/components/settings-panel.js"></script>
+    <script type="module" src="/components/discord-widget.js"></script>
+    <script type="module" src="/components/game-carousel.js"></script>
+    <script type="module">
+      document.getElementById('copy-repo-url').addEventListener('click', () => {
+        const url = 'https://puni.sh/api/repository/oof-games';
+        navigator.clipboard.writeText(url).then(() => {
+          const btn = document.getElementById('copy-repo-url');
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+        }).catch(() => {});
+      });
+    </script>
+    <script type="module" src="/components/account-pill.js"></script>
+  </body>
+</html>

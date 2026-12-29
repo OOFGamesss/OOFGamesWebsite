@@ -18,12 +18,14 @@ const PHASES = {
 
 const DRT_PHASES = {
   registration: { label: 'Sign-ups open', tone: 'green', pulse: true },
+  registrationPaused: { label: 'Sign-ups paused', tone: 'gold', pulse: false },
   tournament: { label: 'Tournament live', tone: 'red', pulse: true },
   complete: { label: 'Tournament finished', tone: 'neutral', pulse: false },
 };
 
 const DRT_CTA = {
   registration: 'Join & Watch →',
+  registrationPaused: 'Watch Live →',
   tournament: 'Watch Live →',
   complete: 'View Results →',
 };
@@ -183,15 +185,21 @@ function drtStats(session) {
   return session.entryCost > 0 ? `${players} · ${gil(session.entryCost)} entry` : players;
 }
 
+function drtPhaseKey(session) {
+  const isPaused = session.phase === 'registration' && session.joinsPaused;
+  return isPaused ? 'registrationPaused' : session.phase;
+}
+
 function drtCard(session) {
   const title = session.venueName || session.hostName || 'Deathroll Tournament';
+  const phaseKey = drtPhaseKey(session);
   return buildCard({
     href: `${DRT_BASE}?s=${encodeURIComponent(session.sessionId)}`,
     game: 'Deathroll Tournament',
     title,
-    pill: drtPill(session.phase),
+    pill: drtPill(phaseKey),
     stats: drtStats(session),
-    cta: DRT_CTA[session.phase] || DRT_CTA.tournament,
+    cta: DRT_CTA[phaseKey] || DRT_CTA.tournament,
     image: venueImage(session.venueImageUrl, `${title} venue image`, DRT_FALLBACK_IMAGE),
   });
 }

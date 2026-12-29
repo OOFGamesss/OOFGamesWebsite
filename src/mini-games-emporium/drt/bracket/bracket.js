@@ -27,6 +27,8 @@ let ended = false;
 let reconnectDelay = 1000;
 let joinPollTimer = null;
 let joinSubmitted = false;
+let joinsPaused = false;
+let lastJoinStatus = 'none';
 let linesFrame = 0;
 let bracketFocused = false;
 
@@ -460,8 +462,13 @@ function renderBets(s) {
 function renderJoinPanel(s) {
   const isRegistration = s.phase === 'registration';
   show('join-panel', isRegistration);
-  if (isRegistration) refreshJoinStatus();
-  else stopJoinPolling();
+  joinsPaused = Boolean(s.joinsPaused);
+  if (!isRegistration) {
+    stopJoinPolling();
+    return;
+  }
+  applyJoinStatus(lastJoinStatus);
+  refreshJoinStatus();
 }
 
 function renderAll(s) {
@@ -491,7 +498,15 @@ async function refreshJoinStatus() {
 }
 
 function applyJoinStatus(status) {
+  lastJoinStatus = status;
   const form = el('join-form');
+  const hasLiveRequest = status === 'queued' || status === 'accepted';
+  if (joinsPaused && !hasLiveRequest) {
+    form.classList.add('hidden');
+    setJoinStatus('Join requests are paused. The host may open them again soon.', 'paused');
+    stopJoinPolling();
+    return;
+  }
   switch (status) {
     case 'queued':
       joinSubmitted = true;

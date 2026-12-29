@@ -144,6 +144,7 @@ export default defineConfig({
         aethericFlow: resolve(root, 'aetheric-flow/index.html'),
         bardicMemory: resolve(root, 'bardic-memory/index.html'),
         gambaWhere: resolve(root, 'gamba-where/index.html'),
+        spinTheBottle: resolve(root, 'spin-the-bottle/index.html'),
         truthOrDare: resolve(root, 'truth-or-dare/index.html'),
         lottery: resolve(root, 'lottery/index.html'),
         chocoboRacing: resolve(root, 'chocobo-racing/index.html'),

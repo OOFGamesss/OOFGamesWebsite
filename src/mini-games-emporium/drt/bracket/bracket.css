@@ -62,7 +62,7 @@
 .join-panel__body { padding: 0 16px 14px; text-align: center; }
 #join-form { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .join-status { margin: 10px 0 0; font-size: 0.85rem; color: #94a3b8; }
-.join-status.is-queued { color: var(--color-neon-gold, #ffcf4d); }
+.join-status.is-queued, .join-status.is-paused { color: var(--color-neon-gold, #ffcf4d); }
 .join-status.is-accepted { color: var(--color-neon-green, #00d44a); }
 .join-status.is-rejected, .join-status.is-error { color: #f87171; }
 

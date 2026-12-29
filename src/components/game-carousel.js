@@ -189,7 +189,7 @@ async function initCarousel(el) {
       ${total > 1 ? `
         <button class="carousel-arrow carousel-prev absolute left-3 top-1/2 -translate-y-1/2 rounded-xl border border-accent bg-button text-white transition" aria-label="Previous screenshot">${CHEVRON_LEFT}</button>
         <button class="carousel-arrow carousel-next absolute right-3 top-1/2 -translate-y-1/2 rounded-xl border border-accent bg-button text-white transition" aria-label="Next screenshot">${CHEVRON_RIGHT}</button>
-        <div class="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2" data-dots>
+        <div class="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 sm:gap-2" data-dots>
           ${images.map((_, i) => `<button class="carousel-dot h-2.5 w-2.5 rounded-full ${i === 0 ? 'is-active' : 'bg-slate-600'}" aria-label="Go to screenshot ${i + 1}"></button>`).join('')}
         </div>
       ` : ''}
