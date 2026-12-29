@@ -17,7 +17,14 @@
 .track-stat__value { font-size: 1.18rem; font-weight: 900; color: #f1f5f9; font-variant-numeric: tabular-nums; line-height: 1.05; }
 .track-stat--prize .track-stat__value { color: var(--color-neon-gold, #ffcf4d); font-size: 0.95rem; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.track-stat__split { margin-top: 2px; font-size: 0.68rem; font-weight: 600; color: #cbd5e1; white-space: nowrap; }
+.place-prizes { order: 1; flex: 1 1 100%; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.place-prize { min-width: 0; display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 8px; background: var(--color-night-deep); border: 1px solid var(--color-line); border-left: 3px solid var(--place-colour); }
+.place-prize--1 { --place-colour: #f5b300; }
+.place-prize--2 { --place-colour: #c2c9d2; }
+.place-prize--3 { --place-colour: #cd7f32; }
+.place-prize__rank { flex: 0 0 auto; font-size: 0.86rem; font-weight: 900; color: var(--place-colour); }
+.place-prize__label { min-width: 0; font-size: 0.9rem; font-weight: 700; line-height: 1.2; color: #f1f5f9; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.place-prize__share { flex: 0 0 auto; margin-left: auto; font-size: 0.72rem; font-weight: 600; color: #cbd5e1; white-space: nowrap; }
 
 .card-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; padding: 14px 16px 0; flex: 0 0 auto; }
 .card-head--center { justify-content: center; }
@@ -53,6 +60,9 @@
     gap: 14px;
     align-items: start;
   }
+}
+@container page (min-width: 700px) {
+  .place-prizes { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
 }
 @container page (min-width: 1200px) {
   .race-header::after { content: ""; flex: 1 1 220px; }
@@ -101,6 +111,7 @@
 .pod__rank { font-size: 1rem; font-weight: 900; }
 .pod__name { max-width: 100%; font-size: 0.84rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
 .pod__prize { max-width: 100%; font-size: 0.74rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pod--2 .pod__prize, .pod--3 .pod__prize { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 
 #bracket-panel { position: relative; overflow: hidden; }
 #bracket-panel.has-venue::before {

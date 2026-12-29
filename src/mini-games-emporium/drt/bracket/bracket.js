@@ -4,6 +4,7 @@ import { mountChat } from '/components/chat/chat-panel.js';
 const BRACKET_PREFIX = '/mini-games-emporium/drt/bracket/';
 const DRT_HOME = '/mini-games-emporium/drt/';
 const JOIN_POLL_MS = 5000;
+const PLACE_LABELS = { 1: '1st', 2: '2nd', 3: '3rd' };
 const IMAGE_URL = /^https?:\/\/[^\s"'()\\]+\.(jpe?g|png|webp)(\?[^\s"'()\\]*)?$/i;
 
 function getSessionId() {
@@ -64,9 +65,8 @@ function matchPhaseText(activeMatch) {
 }
 
 function escapeHtml(value) {
-  const div = document.createElement('div');
-  div.textContent = String(value ?? '');
-  return div.innerHTML;
+  const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return String(value ?? '').replace(/[&<>"']/g, (character) => entities[character]);
 }
 
 function sanitizeImageUrl(url) {
@@ -87,19 +87,35 @@ function renderHeader(s) {
   show('stat-entry-wrap', entry > 0);
   if (entry > 0) el('stat-entry').textContent = entry.toLocaleString('en-GB');
 
-  const prize = s.prize;
-  el('stat-prize').textContent = prize && prize.label ? prize.label : '-';
-
-  const split = s.prizeSplit;
-  show('stat-split', Boolean(split));
-  if (split) el('stat-split').textContent = splitLabel(split);
+  renderPrizes(s);
 }
 
-function splitLabel(split) {
-  return [['1st', split.first], ['2nd', split.second], ['3rd', split.third]]
-    .filter(([, percent]) => Number(percent) > 0)
-    .map(([place, percent]) => `${place} ${Number(percent)}%`)
-    .join(' · ');
+function renderPrizes(s) {
+  const prizes = s.prizes || [];
+  const hasPlacePrizes = prizes.length > 0;
+  const hasGilPlace = prizes.some((p) => p.type === 'gil');
+
+  show('stat-prize-wrap', !hasPlacePrizes);
+  show('stat-pot-wrap', hasGilPlace);
+  show('place-prizes', hasPlacePrizes);
+
+  el('stat-prize').textContent = s.prize && s.prize.label ? s.prize.label : '-';
+  el('stat-pot').textContent = gil(s.pot);
+  el('place-prizes').innerHTML = prizes.map((p) => placePrizeHtml(p, s.phase)).join('');
+}
+
+function placePrizeHtml(prize, phase) {
+  const place = Number(prize.place);
+  const percent = Number(prize.percent || 0);
+  const potIsFinal = phase !== 'registration';
+  const showAmount = prize.type === 'gil' && potIsFinal;
+  const showShare = showAmount && percent > 0;
+  const label = showAmount ? gil(prize.gilAmount) : prize.label;
+  return `<li class="place-prize place-prize--${place}">`
+    + `<span class="place-prize__rank">${PLACE_LABELS[place] || ''}</span>`
+    + `<span class="place-prize__label">${escapeHtml(label)}</span>`
+    + (showShare ? `<span class="place-prize__share">${percent}% of pot</span>` : '')
+    + '</li>';
 }
 
 function renderVenue(s) {
@@ -389,23 +405,21 @@ function enableBracketDrag() {
   viewport.addEventListener('pointercancel', release);
 }
 
-function podiumPrize(place, prize) {
+function podiumPrize(place) {
   if (Number(place.prizeGil) > 0) return gil(place.prizeGil);
-  if (place.place === 1 && prize && prize.type !== 'gil') return prize.label || '';
-  return '';
+  return place.prizeLabel || '';
 }
 
-function renderPodium(podium, prize) {
-  const ranks = { 1: '1st', 2: '2nd', 3: '3rd' };
+function renderPodium(podium) {
   el('podium').innerHTML = [2, 1, 3]
     .map((rank) => podium.find((p) => p.place === rank))
     .filter(Boolean)
     .map((p) => {
-      const amount = podiumPrize(p, prize);
+      const prize = podiumPrize(p);
       return `<div class="pod pod--${Number(p.place)}"><div class="pod__block">`
-        + `<span class="pod__rank">${ranks[p.place]}</span>`
+        + `<span class="pod__rank">${PLACE_LABELS[p.place]}</span>`
         + `<span class="pod__name">${escapeHtml(p.name)}</span>`
-        + (amount ? `<span class="pod__prize">${escapeHtml(amount)}</span>` : '')
+        + (prize ? `<span class="pod__prize">${escapeHtml(prize)}</span>` : '')
         + '</div></div>';
     })
     .join('');
@@ -423,7 +437,7 @@ function renderWinner(s) {
   show('winner-payout', !hasPodium);
   el('winner-title').textContent = hasPodium ? 'Tournament Results' : 'Tournament Winner';
   if (hasPodium) {
-    renderPodium(podium, s.prize);
+    renderPodium(podium);
     return;
   }
 
