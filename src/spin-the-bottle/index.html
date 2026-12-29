@@ -4,17 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0a0b" />
-    <meta name="description" content="Run Spin the Bottle at your FFXIV venue. A roster that sticks between spins, a bottle that is passed from player to player, public and private games, and a 3D bottle on the floor." />
+    <meta name="description" content="Run Spin the Bottle at your FFXIV venue. A roster that sticks between spins, two play modes, a bottle that is passed from player to player, public and private games, and a 3D bottle on the floor." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OOF Games" />
     <meta property="og:title" content="Spin The Bottle • OOF Games" />
-    <meta property="og:description" content="Run Spin the Bottle at your FFXIV venue. A roster that sticks between spins, a bottle that is passed from player to player, public and private games, and a 3D bottle on the floor." />
+    <meta property="og:description" content="Run Spin the Bottle at your FFXIV venue. A roster that sticks between spins, two play modes, a bottle that is passed from player to player, public and private games, and a 3D bottle on the floor." />
     <meta property="og:url" content="https://oofgames.fyi/spin-the-bottle/" />
     <meta property="og:image" content="https://oofgames.fyi/images/spinthebottle.png" />
     <meta property="og:image:alt" content="Spin The Bottle logo" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Spin The Bottle • OOF Games" />
-    <meta name="twitter:description" content="Run Spin the Bottle at your FFXIV venue. A roster that sticks between spins, a bottle that is passed from player to player, public and private games, and a 3D bottle on the floor." />
+    <meta name="twitter:description" content="Run Spin the Bottle at your FFXIV venue. A roster that sticks between spins, two play modes, a bottle that is passed from player to player, public and private games, and a 3D bottle on the floor." />
     <meta name="twitter:image" content="https://oofgames.fyi/images/spinthebottle.png" />
     <meta name="twitter:image:alt" content="Spin The Bottle logo" />
     <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- SRI does not apply to canonical links; the browser never fetches this as a subresource. -->
@@ -30,7 +30,7 @@
         "applicationCategory": "GameApplication",
         "operatingSystem": "Windows",
         "image": "https://oofgames.fyi/images/spinthebottle.png",
-        "description": "Run Spin the Bottle at your FFXIV venue. A roster that sticks between spins, a bottle that is passed from player to player, public and private games, and a 3D bottle on the floor.",
+        "description": "Run Spin the Bottle at your FFXIV venue. A roster that sticks between spins, two play modes, a bottle that is passed from player to player, public and private games, and a 3D bottle on the floor.",
         "publisher": { "@id": "https://oofgames.fyi/#organization" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
@@ -57,9 +57,9 @@
         <h2 class="section-title mb-4">About the plugin</h2>
         <p class="text-slate-300">
           Spin The Bottle is a Dalamud plugin that keeps a roster of players and passes the bottle around them. The host
-          makes the first spin, whoever it lands on spins to see who they ask, and the player who was asked spins to
-          start the next round. Every spin is a plain <code>/random</code> or <code>/dice</code>, and the question or
-          dare is entirely up to the asker. Only the host needs this plugin. Players can take part from chat, or use
+          makes the first spin, and after that whoever it lands on spins next. There are two play modes, Classic and
+          Pass It On. Every spin is a plain <code>/random</code> or <code>/dice</code>, and the question or dare is
+          entirely up to the asker. Only the host needs this plugin. Players can take part from chat, or use
           <a href="/gamba-where/" class="text-accent-text hover:underline">Gamba Where</a>
           to join with a button and see the bottle spin on the floor.
         </p>
@@ -71,6 +71,14 @@
           <div class="install-step flex-col items-start gap-1">
             <span class="font-semibold text-slate-200">A Roster That Sticks</span>
             <p class="mt-1 text-sm text-slate-400">Players join once with <code>!join</code> and stay on the roster through as many spins as you like, and through a relog. You decide when somebody comes off.</p>
+          </div>
+          <div class="install-step flex-col items-start gap-1">
+            <span class="font-semibold text-slate-200">Two Play Modes</span>
+            <p class="mt-1 text-sm text-slate-400">In Classic, one spin picks who asks and the next picks who they ask. In Pass It On, whoever was just asked asks the next player, so every spin makes a new pair.</p>
+          </div>
+          <div class="install-step flex-col items-start gap-1">
+            <span class="font-semibold text-slate-200">Call Out Whose Turn It Is</span>
+            <p class="mt-1 text-sm text-slate-400">Two Remind buttons tell the room who everyone is waiting for, to ask or to spin. The words are yours, and they go out in <code>/yell</code> or any other channel you choose.</p>
           </div>
           <div class="install-step flex-col items-start gap-1">
             <span class="font-semibold text-slate-200">Pass the Bottle Around</span>
@@ -90,15 +98,15 @@
           </div>
           <div class="install-step flex-col items-start gap-1">
             <span class="font-semibold text-slate-200">Always Lands on Somebody Else</span>
-            <p class="mt-1 text-sm text-slate-400">The roll counts round the numbered roster, and whoever's turn it is to spin is left out. The only exception is starting a new round with two players on the roster.</p>
+            <p class="mt-1 text-sm text-slate-400">The roll counts round the numbered roster, and whoever's turn it is to spin is left out. The only exception is starting a new round of Classic with two players on the roster.</p>
           </div>
           <div class="install-step flex-col items-start gap-1">
             <span class="font-semibold text-slate-200">Ideas When You Are Stuck</span>
             <p class="mt-1 text-sm text-slate-400">160 questions and dares ship across two ratings, tame and spicy. Edit them, add your own, and rename the three commands that draw them.</p>
           </div>
           <div class="install-step flex-col items-start gap-1">
-            <span class="font-semibold text-slate-200">Turn Reminders</span>
-            <p class="mt-1 text-sm text-slate-400">The bell beside a player's name sends them a <code>/tell</code> to spin or to ask, in your own words. Click a name to target that player in the game.</p>
+            <span class="font-semibold text-slate-200">Private Nudges</span>
+            <p class="mt-1 text-sm text-slate-400">The bell beside a player's name sends them a <code>/tell</code> that it is their turn to spin or to ask, in your own words. Click a name to target that player in the game.</p>
           </div>
           <div class="install-step flex-col items-start gap-1">
             <span class="font-semibold text-slate-200">Point at the Landed Player</span>
@@ -106,7 +114,7 @@
           </div>
           <div class="install-step flex-col items-start gap-1">
             <span class="font-semibold text-slate-200">Your Voice, Your Channels</span>
-            <p class="mt-1 text-sm text-slate-400">Announcements are templates you can rewrite. Rules, countdowns, status, results, the roster, and prompts each get their own chat channel.</p>
+            <p class="mt-1 text-sm text-slate-400">Announcements are templates you can rewrite. Rules, countdowns, status, results, the roster, prompts, and reminders each get their own chat channel.</p>
           </div>
           <div class="install-step flex-col items-start gap-1">
             <span class="font-semibold text-slate-200">Settings Profiles</span>
@@ -120,11 +128,50 @@
       </section>
 
       <section class="panel p-6">
+        <h2 class="section-title mb-4">Play modes</h2>
+        <p class="mb-6 text-sm text-slate-400">
+          Choose one before you open a session. It stays the same until the session ends, and your roster is kept, so you
+          can end one and open another in the other mode.
+        </p>
+
+        <div class="flex flex-col gap-8">
+
+          <div class="flex flex-col gap-3">
+            <h3 class="sub-title">Classic</h3>
+            <p class="text-sm text-slate-300">
+              Two spins a round. The first picks who asks, and the second picks who they ask.
+            </p>
+            <p class="text-sm text-slate-400">
+              For example, the host spins and gets Kaito. Kaito spins and gets Lyra, so Kaito asks Lyra. Lyra then spins
+              and gets Mira, so Mira is the next asker and spins to see who they ask.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 class="sub-title">Pass It On</h3>
+            <p class="text-sm text-slate-300">
+              One spin a round. The host asks whoever the first spin lands on, and after that whoever was just asked asks
+              the next player.
+            </p>
+            <p class="text-sm text-slate-400">
+              For example, the host spins and gets Kaito, so the host asks Kaito. Kaito spins and gets Lyra, so Kaito asks
+              Lyra. Lyra then spins and gets Mira, so Lyra asks Mira, and so on around the room.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="panel p-6">
         <h2 class="section-title mb-4">How a session runs</h2>
+        <p class="mb-6 text-sm text-slate-400">
+          These are the steps in Classic. In Pass It On there is no spin to pick an asker: the host asks whoever the first
+          spin lands on, and then the player who was asked spins and asks whoever they get.
+        </p>
         <ol class="flex flex-col gap-3">
           <li class="install-step">
             <span class="font-bold text-accent-text">1.</span>
-            <span class="text-slate-300">The host chooses <span class="font-semibold text-slate-200">Public</span> or <span class="font-semibold text-slate-200">Private</span>, then opens a session from the Session page or by typing <code>!stb</code> in chat.</span>
+            <span class="text-slate-300">The host chooses the play mode, then <span class="font-semibold text-slate-200">Public</span> or <span class="font-semibold text-slate-200">Private</span>, and opens a session from the Session page or by typing <code>!stb</code> in chat.</span>
           </li>
           <li class="install-step">
             <span class="font-bold text-accent-text">2.</span>
@@ -152,8 +199,8 @@
           </li>
         </ol>
         <p class="mt-4 text-sm text-slate-400">
-          For example, the host spins and gets Kaito. Kaito spins and gets Lyra, so Kaito asks Lyra. Lyra then spins and
-          gets Mira, so Mira is the next asker.
+          If somebody goes quiet, the host presses <span class="font-semibold text-slate-200">Remind</span> to tell the
+          room who everyone is waiting for.
         </p>
       </section>
 
@@ -172,7 +219,7 @@
             <p class="text-sm text-slate-300">
               When a player is in the same place as the bottle, a window opens with the game in it. They press
               <span class="font-semibold text-slate-200">Join</span> while joining is open, and are added once they are near the host.
-              They see the bottle on the floor, the roster, who is asking, who is answering, and whose turn it is. On
+              They see the bottle on the floor, the play mode, the roster, who is asking, who is answering, and whose turn it is. On
               their turn a button rolls <code>/random</code> for them, and the asker gets buttons for the prompt
               commands. <span class="font-semibold text-slate-200">Leave Game</span> takes them off the roster.
             </p>
@@ -212,12 +259,13 @@
           <div class="flex flex-col gap-3">
             <h3 class="sub-title">Session</h3>
             <p class="text-sm text-slate-300">
-              Open a session, in public or in private. The status card shows the live phase, the join countdown, and who
-              is asking and answering. Below it is the numbered roster, with a bell and a remove button for each player,
-              along with buttons to spin, re-spin, start a new round, reopen joining, add yourself or your target, and
-              move the bottle. Once both players are picked, the round appears with
-              buttons to draw a question, a dare, or either one for the asker. A statistics card tracks both session and
-              all-time spins.
+              Choose Classic or Pass It On, and open a session in public or in private. The status card shows the live
+              phase, the join countdown, and who is asking and answering. Below it is the numbered roster, with a bell and
+              a remove button for each player, along with buttons to spin, re-spin, start a new round, reopen joining, add
+              yourself or your target, and move the bottle. The two <span class="font-semibold text-slate-200">Remind</span>
+              buttons name the players everyone is waiting for, and post it in chat. Once both players are picked, the
+              round appears with buttons to draw a question, a dare, or either one for the asker. A statistics card tracks
+              both session and all-time spins.
             </p>
           </div>
 
@@ -243,8 +291,8 @@
           <div class="flex flex-col gap-3">
             <h3 class="sub-title">Guide</h3>
             <p class="text-sm text-slate-300">
-              A step-by-step walkthrough of starting a session and playing a round, with an example. It also covers how
-              to keep the game moving, how the bottle lands, the slash commands, the chat triggers, players with
+              A step-by-step walkthrough of starting a session and playing a round in the mode you have chosen, with an
+              example. It also covers the two play modes, how to keep the game moving, how the bottle lands, the slash commands, the chat triggers, players with
               Gamba Where, and private games.
             </p>
           </div>
@@ -267,7 +315,7 @@
           <div class="flex flex-col gap-3">
             <h3 class="sub-title">Support</h3>
             <p class="text-sm text-slate-300">
-              A built-in FAQ covering starting a session, who spins, why a roll is being ignored, what to do when
+              A built-in FAQ covering starting a session, the two play modes, who spins, the Remind buttons, why a roll is being ignored, what to do when
               somebody has gone quiet, private games, what the plugin sends to the server, and testing without spamming
               the room. Buttons at the top open the OOF Games Discord and website.
             </p>
