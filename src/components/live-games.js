@@ -79,14 +79,14 @@ const drtPill = (phase) => phasePill(DRT_PHASES[phase] || DRT_PHASES.registratio
 
 function venueImage(url, alt, fallbackSrc) {
   const img = document.createElement('img');
-  img.className = 'hub-card__logo object-cover';
+  img.className = 'hub-card__logo object-cover rounded-xl';
   img.alt = alt;
   img.loading = 'lazy';
   img.referrerPolicy = 'no-referrer';
 
   const fallback = () => {
     img.src = fallbackSrc;
-    img.classList.remove('object-cover');
+    img.classList.remove('object-cover', 'rounded-xl');
   };
   img.addEventListener('error', fallback, { once: true });
 

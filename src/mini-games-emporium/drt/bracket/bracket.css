@@ -6,7 +6,7 @@
 
 .race-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 12px 16px; }
 .race-header__title { display: flex; align-items: center; gap: 12px; flex: 1 1 220px; }
-.race-header__logo { height: 44px; width: 44px; object-fit: contain; border-radius: 8px; }
+.race-header__logo { height: 44px; width: 44px; object-fit: contain; }
 .race-header__h1 { font-size: 1.25rem; color: #ffffff; margin: 0; }
 .race-header__sub { font-size: 0.8rem; color: #94a3b8; margin: 0; }
 .btn-sm { padding: 8px 14px !important; font-size: 0.85rem; }
